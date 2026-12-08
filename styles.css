@@ -359,7 +359,7 @@ html{scroll-behavior:auto}
    The overhang stays smaller than the column gap on desktop and the page gutter on phones. --- */
 .voicepanel--solo{padding-top:clamp(64px,7vw,96px);padding-bottom:clamp(40px,5vw,64px)}
 .voicepanel--solo .voice{font-size:clamp(28px,3vw,42px);line-height:1.55;min-height:3.1em;margin-inline:calc(-1 * (clamp(26px,3.4vw,46px) + clamp(10px,3vw,44px)))}
-.voicepanel--solo{--q:clamp(140px,16vw,220px)}
+.voicepanel--solo{--q:clamp(180px,22vw,300px);--dx:clamp(-10px,calc(1vw - 20px),-5px);--dy:clamp(0px,1vw,10px)}
 
 /* --- typewriter cursor for voice panels --- */
 .tw-cursor{display:inline-block;width:3px;height:.85em;background-color:var(--burgundy-700);border-radius:2px;margin-left:4px;vertical-align:middle;animation:twBlink .8s steps(2,start) infinite;transition:opacity 400ms ease}

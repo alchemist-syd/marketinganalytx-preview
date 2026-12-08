@@ -358,7 +358,7 @@ html{scroll-behavior:auto}
 /* --- single-quote panel: one customer line set larger than the pink box, so the words run past its left and right edges.
    The overhang stays smaller than the column gap on desktop and the page gutter on phones. --- */
 .voicepanel--solo{padding-top:clamp(64px,7vw,96px);padding-bottom:clamp(40px,5vw,64px)}
-.voicepanel--solo .voice{font-size:clamp(28px,3.2vw,42px);line-height:1.55;margin-inline:calc(-1 * (clamp(26px,3.4vw,46px) + clamp(10px,3vw,44px)))}
+.voicepanel--solo .voice{font-size:clamp(22px,2.4vw,32px);line-height:1.55;min-height:3.1em;margin-inline:calc(-1 * (clamp(26px,3.4vw,46px) + clamp(10px,3vw,44px)))}
 
 /* --- typewriter cursor for voice panels --- */
 .tw-cursor{display:inline-block;width:3px;height:.85em;background-color:var(--burgundy-700);border-radius:2px;margin-left:4px;vertical-align:middle;animation:twBlink .8s steps(2,start) infinite;transition:opacity 400ms ease}

@@ -148,10 +148,6 @@
         el.appendChild(span);
         chars.push(span);
       }
-      var cursor=document.createElement('span');
-      cursor.className='tw-cursor';
-      cursor.setAttribute('aria-hidden','true');
-      el.appendChild(cursor);
       var started=false;
       function getDelay(ch){
         if(ch==='.'||ch===','||ch==='—')return 160+Math.random()*80;
@@ -163,8 +159,6 @@
         if(i<chars.length){
           chars[i].style.visibility='visible';
           setTimeout(function(){revealNext(i+1)},getDelay(text.charAt(i)));
-        }else{
-          setTimeout(function(){cursor.classList.add('is-done')},1400);
         }
       }
       function start(){

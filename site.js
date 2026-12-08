@@ -138,13 +138,20 @@
       var text=el.textContent.trim();
       if(!text)return;
       el.setAttribute('aria-label',text);
+      /* Wrap every character in a span, all invisible. Layout is locked from the start. */
       el.textContent='';
+      var chars=[];
+      for(var c=0;c<text.length;c++){
+        var span=document.createElement('span');
+        span.textContent=text[c];
+        span.style.visibility='hidden';
+        el.appendChild(span);
+        chars.push(span);
+      }
       var cursor=document.createElement('span');
       cursor.className='tw-cursor';
       cursor.setAttribute('aria-hidden','true');
       el.appendChild(cursor);
-      var txtNode=document.createTextNode('');
-      el.insertBefore(txtNode,cursor);
       var started=false;
       function getDelay(ch){
         if(ch==='.'||ch===','||ch==='—')return 160+Math.random()*80;
@@ -152,17 +159,17 @@
         if(ch==='’'||ch==='“'||ch==='”')return 55+Math.random()*25;
         return 38+Math.random()*44;
       }
-      function typeNext(i){
-        if(i<=text.length){
-          txtNode.textContent=text.slice(0,i);
-          setTimeout(function(){typeNext(i+1)},getDelay(text.charAt(i-1)));
+      function revealNext(i){
+        if(i<chars.length){
+          chars[i].style.visibility='visible';
+          setTimeout(function(){revealNext(i+1)},getDelay(text.charAt(i)));
         }else{
           setTimeout(function(){cursor.classList.add('is-done')},1400);
         }
       }
       function start(){
         if(started)return;started=true;
-        setTimeout(function(){typeNext(1)},220);
+        setTimeout(function(){revealNext(0)},220);
       }
       if('IntersectionObserver'in window){
         var io=new IntersectionObserver(function(entries){

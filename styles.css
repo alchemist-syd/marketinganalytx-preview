@@ -157,7 +157,7 @@ a.card:hover,.card--link:hover{transform:translateY(-2px);box-shadow:var(--shado
 html:has(.hdr.open){overflow:hidden}
 }
 /* --- hero --- */
-.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#1a0812 0%,#3A1020 52%,#4a1528 100%);color:var(--burgundy-200)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#1a0812 0%,#3A1020 52%,#4a1528 100%);color:var(--burgundy-200);padding:clamp(48px,7vw,92px) 0}
 .hero h1,.hero h2,.hero h3,.hero h4{color:var(--white)}
 .hero .mute{color:rgba(232,176,190,.72)}
 .hero .eyebrow{color:var(--burgundy-200)}

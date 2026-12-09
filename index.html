@@ -543,7 +543,7 @@ requestAnimationFrame(function(){document.body.classList.add('is-loaded')});
   var scrollForce=0,lastScroll=window.scrollY||0;
   window.addEventListener('scroll',function(){
     var now=window.scrollY||0;
-    scrollForce+=(now-lastScroll)*0.003;
+    scrollForce+=(now-lastScroll)*0.0055;
     lastScroll=now;
   },{passive:true});
   function resize(){
@@ -560,8 +560,8 @@ requestAnimationFrame(function(){document.body.classList.add('is-loaded')});
     for(var k=0;k<nodes.length;k++){
       var n=nodes[k];
       if(!reducedMotion){
-        n.vx=n.baseVx+(Math.random()-0.5)*Math.abs(scrollForce)*0.003;
-        n.vy=n.baseVy+scrollForce*0.006;
+        n.vx=n.baseVx+(Math.random()-0.5)*Math.abs(scrollForce)*0.005;
+        n.vy=n.baseVy+scrollForce*0.008;
         n.x+=n.vx;
         n.y+=n.vy;
         if(n.x<0){n.x=-n.x;n.baseVx=Math.abs(n.baseVx)}

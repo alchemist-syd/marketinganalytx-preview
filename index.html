@@ -527,23 +527,20 @@ requestAnimationFrame(function(){document.body.classList.add('is-loaded')});
   var width=0,height=0,dpr=Math.min(window.devicePixelRatio||1,2);
   var palette=[{hex:'#7E2040',rgb:'126,32,64'},{hex:'#166872',rgb:'22,104,114'},{hex:'#C9941E',rgb:'201,148,30'}];
   var nodes=Array.from({length:42},function(_,i){
-    var yy=Math.pow(Math.random(),0.35);
+    var yy=0.3+Math.random()*0.7;
     return{x:Math.random(),y:yy,
-      vx:(Math.random()-0.5)*0.00045,
-      vy:(Math.random()-0.5)*0.00065,
+      vx:(Math.random()-0.5)*0.0005,
+      vy:(Math.random()-0.5)*0.0007,
       r:2.4+(i%3)*1.2,
       color:palette[i%palette.length],
       phase:Math.random()*Math.PI*2}
   });
-
-  /* scroll-reactive force */
   var scrollVel=0,lastScroll=window.scrollY||0;
   window.addEventListener('scroll',function(){
     var now=window.scrollY||0;
-    scrollVel=(now-lastScroll)*0.0012;
+    scrollVel=(now-lastScroll)*0.008;
     lastScroll=now;
   },{passive:true});
-
   function resize(){
     var rect=canvas.getBoundingClientRect();
     width=Math.max(1,rect.width);height=Math.max(1,rect.height);
@@ -551,34 +548,22 @@ requestAnimationFrame(function(){document.body.classList.add('is-loaded')});
     canvas.width=width*dpr;canvas.height=height*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
   }
-
   function draw(time){
     ctx.clearRect(0,0,width,height);
     var t=time*0.001;
-
-    /* decay scroll force */
-    scrollVel*=0.92;
-
+    scrollVel*=0.88;
     nodes.forEach(function(n){
       if(!reducedMotion){
-        /* apply scroll force: pushes nodes vertically + slight horizontal scatter */
-        n.vy+=scrollVel*0.004;
-        n.vx+=(Math.random()-0.5)*Math.abs(scrollVel)*0.002;
-
-        n.x+=n.vx; n.y+=n.vy;
-
-        /* gentle damping so they settle back */
-        n.vx*=0.998; n.vy*=0.998;
-
-        /* bounce off edges */
+        n.vy+=scrollVel*0.01;
+        n.vx+=(Math.random()-0.5)*Math.abs(scrollVel)*0.006;
+        n.x+=n.vx;n.y+=n.vy;
+        n.vx*=0.996;n.vy*=0.996;
         if(n.x<0){n.x=0;n.vx=Math.abs(n.vx)*0.5}
         if(n.x>1){n.x=1;n.vx=-Math.abs(n.vx)*0.5}
         if(n.y<0){n.y=0;n.vy=Math.abs(n.vy)*0.5}
         if(n.y>1){n.y=1;n.vy=-Math.abs(n.vy)*0.5}
       }
     });
-
-    /* draw connecting lines */
     for(var i=0;i<nodes.length;i++){
       var a=nodes[i],ax=a.x*width,ay=a.y*height;
       for(var j=i+1;j<nodes.length;j++){
@@ -592,26 +577,21 @@ requestAnimationFrame(function(){document.body.classList.add('is-loaded')});
         }
       }
     }
-
-    /* draw nodes */
     nodes.forEach(function(n){
       var pulse=0.85+0.2*Math.sin(t*2+n.phase);
       ctx.beginPath();
       ctx.arc(n.x*width,n.y*height,n.r*pulse,0,Math.PI*2);
       ctx.fillStyle=n.color.hex;ctx.fill();
     });
-
-    /* top fade gradient */
+    /* soft top-edge fade only - just the top 25% fades gently */
     ctx.save();
-    var grad=ctx.createLinearGradient(0,0,0,height*0.65);
-    grad.addColorStop(0,'rgba(255,255,255,1)');
+    var grad=ctx.createLinearGradient(0,0,0,height*0.3);
+    grad.addColorStop(0,'rgba(255,255,255,0.9)');
     grad.addColorStop(1,'rgba(255,255,255,0)');
-    ctx.fillStyle=grad;ctx.fillRect(0,0,width,height*0.65);
+    ctx.fillStyle=grad;ctx.fillRect(0,0,width,height*0.3);
     ctx.restore();
-
     if(!reducedMotion)requestAnimationFrame(draw);
   }
-
   window.addEventListener('resize',resize);
   resize();
   if(reducedMotion){draw(0)}else{requestAnimationFrame(draw)}

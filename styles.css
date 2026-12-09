@@ -533,7 +533,7 @@ html{scroll-behavior:auto}
 .spine-card{background:rgba(58,16,32,0.85);backdrop-filter:blur(8px);border:1px solid var(--line-on-dark);border-radius:16px 0 16px 0;padding:28px;color:var(--white);transition:all 400ms ease;border-left:3px solid transparent}
 .spine-card.is-future{opacity:0.4;filter:blur(1.5px);transform:scale(0.97)}
 .spine-card.is-focused{opacity:1;filter:blur(0);transform:scale(1.02);border-left-color:var(--teal-400);background:rgba(36,158,174,0.12);box-shadow:0 0 30px rgba(36,158,174,0.25),inset 0 0 40px rgba(36,158,174,0.06)}
-.spine-card.is-past{opacity:0.8;filter:blur(0);transform:scale(1);border-left-color:rgba(80,181,194,0.4)}
+.spine-card.is-past{opacity:0.5;filter:blur(1.5px);transform:scale(0.97);border-left-color:rgba(80,181,194,0.4)}
 .spine-card:hover{transform:translateY(-3px)!important;border-color:var(--teal-500);box-shadow:0 0 22px rgba(36,158,174,0.2)}
 .spine-card .phase{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-400);margin-bottom:8px}
 .spine-card .phase::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal-400);margin-right:8px;vertical-align:middle}

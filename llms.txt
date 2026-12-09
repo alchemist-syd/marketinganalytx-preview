@@ -1,0 +1,45 @@
+# Marketing Analytx
+
+> Fractional CMO and marketing agency for biotech, life science, and analytical instrumentation startups.
+
+Marketing Analytx provides senior marketing leadership and execution to companies that build, sell, or use analytical instruments and biologics. The company applies the Analytx Method — a framework that combines Lean operations, Agile execution, and Stage-Gate governance — to replace rigid annual marketing plans with a continuous, high-velocity execution engine.
+
+## Core offering
+
+- [90 Days to Market](/90-days-to-market/): Fixed-scope 12-week program delivering a written market position, messaging platform, and pipeline plan.
+- [Fractional CMO](/services/fractional-cmo/): Part-time senior marketing leadership, typically one to three days per week.
+- [Analytx Method](/analytx-method/): Proprietary framework applying Lean, Agile, and Stage-Gate engineering methodologies to marketing operations.
+
+## Services
+
+- [Strategic planning](/services/strategic-planning/)
+- [Market research and positioning](/services/market-research-positioning/)
+- [Brand and messaging](/services/brand-messaging/)
+- [Content development](/services/content-development/)
+- [Product launch](/services/product-launch/)
+- [Sales enablement](/services/sales-enablement/)
+- [Workshops and training](/services/workshops-training/)
+- [Digital marketing](/services/digital-marketing/)
+
+## Who we work with
+
+Two kinds of company:
+1. Analytical instrumentation startups building and selling capital equipment to laboratories.
+2. Biotech startups that need to characterize their product using analytical methods and present that data to regulators, partners, and investors.
+
+## White papers
+
+- [Choosing a particle sizing method](/insight/white-papers/choosing-a-particle-sizing-method/)
+- [Positioning against an incumbent](/insight/white-papers/positioning-against-an-incumbent/)
+- [Pipeline with a long sales cycle](/insight/white-papers/pipeline-with-a-long-sales-cycle/)
+- [Marketing to formulation scientists](/insight/white-papers/marketing-to-formulation-scientists/)
+- [Characterisation data investors expect](/insight/white-papers/characterisation-data-investors-expect/)
+- [Instrumentation for an early-stage lab](/insight/white-papers/instrumentation-for-an-early-stage-lab/)
+- [Engineering marketing velocity](/insight/white-papers/engineering-marketing-velocity/)
+
+## Contact
+
+- Phone: +1 (281) 210-9355
+- Email: info@marketinganalytx.com
+- Website: https://marketinganalytx.com
+- Booking: https://bookings.cloud.microsoft/owa/calendar/ParticleAnalytx2@particleanalytx.com/bookings/

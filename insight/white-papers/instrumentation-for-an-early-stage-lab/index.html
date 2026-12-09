@@ -6,8 +6,8 @@
 <title>What instrumentation belongs in an early-sta | Marketing Analytx</title>
 <meta name="description" content="The characterization you need in the first 18 months, the order to buy it in, and what to send out instead.">
 <link rel="canonical" href="https://marketinganalytx.com/insight/white-papers/instrumentation-for-an-early-stage-lab/">
-<meta name="robots" content="noindex, nofollow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="googlebot" content="noindex, nofollow">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="googlebot" content="index, follow">
 <meta name="author" content="Matthew McGann">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Marketing Analytx">
@@ -47,7 +47,7 @@
 <div data-reveal>
 <span class="eyebrow eyebrow--violet">White paper</span>
 <h1 class="h1 mt2">What instrumentation belongs in an early-stage lab</h1>
-<p class="answer mt3">The characterization you need in the first 18 months, the order to buy it in, and what to send out instead.</p>
+<p class="answer mt3">Instrumentation for an early-stage biologics startup covers which analytical instruments a pre-clinical or early clinical company should acquire first, which methods to outsource, and how to sequence capital purchases against regulatory milestones. This paper walks through particle sizing, structural characterisation, and stability testing priorities for teams operating on venture timelines.</p>
 <p class="small mute mt3"><strong style="color:#3a1020">Who it is for.</strong> Founders and technical leads planning the first capital purchases.</p>
 <h2 class="h3 mt4">What is inside</h2>
 <ul class="mt2"><li>The characterization you cannot outsource, and the characterization you should</li><li>A buying order for the first 18 months</li><li>What a service provider does better than an in-house instrument</li><li>Total cost: consumables, service contracts, calibration, and the person who runs it</li><li>When a shared or university facility is the right answer</li><li>A checklist for the first capital request</li></ul>
@@ -59,6 +59,12 @@
 <input type="text" required placeholder="Full name" style="padding:10px 12px;border:1px solid var(--grey-300);border-radius:8px 0 8px 0;font-size:15px;font-family:inherit">
 <input type="email" required placeholder="Work email" style="padding:10px 12px;border:1px solid var(--grey-300);border-radius:8px 0 8px 0;font-size:15px;font-family:inherit">
 <input type="text" placeholder="Company (optional)" style="padding:10px 12px;border:1px solid var(--grey-300);border-radius:8px 0 8px 0;font-size:15px;font-family:inherit">
+<input type="hidden" name="utm_source" value="">
+<input type="hidden" name="utm_medium" value="">
+<input type="hidden" name="utm_campaign" value="">
+<input type="hidden" name="gclid" value="">
+<input type="hidden" name="li_fat_id" value="">
+<input type="hidden" name="page_url" value="">
 <button type="submit" class="btn btn--md btn--accent" style="justify-content:center">Send me the paper</button>
 </form>
 <p id="wpGateSuccess" style="display:none;margin-top:16px;color:var(--teal-700);font-weight:500">Thank you, check your inbox shortly.</p>
@@ -139,5 +145,14 @@
     if(msg)msg.style.display='block';
   });
 })();
-</script></body>
+</script><script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','gclid','li_fat_id'].forEach(function(k){
+    var v=p.get(k);if(v){var el=document.querySelector('input[name="'+k+'"]');if(el)el.value=v;}
+  });
+  var pu=document.querySelector('input[name="page_url"]');if(pu)pu.value=location.href;
+})();
+</script>
+</body>
 </html>

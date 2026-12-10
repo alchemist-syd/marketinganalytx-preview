@@ -566,6 +566,8 @@ html{scroll-behavior:auto}
 .glow-card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(36,158,174,0.16),transparent 65%);opacity:0;transition:opacity 220ms var(--ease);pointer-events:none}
 .glow-card:hover{transform:translateY(-3px);border-color:var(--teal-500)!important;box-shadow:0 4px 12px rgba(28,8,16,0.1),0 0 22px rgba(36,158,174,0.16)!important}
 .glow-card:hover::before{opacity:1}
+.glow-card--burgundy::before{background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(126,32,64,0.14),transparent 65%)}
+.glow-card--burgundy:hover{border-color:var(--burgundy-400)!important;box-shadow:0 4px 12px rgba(28,8,16,0.1),0 0 22px rgba(126,32,64,0.14)!important}
 .reticule{position:absolute;width:12px;height:12px;font-family:monospace;font-size:12px;line-height:12px;color:var(--teal-600);opacity:0.35;transition:opacity 220ms var(--ease),color 220ms var(--ease),transform 220ms var(--ease);pointer-events:none}
 .glow-card:hover .reticule{opacity:1;color:var(--teal-400);transform:scale(1.15)}
 .reticule--tl{top:8px;left:10px}.reticule--tr{top:8px;right:10px}.reticule--bl{bottom:8px;left:10px}.reticule--br{bottom:8px;right:10px}

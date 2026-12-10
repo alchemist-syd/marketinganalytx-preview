@@ -132,32 +132,32 @@
   });
 
   /* ═══ 6. TYPEWRITER QUOTE ANIMATION ═══ */
-  var reducedMotion=window.matchMedia(‘(prefers-reduced-motion:reduce)’).matches;
+  var reducedMotion=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(!reducedMotion){
-    document.querySelectorAll(‘.voice’).forEach(function(el){
+    document.querySelectorAll('.voice').forEach(function(el){
       var text=el.textContent.trim();
       if(!text)return;
-      el.setAttribute(‘aria-label’,text);
+      el.setAttribute('aria-label',text);
       /* Wrap every character in a span, all invisible. Layout is locked from the start. */
-      el.textContent=’’;
+      el.textContent='';
       var chars=[];
       for(var c=0;c<text.length;c++){
-        var span=document.createElement(‘span’);
+        var span=document.createElement('span');
         span.textContent=text[c];
-        span.style.visibility=’hidden’;
+        span.style.visibility='hidden';
         el.appendChild(span);
         chars.push(span);
       }
       var started=false;
       function getDelay(ch){
-        if(ch===’.’||ch===’,’||ch===’—‘)return 160+Math.random()*80;
-        if(ch===’ ‘)return 65+Math.random()*45;
-        if(ch===’’’||ch===’"’||ch===’"’)return 55+Math.random()*25;
+        if(ch==='.'||ch===','||ch==='—')return 160+Math.random()*80;
+        if(ch===' ')return 65+Math.random()*45;
+        if(ch==='’'||ch==='“'||ch==='”')return 55+Math.random()*25;
         return 38+Math.random()*44;
       }
       function revealNext(i){
         if(i<chars.length){
-          chars[i].style.visibility=’visible’;
+          chars[i].style.visibility='visible';
           setTimeout(function(){revealNext(i+1)},getDelay(text.charAt(i)));
         }
       }
@@ -165,11 +165,11 @@
         if(started)return;started=true;
         setTimeout(function(){revealNext(0)},220);
       }
-      if(‘IntersectionObserver’in window){
+      if('IntersectionObserver'in window){
         var io=new IntersectionObserver(function(entries){
           if(entries[0].isIntersecting){start();io.disconnect()}
         },{threshold:0.3});
-        io.observe(el.closest(‘.voicepanel’)||el.closest(‘section’)||el);
+        io.observe(el.closest('.voicepanel')||el.closest('section')||el);
       }else{start()}
     });
   }

@@ -131,14 +131,14 @@
     });
   });
 
-  /* ═══ 6. SCROLL-DRIVEN QUOTE REVEAL ═══ */
+  /* ═══ 6. TYPEWRITER QUOTE ANIMATION ═══ */
   var reducedMotion=window.matchMedia(‘(prefers-reduced-motion:reduce)’).matches;
   if(!reducedMotion){
-    var scrollVoices=[];
-    document.querySelectorAll(‘.voicepanel .voice’).forEach(function(el){
+    document.querySelectorAll(‘.voice’).forEach(function(el){
       var text=el.textContent.trim();
       if(!text)return;
       el.setAttribute(‘aria-label’,text);
+      /* Wrap every character in a span, all invisible. Layout is locked from the start. */
       el.textContent=’’;
       var chars=[];
       for(var c=0;c<text.length;c++){
@@ -148,33 +148,30 @@
         el.appendChild(span);
         chars.push(span);
       }
-      var container=el.closest(‘.voicepanel’)||el.closest(‘section’)||el;
-      scrollVoices.push({el:el,chars:chars,container:container,revealed:0});
-    });
-    if(scrollVoices.length){
-      var ticking=false;
-      function updateScrollVoices(){
-        var vh=window.innerHeight;
-        scrollVoices.forEach(function(v){
-          var rect=v.container.getBoundingClientRect();
-          /* Progress 0→1: starts when top of container hits 80% of viewport,
-             completes when top reaches 20% of viewport */
-          var start=vh*0.8;
-          var end=vh*0.2;
-          var progress=Math.max(0,Math.min(1,(start-rect.top)/(start-end)));
-          var target=Math.floor(progress*v.chars.length);
-          while(v.revealed<target&&v.revealed<v.chars.length){
-            v.chars[v.revealed].style.visibility=’visible’;
-            v.revealed++;
-          }
-        });
-        ticking=false;
+      var started=false;
+      function getDelay(ch){
+        if(ch===’.’||ch===’,’||ch===’—‘)return 160+Math.random()*80;
+        if(ch===’ ‘)return 65+Math.random()*45;
+        if(ch===’’’||ch===’"’||ch===’"’)return 55+Math.random()*25;
+        return 38+Math.random()*44;
       }
-      window.addEventListener(‘scroll’,function(){
-        if(!ticking){ticking=true;requestAnimationFrame(updateScrollVoices)}
-      },{passive:true});
-      updateScrollVoices();
-    }
+      function revealNext(i){
+        if(i<chars.length){
+          chars[i].style.visibility=’visible’;
+          setTimeout(function(){revealNext(i+1)},getDelay(text.charAt(i)));
+        }
+      }
+      function start(){
+        if(started)return;started=true;
+        setTimeout(function(){revealNext(0)},220);
+      }
+      if(‘IntersectionObserver’in window){
+        var io=new IntersectionObserver(function(entries){
+          if(entries[0].isIntersecting){start();io.disconnect()}
+        },{threshold:0.3});
+        io.observe(el.closest(‘.voicepanel’)||el.closest(‘section’)||el);
+      }else{start()}
+    });
   }
 
   /* ═══ 7. STEPPER TABS (Sprints & Governance) ═══ */

@@ -135,7 +135,7 @@
   var reducedMotion=window.matchMedia(‘(prefers-reduced-motion:reduce)’).matches;
   if(!reducedMotion){
     var scrollVoices=[];
-    document.querySelectorAll(‘.voice’).forEach(function(el){
+    document.querySelectorAll(‘.voicepanel .voice’).forEach(function(el){
       var text=el.textContent.trim();
       if(!text)return;
       el.setAttribute(‘aria-label’,text);

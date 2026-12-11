@@ -270,7 +270,8 @@
        HOW IT WORKS
        ========================================================= */
     .section-how-it-works { position: relative; background-color: #241518; color: var(--grey-50); padding: var(--section-y) 0; padding-bottom: calc(var(--section-y) + 24px); overflow: hidden; }
-    .hiw-fluted-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: repeating-linear-gradient(90deg, rgba(248,246,247,0.04) 0px, rgba(248,246,247,0.04) 1px, transparent 1px, transparent 22px); }
+    .hiw-fluted-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: repeating-linear-gradient(90deg, rgba(248,246,247,0.04) 0px, rgba(248,246,247,0.04) 1px, transparent 1px, transparent 22px), repeating-linear-gradient(0deg, rgba(248,246,247,0.04) 0px, rgba(248,246,247,0.04) 1px, transparent 1px, transparent 22px); }
+    .grid-paper-light { position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: repeating-linear-gradient(90deg, rgba(58,16,32,0.04) 0px, rgba(58,16,32,0.04) 1px, transparent 1px, transparent 22px), repeating-linear-gradient(0deg, rgba(58,16,32,0.04) 0px, rgba(58,16,32,0.04) 1px, transparent 1px, transparent 22px); }
     .hiw-teal-glow { position: absolute; left: -8%; bottom: -25%; width: 720px; height: 540px; background: radial-gradient(circle, rgba(22,104,114,0.35) 0%, rgba(22,104,114,0.08) 48%, transparent 72%); pointer-events: none; z-index: 0; }
     .hiw-headline { margin-top: 56px; color: var(--white); }
     .hiw-sub { margin-top: 20px; max-width: 640px; color: rgba(248,246,247,0.85); }
@@ -432,6 +433,7 @@
 
     <!-- SOUND FAMILIAR -->
     <section class="section-sound-familiar" id="sound-familiar">
+      <div class="grid-paper-light" aria-hidden="true"></div>
       <div class="sigmoid-waves" aria-hidden="true">
         <svg class="sigmoid-wave sigmoid-wave-1" viewBox="0 0 1600 120" preserveAspectRatio="none" fill="none"><path d="M0 60 C200 60,300 10,400 10 C500 10,500 110,600 110 C700 110,700 10,800 10 C900 10,900 110,1000 110 C1100 110,1100 10,1200 10 C1300 10,1300 110,1400 110 C1500 110,1600 60,1600 60" stroke="currentColor" stroke-width="2"/></svg>
         <svg class="sigmoid-wave sigmoid-wave-2" viewBox="0 0 1600 120" preserveAspectRatio="none" fill="none"><path d="M0 80 C150 80,250 20,380 20 C510 20,520 100,650 100 C780 100,790 20,920 20 C1050 20,1060 100,1190 100 C1320 100,1330 20,1460 20 C1590 20,1600 80,1600 80" stroke="currentColor" stroke-width="2"/></svg>
@@ -476,6 +478,7 @@
 
     <!-- WHY US -->
     <section class="section-why-us" id="why-us">
+      <div class="grid-paper-light" aria-hidden="true"></div>
       <div class="container">
         <div class="spectrum-stripe"></div>
         <div class="eyebrow" style="margin-top:24px"><span class="eyebrow-dot"></span><span class="mono">Why us</span></div>
@@ -594,6 +597,7 @@
 
     <!-- FAQ -->
     <section class="section-questions" id="questions">
+      <div class="grid-paper-light" aria-hidden="true"></div>
       <div class="container">
         <div class="spectrum-stripe"></div>
         <div class="eyebrow" style="margin-top:24px"><span class="eyebrow-dot"></span><span class="mono">Questions</span></div>

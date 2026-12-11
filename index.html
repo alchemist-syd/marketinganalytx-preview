@@ -145,7 +145,15 @@
     .body-sm { font-size: 13px; line-height: 20px; font-weight: 400; }
 
     /* Eyebrow with dot */
-    .eyebrow { display: flex; align-items: center; gap: 10px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin-top: 24px; }
+    .eyebrow-light { color: var(--grey-50); }
+    .body-constrained { max-width: 560px; color: var(--grey-800); }
+    .body-constrained-sm { max-width: 380px; color: var(--grey-700); }
+    .text-link-light { color: var(--burgundy-300); }
+    .container-raised { position: relative; z-index: 1; }
+    .mb-24 { margin-bottom: 24px; }
+    .anim-delay-1 { animation-delay: 120ms; }
+    .anim-delay-2 { animation-delay: 240ms; }
     .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--teal-500); flex-shrink: 0; }
     .eyebrow-dot-burgundy { background-color: var(--burgundy-400); }
     .eyebrow-dot-gold { background-color: var(--gold-500); }
@@ -457,7 +465,7 @@
        NEXT STEP & FOOTER
        ========================================================= */
     .section-next-step { background-color: var(--burgundy-900); color: var(--grey-50); padding: var(--section-y) 0; }
-    .next-step-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; }
+    .next-step-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; margin-top: 28px; }
     .next-step-headline { margin-top: 28px; max-width: 420px; color: var(--grey-50); }
     .next-step-copy { max-width: 640px; color: rgba(248,246,247,0.85); margin-bottom: 40px; }
     .next-step-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -557,11 +565,11 @@
       </div>
       <div class="container">
         <div class="spectrum-stripe"></div>
-        <div class="eyebrow" style="margin-top:24px"><span class="eyebrow-dot"></span><span class="mono">Sound familiar?</span></div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span class="mono">Sound familiar?</span></div>
         <div class="grid-5-7">
           <h2 class="display-md sf-headline sd-slide-left">The first year is the hardest on marketing</h2>
           <div>
-            <p class="body-md sd-fade-up" style="max-width:560px;color:var(--grey-800)">Almost every startup founder reaches a point where marketing feels overwhelming. Here is what that tends to look like in the first 12 months, and what helps.</p>
+            <p class="body-md body-constrained sd-fade-up">Almost every startup founder reaches a point where marketing feels overwhelming. Here is what that tends to look like in the first 12 months, and what helps.</p>
             <div class="sf-callout sd-fade-up"><p class="sf-quote" id="typewriter-quote">"I'm overwhelmed and I need help with marketing."</p></div>
           </div>
         </div>
@@ -579,7 +587,7 @@
       <svg class="watermark-svg watermark-spectrum" viewBox="0 0 680 480" fill="none" aria-hidden="true"><line x1="20" y1="420" x2="660" y2="420" stroke="currentColor" stroke-width="2"/><polyline points="20,420 90,420 96,350 102,420 155,420 160,385 165,420 225,420 232,260 239,420 310,420 318,70 326,420 380,420 386,330 392,420 465,420 472,210 479,420 560,420 566,370 572,420 660,420" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"/><line x1="318" y1="50" x2="318" y2="420" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/></svg>
       <div class="container">
         <div class="spectrum-stripe"></div>
-        <div class="eyebrow" style="margin-top:24px"><span class="eyebrow-dot eyebrow-dot-burgundy"></span><span class="mono">The problem</span></div>
+        <div class="eyebrow"><span class="eyebrow-dot eyebrow-dot-burgundy"></span><span class="mono">The problem</span></div>
         <h2 class="display-md problem-headline sd-slide-right">Science buyers can tell when marketing does not understand the science.</h2>
         <div class="contrast-grid">
           <article class="contrast-panel sd-slide-left"><h3 class="contrast-title">Technical agencies</h3><p class="body-md">Technical agencies write accurate copy nobody acts on. Your buyer is a formulation scientist, a CMC lead, or a lab manager, and they punish the difference by ignoring you.</p></article>
@@ -597,12 +605,12 @@
       <div class="grid-paper-light" aria-hidden="true"></div>
       <div class="container">
         <div class="spectrum-stripe"></div>
-        <div class="eyebrow" style="margin-top:24px"><span class="eyebrow-dot"></span><span class="mono">Why us</span></div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span class="mono">Why us</span></div>
         <h2 class="display-md why-headline sd-slide-left">We understand the science. We understand the market. We know how to connect the two.</h2>
         <div class="bars-frame">
           <div class="bar-row sd-slide-left"><span class="mono bar-num">01</span><div class="bar-fill bar-fill-burgundy">Scientific credibility</div><p class="bar-detail body-md">Marketing that accurately communicates complex technologies and applications. We have sat on the technical side and know what survives peer review.</p></div>
-          <div class="bar-row sd-slide-left" style="animation-delay:120ms"><span class="mono bar-num">02</span><div class="bar-fill bar-fill-teal">Commercial experience</div><p class="bar-detail body-md">Strategy built around technical purchasing decisions, capital equipment sales and long buying cycles. We know how a lab justifies a purchase.</p></div>
-          <div class="bar-row sd-slide-left" style="animation-delay:240ms"><span class="mono bar-num">03</span><div class="bar-fill bar-fill-gold">Structured execution</div><p class="bar-detail body-md">A repeatable operating model that connects strategy, activity and measurable outcomes. The Analytx Method replaces guesswork with governance.</p></div>
+          <div class="bar-row sd-slide-left anim-delay-1"><span class="mono bar-num">02</span><div class="bar-fill bar-fill-teal">Commercial experience</div><p class="bar-detail body-md">Strategy built around technical purchasing decisions, capital equipment sales and long buying cycles. We know how a lab justifies a purchase.</p></div>
+          <div class="bar-row sd-slide-left anim-delay-2"><span class="mono bar-num">03</span><div class="bar-fill bar-fill-gold">Structured execution</div><p class="bar-detail body-md">A repeatable operating model that connects strategy, activity and measurable outcomes. The Analytx Method replaces guesswork with governance.</p></div>
         </div>
       </div>
     </section>
@@ -611,7 +619,7 @@
     <section class="section-what-we-do" id="what-we-do">
       <div class="container">
         <div class="spectrum-stripe"></div>
-        <div class="eyebrow" style="margin-top:24px"><span class="eyebrow-dot eyebrow-dot-gold"></span><span class="mono">What we do</span></div>
+        <div class="eyebrow"><span class="eyebrow-dot eyebrow-dot-gold"></span><span class="mono">What we do</span></div>
         <div class="wwd-header">
           <h2 class="display-md wwd-headline sd-slide-right">Nine ways in, one team.</h2>
           <div class="wwd-right sd-fade-up"><p class="body-md">We work as an embedded extension of your team. Click any card to see the deliverables.</p><a href="#how-it-works" class="text-link"><span>See how it works</span><svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></div>
@@ -636,7 +644,7 @@
       <div class="hiw-teal-glow" aria-hidden="true"></div>
       <div class="container">
         <div class="reg-divider"><span class="reg-cross" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="12" y1="4" x2="12" y2="20"/><line x1="4" y1="12" x2="20" y2="12"/></svg></span><div class="reg-hairline"></div></div>
-        <div class="eyebrow" style="margin-top:24px"><span class="eyebrow-dot eyebrow-dot-gold"></span><span class="mono" style="color:var(--grey-50)">How it works</span></div>
+        <div class="eyebrow"><span class="eyebrow-dot eyebrow-dot-gold"></span><span class="mono eyebrow-light">How it works</span></div>
         <h2 class="display-md hiw-headline sd-slide-left">90 Days to Market</h2>
         <p class="body-md hiw-sub sd-fade-up">A fixed-scope program, not a retainer. It ends with a written market position, a messaging platform a scientist will repeat accurately, and a pipeline plan built for a 12-month sales cycle.</p>
         <div class="timeline-wrap">
@@ -656,11 +664,11 @@
       <svg class="orbital-bg" viewBox="0 0 700 700" fill="none" aria-hidden="true" id="orbital-svg"><circle cx="350" cy="350" r="8"/><ellipse cx="350" cy="350" rx="280" ry="100" transform="rotate(0 350 350)"/><ellipse cx="350" cy="350" rx="260" ry="95" transform="rotate(36 350 350)"/><ellipse cx="350" cy="350" rx="300" ry="105" transform="rotate(72 350 350)"/><ellipse cx="350" cy="350" rx="240" ry="85" transform="rotate(108 350 350)"/><ellipse cx="350" cy="350" rx="270" ry="92" transform="rotate(144 350 350)"/></svg>
       <div class="container">
         <div class="spectrum-stripe"></div>
-        <div class="eyebrow" style="margin-top:24px"><span class="eyebrow-dot"></span><span class="mono">Two audiences</span></div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span class="mono">Two audiences</span></div>
         <div class="audiences-header">
           <h2 class="display-md audiences-headline sd-slide-left">Instrument makers and the labs that buy from them</h2>
-          <div class="sd-fade-up" style="max-width:560px">
-            <p class="body-md" style="margin-bottom:24px">Whatever it is you build, the question is which segments will pay for your improvement, what the incumbent does well, and how to approach a lab that already owns a working machine.</p>
+          <div class="sd-fade-up body-constrained">
+            <p class="body-md mb-24">Whatever it is you build, the question is which segments will pay for your improvement, what the incumbent does well, and how to approach a lab that already owns a working machine.</p>
             <p class="body-md">If you are developing a product, the question is which analytical methods regulators, partners, and investors expect to see, what those methods can and cannot tell you, and how to talk about the resulting data credibly.</p>
           </div>
         </div>
@@ -681,7 +689,7 @@
     <section class="section-impact" id="impact">
       <div class="container">
         <div class="spectrum-stripe"></div>
-        <div class="eyebrow" style="margin-top:24px"><span class="eyebrow-dot eyebrow-dot-burgundy"></span><span class="mono">Impact</span></div>
+        <div class="eyebrow"><span class="eyebrow-dot eyebrow-dot-burgundy"></span><span class="mono">Impact</span></div>
         <div class="impact-header">
           <h2 class="display-md impact-headline sd-slide-right">Current work</h2>
           <div class="impact-right sd-fade-up">
@@ -697,7 +705,7 @@
     <section class="section-insight" id="insight">
       <div class="container">
         <div class="spectrum-stripe"></div>
-        <div class="eyebrow" style="margin-top:24px"><span class="eyebrow-dot eyebrow-dot-gold"></span><span class="mono">Insight</span></div>
+        <div class="eyebrow"><span class="eyebrow-dot eyebrow-dot-gold"></span><span class="mono">Insight</span></div>
         <h2 class="display-md insight-headline sd-slide-left">Audience-specific, scientifically credible marketing assets... without the jargon</h2>
         <div class="articles-grid">
           <article class="article-panel article-accent-burgundy sd-scale-in"><div><span class="mono article-counter">01 / 03</span><span class="mono article-category">White papers</span><h3 class="article-title">Six papers on method choice, positioning, and pipeline</h3></div><a href="/insight/white-papers/" class="text-link"><span>White papers</span><svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></article>
@@ -712,8 +720,8 @@
       <div class="grid-paper-light" aria-hidden="true"></div>
       <div class="container">
         <div class="spectrum-stripe"></div>
-        <div class="eyebrow" style="margin-top:24px"><span class="eyebrow-dot"></span><span class="mono">Questions</span></div>
-        <div class="questions-header"><h2 class="display-md sd-slide-left">Common questions about us</h2><p class="body-md sd-fade-up" style="max-width:380px;color:var(--grey-700)">Common questions from founders and science teams deciding whether it's time to bring in outside marketing help.</p></div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span class="mono">Questions</span></div>
+        <div class="questions-header"><h2 class="display-md sd-slide-left">Common questions about us</h2><p class="body-md body-constrained-sm sd-fade-up">Common questions from founders and science teams deciding whether it's time to bring in outside marketing help.</p></div>
         <div class="accordion sd-fade-up" id="faq-accordion">
           <div class="accordion-item is-open"><button type="button" class="accordion-trigger" aria-expanded="true"><span class="accordion-q">What does Marketing Analytx do?</span><span class="accordion-plus" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="accordion-panel"><div class="accordion-panel-inner"><p class="body-md accordion-answer">Marketing Analytx provides marketing leadership and market-development services to analytical instrumentation and biotech startups. The work covers market research, positioning, brand, and messaging, technical content, product launch, and sales enablement, delivered by a small senior team rather than a large agency.</p></div></div></div>
           <div class="accordion-item"><button type="button" class="accordion-trigger" aria-expanded="false"><span class="accordion-q">How does your marketing leadership model work?</span><span class="accordion-plus" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="accordion-panel"><div class="accordion-panel-inner"><p class="body-md accordion-answer">We embed a senior marketing leader into your team part-time, usually one to three days a week, who owns strategy and direction rather than a task list. For a startup it means senior marketing judgment at the point it is needed, without carrying a full-time executive salary before there is a team to lead.</p></div></div></div>
@@ -729,12 +737,12 @@
     <section class="section-next-step" id="next-step">
       <div class="container">
         <div class="reg-divider"><span class="reg-cross" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="12" y1="4" x2="12" y2="20"/><line x1="4" y1="12" x2="20" y2="12"/></svg></span><div class="reg-hairline"></div></div>
-        <div class="eyebrow" style="margin-top:24px"><span class="eyebrow-dot eyebrow-dot-gold"></span><span class="mono" style="color:var(--grey-50)">Next step</span></div>
-        <div class="next-step-grid" style="margin-top:28px">
+        <div class="eyebrow"><span class="eyebrow-dot eyebrow-dot-gold"></span><span class="mono eyebrow-light">Next step</span></div>
+        <div class="next-step-grid">
           <h2 class="display-md next-step-headline sd-slide-left">Tell us the market and the question.</h2>
           <div class="sd-fade-up">
             <p class="body-md next-step-copy">A first call is 30 minutes and costs nothing. Bring the technology, the audience you think you have, and the number you are being measured on.</p>
-            <div class="next-step-actions"><a href="mailto:hello@marketinganalytx.com?subject=Book%20a%20Call" class="btn btn-inverse">Book a call</a><a href="#how-it-works" class="text-link" style="color:var(--burgundy-300)"><span>See how it works</span><svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></div>
+            <div class="next-step-actions"><a href="mailto:hello@marketinganalytx.com?subject=Book%20a%20Call" class="btn btn-inverse">Book a call</a><a href="#how-it-works" class="text-link text-link-light"><span>See how it works</span><svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></div>
           </div>
         </div>
       </div>
@@ -745,7 +753,7 @@
     <div class="footer-grid-bg" aria-hidden="true"></div>
     <div class="footer-flare footer-flare-1" aria-hidden="true"></div>
     <div class="footer-flare footer-flare-2" aria-hidden="true"></div>
-    <div class="container" style="position:relative;z-index:1;">
+    <div class="container container-raised">
       <div class="footer-grid">
         <div><a href="#top" aria-label="Marketing Analytx"><img class="footer-logo" src="assets/logo-horizontal-reversed-color.svg" alt="Marketing Analytx" width="200" height="56"></a></div>
         <div><h3 class="footer-col-title">Links</h3><ul class="footer-links mono"><li><a href="#why-us">Why us</a></li><li><a href="#what-we-do">What we do</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#impact">Impact</a></li></ul></div>

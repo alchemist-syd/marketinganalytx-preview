@@ -280,7 +280,8 @@
     .hiw-headline { margin-top: 56px; color: var(--white); }
     .hiw-sub { margin-top: 20px; max-width: 640px; color: rgba(248,246,247,0.85); }
     .timeline-wrap { position: relative; margin-top: 72px; }
-    .timeline-axis { position: absolute; top: 3px; left: 0; right: 0; height: 1px; background-color: var(--gold-500); transform-origin: left center; }
+    .timeline-axis { position: absolute; top: 3px; left: 0; right: 0; height: 1px; background-color: var(--gold-500); transform-origin: left center; overflow: hidden; }
+    .timeline-shimmer { position: absolute; top: -1px; height: 3px; width: 120px; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.7) 40%, rgba(201,148,30,1) 50%, rgba(255,255,255,0.7) 60%, transparent 100%); border-radius: 2px; will-change: left; }
     .timeline-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; position: relative; z-index: 2; }
     .timeline-stage { position: relative; padding-top: 32px; }
     .timeline-dot { position: absolute; top: 0; left: 0; width: 7px; height: 7px; background-color: var(--teal-500); }
@@ -539,7 +540,7 @@
         <h2 class="display-md hiw-headline sd-slide-left">90 Days to Market</h2>
         <p class="body-md hiw-sub sd-fade-up">A fixed-scope program, not a retainer. It ends with a written market position, a messaging platform a scientist will repeat accurately, and a pipeline plan built for a 12-month sales cycle.</p>
         <div class="timeline-wrap">
-          <div class="timeline-axis sd-draw-line" aria-hidden="true"></div>
+          <div class="timeline-axis sd-draw-line" aria-hidden="true"><div class="timeline-shimmer" id="timeline-shimmer"></div></div>
           <div class="timeline-grid">
             <article class="timeline-stage sd-fade-up"><span class="timeline-dot" aria-hidden="true"></span><div class="timeline-meta"><span class="mono timeline-num">01 / Weeks 1–3</span></div><h3 class="timeline-title">Evidence</h3><p class="body-md timeline-body">Interviews with your buyers, a read of the competitive field, and an honest answer on which segment pays first.</p></article>
             <article class="timeline-stage sd-fade-up"><span class="timeline-dot timeline-dot-2" aria-hidden="true"></span><div class="timeline-meta"><span class="mono timeline-num">02 / Weeks 4–7</span></div><h3 class="timeline-title">Position</h3><p class="body-md timeline-body">A claim you can defend on a specification sheet, and the messaging that carries it to each audience.</p></article>
@@ -802,6 +803,23 @@
             el.setAttribute('transform', 'rotate(' + (ba[i] + y * 0.02) + ' 350 350)');
           });
         }, {passive:true});
+      }
+    }
+
+    /* === Timeline shimmer — scroll-driven === */
+    if (!pr) {
+      var shimmer = document.getElementById('timeline-shimmer');
+      var hiwSection = document.getElementById('how-it-works');
+      if (shimmer && hiwSection) {
+        window.addEventListener('scroll', function(){
+          var rect = hiwSection.getBoundingClientRect();
+          var h = window.innerHeight;
+          var sectionH = rect.height;
+          var progress = (h - rect.top) / (sectionH + h);
+          progress = Math.max(0, Math.min(1, progress));
+          var axisW = shimmer.parentElement.offsetWidth;
+          shimmer.style.left = (progress * (axisW + 120) - 120) + 'px';
+        }, {passive: true});
       }
     }
 

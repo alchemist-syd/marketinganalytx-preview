@@ -809,16 +809,16 @@
     /* === Timeline shimmer — scroll-driven === */
     if (!pr) {
       var shimmer = document.getElementById('timeline-shimmer');
-      var hiwSection = document.getElementById('how-it-works');
-      if (shimmer && hiwSection) {
+      var axisEl = shimmer ? shimmer.parentElement : null;
+      if (shimmer && axisEl) {
         window.addEventListener('scroll', function(){
-          var rect = hiwSection.getBoundingClientRect();
+          var rect = axisEl.getBoundingClientRect();
           var h = window.innerHeight;
-          var enter = h - rect.top;
-          var travel = rect.height;
-          var progress = enter / travel;
+          var start = h * 0.7;
+          var end = -rect.height;
+          var progress = (start - rect.top) / (start - end);
           progress = Math.max(0, Math.min(1, progress));
-          var axisW = shimmer.parentElement.offsetWidth;
+          var axisW = axisEl.offsetWidth;
           shimmer.style.left = (progress * (axisW + 120) - 120) + 'px';
         }, {passive: true});
       }

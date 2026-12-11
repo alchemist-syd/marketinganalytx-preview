@@ -300,6 +300,7 @@
     .contrast-panel-teal:hover { border-color: var(--teal-500); }
     .contrast-title { font-family: var(--font-display); font-size: 24px; line-height: 30px; font-weight: 500; margin-bottom: 16px; }
     .pairing-block { margin-top: 48px; display: grid; grid-template-columns: 2fr 1fr; gap: 64px; align-items: end; }
+    .pairing-block .btn { width: fit-content; }
     .pairing-copy { max-width: 560px; color: var(--grey-800); }
 
     /* =========================================================
@@ -310,9 +311,9 @@
     .bars-frame { margin-top: 72px; display: flex; flex-direction: column; gap: 20px; }
     .bar-row { display: flex; align-items: center; gap: 32px; }
     .bar-fill { height: 64px; display: flex; align-items: center; padding: 0 28px; color: var(--white); font-family: var(--font-display); font-size: 16px; font-weight: 500; white-space: nowrap; flex-shrink: 0; border-radius: var(--radius-md); }
-    .bar-fill-burgundy { background-color: var(--burgundy-700); width: 48%; }
-    .bar-fill-teal { background-color: var(--teal-700); width: 38%; }
-    .bar-fill-gold { background-color: var(--gold-500); color: var(--burgundy-950); width: 55%; }
+    .bar-fill-burgundy { background-color: var(--burgundy-700); width: 33%; }
+    .bar-fill-teal { background-color: var(--teal-700); width: 23%; }
+    .bar-fill-gold { background-color: var(--gold-500); color: var(--burgundy-950); width: 40%; }
     .bar-detail { flex: 1; color: var(--grey-800); }
     .bar-num { flex-shrink: 0; width: 24px; }
 
@@ -381,6 +382,10 @@
     .audiences-grid { margin-top: 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
     .audience-card { background-color: var(--white); border: 1px solid var(--grey-200); border-radius: var(--radius-md); padding: 40px 44px; display: flex; gap: 24px; align-items: flex-start; transition: border-color 180ms ease; }
     .audience-card:hover { border-color: var(--burgundy-300); }
+    .audience-card-teal { background-color: var(--teal-700); border-color: var(--teal-700); color: var(--white); }
+    .audience-card-teal:hover { border-color: var(--teal-500); }
+    .audience-card-teal .audience-title { color: var(--white); }
+    .audience-card-teal .audience-num { color: var(--gold-500); }
     .audience-num { color: var(--burgundy-700); padding-top: 5px; flex-shrink: 0; }
     .audience-title { font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 500; color: var(--grey-900); margin-bottom: 18px; }
 
@@ -395,7 +400,7 @@
     .carousel-btn { width: 42px; height: 42px; border: 1px solid var(--grey-200); border-radius: var(--radius-md); display: inline-flex; align-items: center; justify-content: center; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; color: var(--burgundy-700); }
     .carousel-btn:hover, .carousel-btn-active { background-color: var(--burgundy-700); color: var(--white); border-color: var(--burgundy-700); }
     .cases-stage { margin-top: 64px; perspective: 1000px; display: flex; align-items: center; justify-content: center; gap: 16px; overflow: hidden; padding: 16px 40px; position: relative; }
-    .case-panel { background-color: var(--grey-50); border: 1px solid var(--grey-200); border-radius: var(--radius-md); padding: 48px; min-height: 320px; min-width: 340px; max-width: 400px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; transition: all 500ms cubic-bezier(0.22,1,0.36,1); transform-style: preserve-3d; }
+    .case-panel { background-color: var(--grey-50); border: 1px solid var(--grey-200); border-radius: var(--radius-md); padding: 48px; min-height: 320px; min-width: 340px; max-width: 400px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; transition: all 450ms cubic-bezier(0.25, 0.1, 0.25, 1); transform-style: preserve-3d; }
     .case-panel:hover { border-color: var(--burgundy-300); }
     .case-panel.carousel-active { opacity: 1; transform: scale(1) translateZ(0); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
     .case-panel.carousel-left { opacity: 0.5; transform: scale(0.88) translateZ(-40px) translateX(20px); }
@@ -424,6 +429,9 @@
     .articles-grid { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .article-panel { background-color: var(--white); border: 1px solid var(--grey-200); border-radius: var(--radius-md); padding: 48px; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 180ms ease; }
     .article-panel:hover { border-color: var(--burgundy-300); }
+    .article-accent-burgundy { border-left: 4px solid var(--burgundy-700); }
+    .article-accent-teal { border-left: 4px solid var(--teal-700); }
+    .article-accent-gold { border-left: 4px solid var(--gold-500); }
     .article-counter { color: var(--grey-700); }
     .article-category { color: var(--burgundy-500); margin-top: 16px; display: block; }
     .article-title { font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 500; color: var(--grey-900); margin-top: 24px; margin-bottom: 32px; }
@@ -658,7 +666,7 @@
         </div>
         <div class="audiences-grid">
           <article class="audience-card sd-slide-left"><span class="mono audience-num">01</span><div><h3 class="audience-title">Instrument manufacturers</h3><p class="body-md">Analytical instrumentation startups who need to understand their market and build a pipeline for a capital purchase.</p></div></article>
-          <article class="audience-card sd-slide-right"><span class="mono audience-num">02</span><div><h3 class="audience-title">Research labs and biotech teams</h3><p class="body-md">Biotech startups who need to work out which analytical methods characterize their product, and which instruments belong in their lab.</p></div></article>
+          <article class="audience-card audience-card-teal sd-slide-right"><span class="mono audience-num">02</span><div><h3 class="audience-title">Research labs and biotech teams</h3><p class="body-md">Biotech startups who need to work out which analytical methods characterize their product, and which instruments belong in their lab.</p></div></article>
         </div>
       </div>
     </section>
@@ -692,9 +700,9 @@
         <div class="eyebrow" style="margin-top:24px"><span class="eyebrow-dot eyebrow-dot-gold"></span><span class="mono">Insight</span></div>
         <h2 class="display-md insight-headline sd-slide-left">Audience-specific, scientifically credible marketing assets... without the jargon</h2>
         <div class="articles-grid">
-          <article class="article-panel sd-scale-in"><div><span class="mono article-counter">01 / 03</span><span class="mono article-category">White papers</span><h3 class="article-title">Six papers on method choice, positioning, and pipeline</h3></div><a href="/insight/white-papers/" class="text-link"><span>White papers</span><svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></article>
-          <article class="article-panel sd-scale-in"><div><span class="mono article-counter">02 / 03</span><span class="mono article-category">Blog</span><h3 class="article-title">Short pieces on selling technical products</h3></div><a href="/insight/blog/" class="text-link"><span>Blog</span><svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></article>
-          <article class="article-panel sd-scale-in"><div><span class="mono article-counter">03 / 03</span><span class="mono article-category">Talks</span><h3 class="article-title">Conference sessions and recorded webinars</h3></div><a href="/insight/talks/" class="text-link"><span>Talks and webinars</span><svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></article>
+          <article class="article-panel article-accent-burgundy sd-scale-in"><div><span class="mono article-counter">01 / 03</span><span class="mono article-category">White papers</span><h3 class="article-title">Six papers on method choice, positioning, and pipeline</h3></div><a href="/insight/white-papers/" class="text-link"><span>White papers</span><svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></article>
+          <article class="article-panel article-accent-teal sd-scale-in"><div><span class="mono article-counter">02 / 03</span><span class="mono article-category">Blog</span><h3 class="article-title">Short pieces on selling technical products</h3></div><a href="/insight/blog/" class="text-link"><span>Blog</span><svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></article>
+          <article class="article-panel article-accent-gold sd-scale-in"><div><span class="mono article-counter">03 / 03</span><span class="mono article-category">Talks</span><h3 class="article-title">Conference sessions and recorded webinars</h3></div><a href="/insight/talks/" class="text-link"><span>Talks and webinars</span><svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></article>
         </div>
       </div>
     </section>
@@ -991,7 +999,7 @@
                     if (idx === totalChars - 1) twQ.classList.add('tw-done');
                   }, idx * 45);
                 });
-              }, 1200);
+              }, 600);
             }
           });
         }, {threshold:0.8});

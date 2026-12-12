@@ -6,6 +6,10 @@ baseurl: ""
 # Keep these files/folders out of the build
 exclude:
   - README.md
+  - PRODUCT.md
+  - DESIGN.md
+  - .impeccable
+  - .claude
   - LICENSE
   - Gemfile
   - Gemfile.lock

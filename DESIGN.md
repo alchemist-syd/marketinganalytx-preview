@@ -127,7 +127,7 @@ It explicitly rejects generic SaaS (gradient blobs, glossy agency polish, pill-a
 
 **Key Characteristics:**
 - Flat and bordered: depth comes from color blocks and 1px hairlines, not shadows.
-- Burgundy-900 as the dark field for header, hero, process and footer; paper and white alternate in between.
+- Burgundy-900 as the dark field for header, hero, process and next step; the footer is the one exception, a cooler Teal Night, so it reads as its own block; paper and white alternate in between.
 - Mono uppercase labels as the connective tissue (indexes, hints, capsules).
 - Service scope sits one deliberate gesture away (the flip), signalled by a teal "Inspect scope" hint that keeps pulsing.
 - Script type is rare: one quote, never headings.
@@ -138,13 +138,14 @@ It explicitly rejects generic SaaS (gradient blobs, glossy agency polish, pill-a
 A burgundy-led palette with a teal technical accent and a gold annotation accent over warm-grey paper.
 
 ### Primary
-- **Burgundy Ink** (#3A1020): the dark field: header, hero, How it works, next step, footer.
+- **Burgundy Ink** (#3A1020): the dark field: header, hero, How it works, next step. (The footer is Teal Night, below.)
 - **Burgundy** (#7E2040): primary button, indexes, tag badges, active dots.
 - **Burgundy Deep** (#5c1830): primary button hover and PWA theme color.
 - **Burgundy Rose** (#c45872) and **Blush** (#e8b0be): accents and hairlines on dark (`rgba(232,176,190,0.28)` as `line-on-dark`); Burgundy Mist (#faf0f3) for the lightest tint.
 
 ### Secondary
 - **Teal Deep** (#166872): accent button, feature cards, link colour for case links. Teal (#249eae) is the hover, focus ring and eyebrow dot; Teal Light (#50b5c2) is for hints on dark.
+- **Teal Night** (#0a2f36): the footer ground only. Chosen over a deeper burgundy, which reads as muddy brown under the warm bokeh glows, and it breaks the seam with the Burgundy Ink next step above. Footer hairlines are `rgba(124,204,214,0.26)`, labels Teal 300 (#7cccd6).
 
 ### Tertiary
 - **Gold** (#c9941e): numerals on dark, callout rule, open FAQ item, the gold capsule and bar. Gold Deep (#b5850f) is the hover.
@@ -156,7 +157,7 @@ A burgundy-led palette with a teal technical accent and a gold annotation accent
 ### Named Rules
 **The Three-Pen Rule.** Burgundy, teal and gold rotate across sets of three (bars, timeline dots, article rules). Never use all three inside one component, and never add a fourth hue.
 
-**The Dark Field Rule.** Dark sections are always Burgundy Ink, never black or grey. Pure #000 and #fff text on large areas are avoided; body on dark is `rgba(248,246,247,0.85)`.
+**The Dark Field Rule.** Dark sections are Burgundy Ink, with one owner-approved exception: the footer is Teal Night (#0a2f36). Never black or grey. Pure #000 and #fff text on large areas are avoided; body on dark is `rgba(248,246,247,0.85)`.
 
 ## Typography
 
@@ -226,10 +227,13 @@ Hairline Graphite Muted rules; open item floods Gold with an 8px radius and a ro
 ### Navigation
 Sticky burgundy ink header, 60px logo, 14px Gotham Book links in Paper that turn Teal on hover; nav becomes a scrollable second row under 720px.
 
+### Footer
+Teal Night (#0a2f36) block that closes the page, set against the Burgundy Ink next-step section above it. A 4px spectrum stripe opens it; the 28px graph-paper grid starts at that hard edge (no fade, so the texture change is part of the divider); two soft teal glows stay. Layout mirrors the next step: 5fr/7fr split with a 48px gap. Left: 64px reversed logo, one-line descriptor (the page title wording), and the contact email with a hairline underline. Right: three link columns (Pages, Social, Legal), each headed by a mono 11px Teal 300 label with a Three-Pen dot (teal, gold, burgundy) over a hairline; links are 15px Gotham Medium in Paper, 36px tall, turning Gold 400 on hover; external links carry a small arrow and a screen-reader "opens in a new tab". Bottom bar: hairline, mono copyright, "Back to top". Under 720px it stacks: brand block, then Pages left with Social over Legal on the right.
+
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use Burgundy Ink (#3A1020) for every dark section and Burgundy (#7E2040) for primary actions.
+- **Do** use Burgundy Ink (#3A1020) for every dark section except the footer (Teal Night #0a2f36), and Burgundy (#7E2040) for primary actions.
 - **Do** label with mono uppercase 11px and `NN /` indexes to keep the lab-notebook voice.
 - **Do** separate surfaces with 1px hairlines and tonal blocks; keep radii at 4/8/12px.
 - **Do** keep the 2px Teal focus ring and honour `prefers-reduced-motion` (poster replaces video, marquees stop, cards stop flipping and show both faces).

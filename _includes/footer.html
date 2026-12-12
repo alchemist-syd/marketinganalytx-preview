@@ -1,38 +1,48 @@
 <footer class="site-footer">
+  <div class="footer-stripe" aria-hidden="true"></div>
   <div class="footer-grid-bg" aria-hidden="true"></div>
   <div class="footer-flare footer-flare-1" aria-hidden="true"></div>
   <div class="footer-flare footer-flare-2" aria-hidden="true"></div>
   <div class="container container-raised">
-    <div class="footer-grid">
-      <div><a href="/" aria-label="Marketing Analytx"><img class="footer-logo" src="/assets/logo-horizontal-reversed-color.svg" alt="Marketing Analytx" width="200" height="56"></a></div>
-      <div>
-        <h3 class="footer-col-title">Pages</h3>
-        <ul class="footer-links mono">
-          <li><a href="/services/">Services</a></li>
-          <li><a href="/analytx-method/overview/">The Method</a></li>
-          <li><a href="/how-it-works/">How It Works</a></li>
-          <li><a href="/impact/">Impact</a></li>
-          <li><a href="/insight/">Insight</a></li>
-          <li><a href="/about/">About</a></li>
-        </ul>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo-link" aria-label="Marketing Analytx, home"><img class="footer-logo" src="/assets/logo-horizontal-reversed-color.svg" alt="" width="200" height="56"></a>
+        <p class="footer-tagline">Marketing for analytical instrumentation and biotech startups.</p>
+        <a class="footer-email" href="mailto:hello@marketinganalytx.com">hello@marketinganalytx.com</a>
       </div>
-      <div>
-        <h3 class="footer-col-title">Social</h3>
-        <ul class="footer-links mono">
-          <li><a href="https://linkedin.com/company/marketing-analytx" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://x.com/marketanalytx" target="_blank" rel="noopener noreferrer">X</a></li>
-          <li><a href="https://www.youtube.com/@marketinganalytx" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="footer-col-title">Legal</h3>
-        <ul class="footer-links mono">
-          <li><a href="/privacy/">Privacy</a></li>
-          <li><a href="/terms/">Terms</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
-      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div class="footer-col footer-col-teal">
+          <h3 class="footer-col-title mono"><span class="footer-dot" aria-hidden="true"></span>Pages</h3>
+          <ul class="footer-links">
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/analytx-method/overview/">The Method</a></li>
+            <li><a href="/how-it-works/">How It Works</a></li>
+            <li><a href="/impact/">Impact</a></li>
+            <li><a href="/insight/">Insight</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-col-gold">
+          <h3 class="footer-col-title mono"><span class="footer-dot" aria-hidden="true"></span>Social</h3>
+          <ul class="footer-links">
+            <li><a href="https://linkedin.com/company/marketing-analytx" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="footer-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://x.com/marketanalytx" target="_blank" rel="noopener noreferrer">X<svg class="footer-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.youtube.com/@marketinganalytx" target="_blank" rel="noopener noreferrer">YouTube<svg class="footer-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg><span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-col-burgundy">
+          <h3 class="footer-col-title mono"><span class="footer-dot" aria-hidden="true"></span>Legal</h3>
+          <ul class="footer-links">
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/terms/">Terms</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
-    <div class="footer-bottom mono"><span>&copy; {{ 'now' | date: '%Y' }} MARKETING ANALYTX</span><span>ALL RIGHTS RESERVED</span></div>
+    <div class="footer-bottom mono">
+      <span>&copy; {{ 'now' | date: '%Y' }} Marketing Analytx. All rights reserved.</span>
+      <a class="footer-top" href="#top">Back to top<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg></a>
+    </div>
   </div>
 </footer>

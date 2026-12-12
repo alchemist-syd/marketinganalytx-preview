@@ -246,11 +246,7 @@ html:not(.js-animate) .flip-face-back { transform: none; visibility: visible; ma
 .accordion-answer { padding: 0 28px 28px 28px; color: var(--grey-900); max-width: 720px; }
 
 /* =========================================================
-
-/* =========================================================
    NEXT STEP
-   ========================================================= */
-   NEXT STEP & FOOTER
    ========================================================= */
 .section-next-step { background-color: var(--burgundy-900); color: var(--grey-50); padding: var(--section-y) 0; overflow: hidden; }
 .next-step-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; margin-top: 28px; }

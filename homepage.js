@@ -1,0 +1,283 @@
+/* ==========================================================
+   HOMEPAGE.JS — only loaded by index.html
+   ========================================================== */
+(function(){
+  'use strict';
+  var pr = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* === Hero entrance animation === */
+  if (!pr) {
+    document.documentElement.classList.add('js-animate');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      document.documentElement.classList.add('hero-loaded');
+    })});
+  }
+
+  /* === Flip cards === */
+  document.querySelectorAll('.flip-card').forEach(function(c){
+    c.setAttribute('aria-label', 'Show details');
+    var tog = function(){
+      var f = c.classList.toggle('is-flipped');
+      c.setAttribute('aria-pressed', String(f));
+      c.setAttribute('aria-label', f ? 'Show summary' : 'Show details');
+    };
+    c.addEventListener('click', tog);
+    c.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); }
+    });
+  });
+
+  /* === Flip card hint pulse === */
+  if (!pr && 'IntersectionObserver' in window) {
+    var flipHints = document.querySelectorAll('.flip-face:not(.flip-face-back) .flip-hint');
+    if (flipHints.length) {
+      var hintIO = new IntersectionObserver(function(en){
+        en.forEach(function(e){
+          if (e.isIntersecting) {
+            e.target.classList.add('hint-pulse');
+            hintIO.unobserve(e.target);
+          }
+        });
+      }, {threshold:0.5});
+      flipHints.forEach(function(h){ hintIO.observe(h); });
+    }
+  }
+
+  /* === Impact carousel === */
+  var caseData = [
+    { tag: 'Analytical instrumentation', title: 'Nanoparticle counting startup', desc: 'Developing the US market for a nanoparticle counting platform — key account identification, competitive strategy, go-to-market planning, and digital marketing.' },
+    { tag: 'Analytical instrumentation', title: 'Nanoparticle sizing startup', desc: 'Sales, marketing, and strategic development for a nanoparticle sizing instrument entering the US market. Competitive positioning, key account mapping, and demand generation.' },
+    { tag: 'Medical devices & SaaS', title: 'Medical device SaaS company', desc: 'Product management, marketing, and sales development consulting. Full documentation set for product development, validation, regulatory, and support. Growth strategy and VC fundraising advisory.' },
+    { tag: 'Stability & rheology', title: 'Stability analysis company', desc: 'Social media management and conference planning for a manufacturer of stability analysis instrumentation for emulsions, dispersions, and concentrated systems.' },
+    { tag: 'SaaS · Particle characterization', title: 'Particle Analytx', desc: 'Instrument-agnostic image analysis platform with ML classification models. Reconciles cross-instrument data into a common framework, eliminating vendor lock-in in regulated environments.' }
+  ];
+  var cStage = document.getElementById('cases-stage');
+  var cDots = document.getElementById('carousel-dots');
+  var cNext = document.getElementById('case-next');
+  var cPrev = document.getElementById('case-prev');
+  var cIdx = 0;
+  var cPanels = [];
+  var cDotEls = [];
+  var arrowSvg = '<svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>';
+  if (cStage && cNext && cPrev) {
+    var total = caseData.length;
+    caseData.forEach(function(c, i) {
+      var n = i + 1;
+      var el = document.createElement('article');
+      el.className = 'case-panel carousel-hidden';
+      el.innerHTML = '<div class="case-top"><span class="mono case-counter">' + (n < 10 ? '0' : '') + n + ' / ' + (total < 10 ? '0' : '') + total + '</span><span class="mono tag-badge">' + c.tag + '</span></div><div class="case-bottom"><h3 class="case-title">' + c.title + '</h3><p class="case-desc body-sm">' + c.desc + '</p><a href="mailto:hello@marketinganalytx.com?subject=Book%20a%20Call" class="text-link case-link"><span>Read case study</span>' + arrowSvg + '</a></div>';
+      cStage.appendChild(el);
+      cPanels.push(el);
+    });
+    for (var j = 0; j < total; j++) {
+      var dot = document.createElement('div');
+      dot.className = 'carousel-dot';
+      cDots.appendChild(dot);
+      cDotEls.push(dot);
+    }
+    function updateCarousel() {
+      var li = (cIdx - 1 + total) % total;
+      var ri = (cIdx + 1) % total;
+      cPanels.forEach(function(p, i) {
+        if (i === li) { p.className = 'case-panel carousel-left'; }
+        else if (i === cIdx) { p.className = 'case-panel carousel-active'; }
+        else if (i === ri) { p.className = 'case-panel carousel-right'; }
+        else { p.className = 'case-panel carousel-hidden'; }
+      });
+      cDotEls.forEach(function(d, i) {
+        d.className = 'carousel-dot' + (i === cIdx ? ' is-active' : '');
+      });
+    }
+    updateCarousel();
+    cNext.addEventListener('click', function(){ cIdx = (cIdx + 1) % total; updateCarousel(); });
+    cPrev.addEventListener('click', function(){ cIdx = (cIdx - 1 + total) % total; updateCarousel(); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight') { cIdx = (cIdx + 1) % total; updateCarousel(); }
+      if (e.key === 'ArrowLeft') { cIdx = (cIdx - 1 + total) % total; updateCarousel(); }
+    });
+  }
+
+  /* === Marquee scroll-velocity === */
+  if (!pr) {
+    var lY = window.scrollY, vel = 0;
+    var rows = document.querySelectorAll('.marquee-row');
+    var marqueeRunning = true;
+    var um = function(){
+      if (!marqueeRunning) return;
+      var cY = window.scrollY;
+      vel = vel * 0.85 + Math.abs(cY - lY) * 0.15;
+      lY = cY;
+      var r = Math.min(3.5, 1 + vel * 0.06);
+      rows.forEach(function(rw){ rw.getAnimations().forEach(function(a){ a.playbackRate = r; }); });
+      requestAnimationFrame(um);
+    };
+    document.addEventListener('visibilitychange', function(){
+      if (!document.hidden) { marqueeRunning = true; requestAnimationFrame(um); }
+      else { marqueeRunning = false; }
+    });
+    requestAnimationFrame(um);
+  }
+
+  /* === Stat counter animation === */
+  if (!pr && 'IntersectionObserver' in window) {
+    var ctr = document.querySelectorAll('[data-count-to]');
+    var cio = new IntersectionObserver(function(en){
+      en.forEach(function(ent){
+        var el = ent.target, tgt = parseInt(el.dataset.countTo, 10), sfx = el.dataset.countSuffix || '';
+        if (ent.isIntersecting) {
+          var st = performance.now();
+          var an = function(now){
+            var p = Math.min((now - st) / 1200, 1);
+            el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * tgt) + sfx;
+            if (p < 1) requestAnimationFrame(an);
+          };
+          requestAnimationFrame(an);
+        } else { el.textContent = '0' + sfx; }
+      });
+    }, {threshold:0.4});
+    ctr.forEach(function(c){ cio.observe(c); });
+  }
+
+  /* === Sigmoid wave parallax === */
+  if (!pr) {
+    var wvs = document.querySelectorAll('.sigmoid-wave');
+    var fct = [0.08, -0.05, 0.065];
+    window.addEventListener('scroll', function(){
+      var y = window.scrollY;
+      wvs.forEach(function(w,i){ w.style.transform = 'translateX(' + (y * fct[i]) + 'px)'; });
+    }, {passive:true});
+  }
+
+  /* === Orbital ellipse rotation === */
+  if (!pr) {
+    var orb = document.getElementById('orbital-svg');
+    if (orb) {
+      var ells = orb.querySelectorAll('ellipse');
+      var ba = [0, 36, 72, 108, 144];
+      window.addEventListener('scroll', function(){
+        var y = window.scrollY;
+        ells.forEach(function(el,i){
+          el.setAttribute('transform', 'rotate(' + (ba[i] + y * 0.02) + ' 350 350)');
+        });
+      }, {passive:true});
+    }
+  }
+
+  /* === Timeline shimmer — scroll-driven === */
+  if (!pr) {
+    var shimmer = document.getElementById('timeline-shimmer');
+    var axisEl = shimmer ? shimmer.parentElement : null;
+    if (shimmer && axisEl) {
+      window.addEventListener('scroll', function(){
+        var rect = axisEl.getBoundingClientRect();
+        var h = window.innerHeight;
+        var start = h * 0.7;
+        var end = -rect.height;
+        var progress = (start - rect.top) / (start - end);
+        progress = Math.max(0, Math.min(1, progress));
+        var axisW = axisEl.offsetWidth;
+        shimmer.style.left = (progress * (axisW + 120) - 120) + 'px';
+      }, {passive: true});
+    }
+  }
+
+  /* === Typewriter quote === */
+  if (!pr) {
+    var twQ = document.getElementById('typewriter-quote');
+    if (twQ && 'IntersectionObserver' in window) {
+      var twText = twQ.textContent;
+      twQ.innerHTML = '';
+      for (var i = 0; i < twText.length; i++) {
+        var sp = document.createElement('span');
+        sp.className = 'tw-char';
+        sp.textContent = twText[i];
+        twQ.appendChild(sp);
+      }
+      var twChars = twQ.querySelectorAll('.tw-char');
+      var twStarted = false;
+      var twTarget = twQ.closest('.sf-callout') || twQ;
+      var twIO = new IntersectionObserver(function(en){
+        en.forEach(function(e){
+          if (e.isIntersecting && !twStarted) {
+            twStarted = true;
+            setTimeout(function(){
+              var totalChars = twChars.length;
+              twChars.forEach(function(c, idx){
+                setTimeout(function(){
+                  c.style.visibility = 'visible';
+                  if (idx === totalChars - 1) twQ.classList.add('tw-done');
+                }, idx * 45);
+              });
+            }, 600);
+          }
+        });
+      }, {threshold:0.8});
+      twIO.observe(twTarget);
+    }
+  }
+
+  /* === Ambient glow canvas === */
+  if (!pr) {
+    var cv = document.getElementById('bokeh-canvas');
+    if (cv) {
+      var cx = cv.getContext('2d');
+      if (cx) {
+        var w = 0, h = 0, dp = Math.min(window.devicePixelRatio || 1, 2);
+        var rs = function(){
+          w = window.innerWidth; h = window.innerHeight;
+          dp = Math.min(window.devicePixelRatio || 1, 2);
+          cv.width = Math.round(w * dp); cv.height = Math.round(h * dp);
+          cx.setTransform(dp, 0, 0, dp, 0, 0);
+        };
+        rs();
+        window.addEventListener('resize', rs);
+
+        var glows = [
+          {x:0.12, y:0.15, r:260, pf:0.08, ph:0,   c:'22,104,114'},
+          {x:0.88, y:0.1,  r:200, pf:0.12, ph:1.5, c:'201,148,30'},
+          {x:0.5,  y:0.45, r:320, pf:0.06, ph:3,   c:'36,158,174'},
+          {x:0.2,  y:0.7,  r:240, pf:0.1,  ph:4.5, c:'201,148,30'},
+          {x:0.78, y:0.85, r:280, pf:0.09, ph:2,   c:'126,32,64'}
+        ];
+        var sY = 0, glowT = 0;
+        var dks = document.querySelectorAll('.hero-section,.section-how-it-works,.section-next-step');
+        var gvt = function(){
+          var vm = sY + h / 2;
+          for (var s of dks) {
+            var r = s.getBoundingClientRect();
+            var t = r.top + sY, b = t + r.height;
+            if (vm >= t && vm <= b) return 'd';
+          }
+          return 'l';
+        };
+        var df = function(){
+          cx.clearRect(0, 0, w, h);
+          glowT += 0.002;
+          var st = gvt();
+          var alpha = st === 'd' ? 0.16 : 0.10;
+          glows.forEach(function(g){
+            var ox = Math.sin(glowT + g.ph) * 25;
+            var oy = Math.cos(glowT * 0.7 + g.ph) * 18;
+            var py = g.y * h * 2.5 - sY * g.pf;
+            py = ((py % (h + g.r * 2)) + h + g.r * 2) % (h + g.r * 2) - g.r;
+            var gd = cx.createRadialGradient(g.x * w + ox, py + oy, 0, g.x * w + ox, py + oy, g.r);
+            gd.addColorStop(0, 'rgba(' + g.c + ',' + alpha + ')');
+            gd.addColorStop(0.5, 'rgba(' + g.c + ',' + (alpha * 0.4) + ')');
+            gd.addColorStop(1, 'transparent');
+            cx.fillStyle = gd;
+            cx.fillRect(0, 0, w, h);
+          });
+        };
+        window.addEventListener('scroll', function(){ sY = window.scrollY; if (glowRunning) requestAnimationFrame(df); }, {passive:true});
+        var glowRunning = true;
+        var glowLoop = function(){ if (!glowRunning) return; requestAnimationFrame(df); requestAnimationFrame(glowLoop); };
+        document.addEventListener('visibilitychange', function(){
+          if (!document.hidden) { glowRunning = true; glowLoop(); }
+          else { glowRunning = false; }
+        });
+        glowLoop();
+      }
+    }
+  }
+
+})();

@@ -1,0 +1,22 @@
+title: Marketing Analytx
+description: Marketing leadership and market development for analytical instrumentation and biotech startups.
+url: https://preview.marketinganalytx.com
+baseurl: ""
+
+# Keep these files/folders out of the build
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+
+# Don't process these — copy them straight through
+include:
+  - _redirects
+
+# Permalink style for pages
+permalink: pretty
+
+# No blog collection needed yet — pages are all standalone HTML

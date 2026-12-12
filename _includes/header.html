@@ -1,0 +1,15 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" aria-label="Marketing Analytx Home"><img class="header-logo" src="/assets/logo-horizontal-reversed-color.svg" alt="Marketing Analytx" width="180" height="60"></a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="/services/"{% if page.nav == 'services' %} class="is-current" aria-current="page"{% endif %}>Services</a>
+      <a href="/analytx-method/overview/"{% if page.nav == 'method' %} class="is-current" aria-current="page"{% endif %}>The Method</a>
+      <a href="/how-it-works/"{% if page.nav == 'how' %} class="is-current" aria-current="page"{% endif %}>How It Works</a>
+      <a href="/impact/"{% if page.nav == 'impact' %} class="is-current" aria-current="page"{% endif %}>Impact</a>
+      <a href="/insight/"{% if page.nav == 'insight' %} class="is-current" aria-current="page"{% endif %}>Insight</a>
+      <a href="/about/"{% if page.nav == 'about' %} class="is-current" aria-current="page"{% endif %}>About</a>
+    </nav>
+    <a href="/contact/" class="btn btn-gold">Book a call</a>
+  </div>
+</header>

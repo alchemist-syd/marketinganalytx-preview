@@ -15,11 +15,26 @@
 
   /* === Flip cards === */
   document.querySelectorAll('.flip-card').forEach(function(c){
-    c.setAttribute('aria-label', 'Show details');
+    var front = c.querySelector('.flip-face:not(.flip-face-back)');
+    var back = c.querySelector('.flip-face-back');
+    var title = c.querySelector('.service-title');
+
+    /* Let the card's own title serve as its accessible name */
+    if (title) {
+      var titleId = 'fc-title-' + Math.random().toString(36).substr(2, 6);
+      title.id = titleId;
+      c.setAttribute('aria-labelledby', titleId);
+    }
+    c.removeAttribute('aria-label');
+
+    /* Back face hidden from screen readers until flipped */
+    if (back) back.setAttribute('aria-hidden', 'true');
+
     var tog = function(){
       var f = c.classList.toggle('is-flipped');
       c.setAttribute('aria-pressed', String(f));
-      c.setAttribute('aria-label', f ? 'Show summary' : 'Show details');
+      if (front) front.setAttribute('aria-hidden', f ? 'true' : 'false');
+      if (back) back.setAttribute('aria-hidden', f ? 'false' : 'true');
     };
     c.addEventListener('click', tog);
     c.addEventListener('keydown', function(e){
@@ -61,10 +76,26 @@
   var arrowSvg = '<svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>';
   if (cStage && cNext && cPrev) {
     var total = caseData.length;
+
+    /* ARIA: make the stage a labelled carousel region */
+    cStage.setAttribute('role', 'region');
+    cStage.setAttribute('aria-roledescription', 'carousel');
+    cStage.setAttribute('aria-label', 'Case studies');
+
+    /* Live region for screen reader announcements */
+    var liveRegion = document.createElement('div');
+    liveRegion.setAttribute('aria-live', 'polite');
+    liveRegion.setAttribute('aria-atomic', 'true');
+    liveRegion.className = 'sr-only';
+    cStage.parentNode.insertBefore(liveRegion, cStage.nextSibling);
+
     caseData.forEach(function(c, i) {
       var n = i + 1;
       var el = document.createElement('article');
       el.className = 'case-panel carousel-hidden';
+      el.setAttribute('role', 'group');
+      el.setAttribute('aria-roledescription', 'slide');
+      el.setAttribute('aria-label', 'Slide ' + n + ' of ' + total + ': ' + c.title);
       el.innerHTML = '<div class="case-top"><span class="mono case-counter">' + (n < 10 ? '0' : '') + n + ' / ' + (total < 10 ? '0' : '') + total + '</span><span class="mono tag-badge">' + c.tag + '</span></div><div class="case-bottom"><h3 class="case-title">' + c.title + '</h3><p class="case-desc body-sm">' + c.desc + '</p><a href="mailto:hello@marketinganalytx.com?subject=Book%20a%20Call" class="text-link case-link"><span>Read case study</span>' + arrowSvg + '</a></div>';
       cStage.appendChild(el);
       cPanels.push(el);
@@ -72,21 +103,41 @@
     for (var j = 0; j < total; j++) {
       var dot = document.createElement('div');
       dot.className = 'carousel-dot';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', 'Go to slide ' + (j + 1));
+      dot.setAttribute('tabindex', '0');
+      (function(idx){
+        dot.addEventListener('click', function(){ cIdx = idx; updateCarousel(); });
+        dot.addEventListener('keydown', function(e){
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cIdx = idx; updateCarousel(); }
+        });
+      })(j);
       cDots.appendChild(dot);
       cDotEls.push(dot);
     }
+    cDots.setAttribute('role', 'tablist');
+    cDots.setAttribute('aria-label', 'Case study slides');
+
     function updateCarousel() {
       var li = (cIdx - 1 + total) % total;
       var ri = (cIdx + 1) % total;
       cPanels.forEach(function(p, i) {
+        var isActive = (i === cIdx);
         if (i === li) { p.className = 'case-panel carousel-left'; }
-        else if (i === cIdx) { p.className = 'case-panel carousel-active'; }
+        else if (isActive) { p.className = 'case-panel carousel-active'; }
         else if (i === ri) { p.className = 'case-panel carousel-right'; }
         else { p.className = 'case-panel carousel-hidden'; }
+        p.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        p.inert = !isActive;
       });
       cDotEls.forEach(function(d, i) {
-        d.className = 'carousel-dot' + (i === cIdx ? ' is-active' : '');
+        var active = (i === cIdx);
+        d.className = 'carousel-dot' + (active ? ' is-active' : '');
+        d.setAttribute('aria-selected', active ? 'true' : 'false');
+        d.setAttribute('tabindex', active ? '0' : '-1');
       });
+      /* Announce to screen readers */
+      liveRegion.textContent = caseData[cIdx].title + ', slide ' + (cIdx + 1) + ' of ' + total;
     }
     updateCarousel();
     cNext.addEventListener('click', function(){ cIdx = (cIdx + 1) % total; updateCarousel(); });
@@ -95,6 +146,24 @@
       if (e.key === 'ArrowRight') { cIdx = (cIdx + 1) % total; updateCarousel(); }
       if (e.key === 'ArrowLeft') { cIdx = (cIdx - 1 + total) % total; updateCarousel(); }
     });
+
+    /* Touch swipe support */
+    var touchStartX = 0;
+    var touchStartY = 0;
+    cStage.addEventListener('touchstart', function(e){
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, {passive: true});
+    cStage.addEventListener('touchend', function(e){
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = e.changedTouches[0].clientY - touchStartY;
+      /* Only trigger if horizontal swipe is dominant and > 40px */
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0) { cIdx = (cIdx + 1) % total; }
+        else { cIdx = (cIdx - 1 + total) % total; }
+        updateCarousel();
+      }
+    }, {passive: true});
   }
 
   /* === Marquee scroll-velocity === */

@@ -25,6 +25,10 @@
   {% if page.extra_css %}{% for css in page.extra_css %}<link rel="stylesheet" href="{{ css }}">
   {% endfor %}{% endif %}
   {{ page.head_extra }}
+  <noscript><style>
+    .sd-fade-up, .sd-slide-left, .sd-slide-right, .sd-scale-in { opacity: 1 !important; transform: none !important; }
+    .spectrum-stripe, .reg-hairline { transform: scaleX(1) !important; }
+  </style></noscript>
 </head>
 <body>
   {% include header.html %}

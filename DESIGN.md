@@ -191,7 +191,7 @@ components:
 
 **Creative North Star: "The Lab Notebook"**
 
-A rigorous record with one handwritten voice. The system borrows from instrument documentation: mono spec labels, numbered indexes (`01 / SPEC`), registration crosses, 28px grid paper, hairline rules. Against that precision sits a deep burgundy field and a single script flourish (Amsterdam), the human who signs the page. Burgundy carries the brand, teal marks the technical and the "inspect" gesture, and gold is the annotation pen.
+A rigorous record. The system borrows from instrument documentation: mono spec labels, numbered indexes (`01 / SPEC`), registration crosses, 28px grid paper, hairline rules. Against that precision sits a deep burgundy field and an Amsterdam script quote. Burgundy carries the brand, teal marks the technical and the "inspect" gesture, and gold is the annotation pen.
 
 The mood is rigorous but warm, confident and unhurried. Marquees run for 140 seconds a lap, scroll reveals are slow fades, and nothing shouts. The site speaks to scientists who punish sloppiness, so decoration is always instrument-derived (grids, orbitals, waves, spectra) rather than ornamental.
 
@@ -202,7 +202,6 @@ It explicitly rejects generic SaaS (gradient blobs, glossy agency polish, pill-a
 - Burgundy-900 as the dark field for header, hero, process and next step; the footer is the one exception, a cooler Teal Night, so it reads as its own block; paper and white alternate in between.
 - Mono uppercase labels as the connective tissue (indexes, hints, capsules).
 - Service scope sits one deliberate gesture away (the flip), signalled by a teal "Inspect scope" hint that keeps pulsing.
-- Script type is rare: one quote, never headings.
 - Three accents rotate in sequence (burgundy, teal, gold) across numbered items.
 
 ## Colors
@@ -251,12 +250,9 @@ Gotham Medium at tight tracking gives headlines a confident, geometric voice; mo
 - **Title** (500, 20px/28px; 24px for contrast panels, 28px for timeline stages): card and stage titles.
 - **Body** (400, 16px/26px; large 18/28, small 13/20): copy; measure capped at 560px (380px for narrow notes).
 - **Label** (mono 500, 11px/16px, uppercase, 0.08em): eyebrows, index numbers, scope labels, specs. 13px in capsules.
-- **Script** (Amsterdam, 28px, 1.55): the single "overwhelmed" quote only.
+- **Script** (Amsterdam, 28px, 1.55): the "overwhelmed" quote on the home page.
 
 Inner pages step the scale down by one: the page-hero `h1` and every section opener set at Headline size, and only the home hero uses Display. Long-form headings (blog, white paper, legal) are Title size; white-paper section headings add a mono burgundy index and a trailing hairline. Legal copy is 14px/24px. Stat numbers reuse Display size in Burgundy (Gold on dark); the diagnostic score is 36-48px with tabular figures.
-
-### Named Rules
-**The One Signature Rule.** Amsterdam script appears once per page as a human voice. It is never a heading or a label.
 
 ## Layout
 
@@ -381,7 +377,6 @@ A centred 560px column with twice the section padding: mono Burgundy code or eye
 ### Don't:
 - **Don't** use gradient blobs, glossy shadows, or pill-and-glow cards (generic SaaS).
 - **Don't** drift toward cold white-and-blue lab imagery (clinical sterile).
-- **Don't** set Amsterdam script as a heading or label; it is a single signature quote.
 - **Don't** introduce a hue outside the fixed burgundy, teal and gold palette.
 - **Don't** limit the hint pulse, reword the Outcome lines, or invent outcomes, names or testimonials.
 - **Don't** use pure black or grey for dark sections, or add box-shadows beyond the carousel lift.

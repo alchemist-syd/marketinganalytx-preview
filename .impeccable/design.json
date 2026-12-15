@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T21:25:58+00:00",
+  "generatedAt": "2026-12-15T23:10:48+00:00",
   "title": "Design System: Marketing Analytx",
   "extensions": {
     "colorMeta": {
@@ -162,8 +162,8 @@
         "purpose": "Eyebrows, NN / indexes, breadcrumbs, tags, table headers."
       },
       "script": {
-        "displayName": "Signature script",
-        "purpose": "One quote per page; never a heading or label."
+        "displayName": "Script",
+        "purpose": "The overwhelmed quote on the home page."
       }
     },
     "shadows": [
@@ -320,13 +320,12 @@
   ],
   "narrative": {
     "northStar": "The Lab Notebook",
-    "overview": "A rigorous record with one handwritten voice. The system borrows from instrument documentation: mono spec labels, numbered indexes (`01 / SPEC`), registration crosses, 28px grid paper, hairline rules. Against that precision sits a deep burgundy field and a single script flourish (Amsterdam), the human who signs the page. Burgundy carries the brand, teal marks the technical and the \"inspect\" gesture, and gold is the annotation pen.\n\nThe mood is rigorous but warm, confident and unhurried. Marquees run for 140 seconds a lap, scroll reveals are slow fades, and nothing shouts. The site speaks to scientists who punish sloppiness, so decoration is always instrument-derived (grids, orbitals, waves, spectra) rather than ornamental.\n\nIt explicitly rejects generic SaaS (gradient blobs, glossy agency polish, pill-and-shadow cards) and clinical sterility (cold white-and-blue biotech clichés).",
+    "overview": "A rigorous record. The system borrows from instrument documentation: mono spec labels, numbered indexes (`01 / SPEC`), registration crosses, 28px grid paper, hairline rules. Against that precision sits a deep burgundy field and an Amsterdam script quote. Burgundy carries the brand, teal marks the technical and the \"inspect\" gesture, and gold is the annotation pen.\n\nThe mood is rigorous but warm, confident and unhurried. Marquees run for 140 seconds a lap, scroll reveals are slow fades, and nothing shouts. The site speaks to scientists who punish sloppiness, so decoration is always instrument-derived (grids, orbitals, waves, spectra) rather than ornamental.\n\nIt explicitly rejects generic SaaS (gradient blobs, glossy agency polish, pill-and-shadow cards) and clinical sterility (cold white-and-blue biotech clichés).",
     "keyCharacteristics": [
       "Flat and bordered: depth comes from color blocks and 1px hairlines, not shadows.",
       "Burgundy-900 as the dark field for header, hero, process and next step; the footer is the one exception, a cooler Teal Night, so it reads as its own block; paper and white alternate in between.",
       "Mono uppercase labels as the connective tissue (indexes, hints, capsules).",
       "Service scope sits one deliberate gesture away (the flip), signalled by a teal \"Inspect scope\" hint that keeps pulsing.",
-      "Script type is rare: one quote, never headings.",
       "Three accents rotate in sequence (burgundy, teal, gold) across numbered items."
     ],
     "rules": [
@@ -334,11 +333,6 @@
         "name": "The Dark Field Rule",
         "body": "Dark sections are Burgundy Ink, with one owner-approved exception: the footer is Teal Night (#0a2f36). Never black or grey. Pure #000 and #fff text on large areas are avoided; body on dark is `rgba(248,246,247,0.85)`.",
         "section": "colors"
-      },
-      {
-        "name": "The One Signature Rule",
-        "body": "Amsterdam script appears once per page as a human voice. It is never a heading or a label.",
-        "section": "typography"
       },
       {
         "name": "The Hairline Rule",
@@ -364,7 +358,6 @@
     "donts": [
       "**Don't** use gradient blobs, glossy shadows, or pill-and-glow cards (generic SaaS).",
       "**Don't** drift toward cold white-and-blue lab imagery (clinical sterile).",
-      "**Don't** set Amsterdam script as a heading or label; it is a single signature quote.",
       "**Don't** introduce a hue outside the fixed burgundy, teal and gold palette.",
       "**Don't** limit the hint pulse, reword the Outcome lines, or invent outcomes, names or testimonials.",
       "**Don't** use pure black or grey for dark sections, or add box-shadows beyond the carousel lift.",

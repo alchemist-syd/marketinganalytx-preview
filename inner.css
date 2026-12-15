@@ -347,6 +347,11 @@
   font-style: normal;
 }
 .article-body blockquote p { color: var(--grey-900); font-weight: 500; max-width: none; margin-bottom: 0; }
+.article-body a { color: var(--teal-700); text-decoration: underline; text-underline-offset: 2px; }
+.article-body .article-sources { font-size: 14px; line-height: 22px; }
+.article-body .article-sources li { overflow-wrap: anywhere; }
+.article-body .article-byline { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--grey-200); font-size: 14px; line-height: 22px; color: var(--grey-700); }
+.article-body .faq-q { margin-bottom: 0.25rem; }
 
 /* Article meta */
 .article-meta {

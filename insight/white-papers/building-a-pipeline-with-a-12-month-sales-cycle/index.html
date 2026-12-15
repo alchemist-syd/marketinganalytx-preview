@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Building pipeline with a long sales cycle"
-description: "How to build and manage a pipeline for a 12-month capital equipment sales cycle."
+title: "Building a pipeline with a 12-month sales cycle"
+description: "Forecasting, nurture, and stage definitions for a capital purchase with four people in the decision."
 nav: insight
 css: white-paper.css
 js: white-paper.js
@@ -16,7 +16,7 @@ js: white-paper.js
       <span class="bc-sep" aria-hidden="true">/</span>
       <a href="/insight/white-papers/">White papers</a>
       <span class="bc-sep" aria-hidden="true">/</span>
-      <span class="bc-current">Building pipeline with a long sales cycle</span>
+      <span class="bc-current">Building a pipeline with a 12-month sales cycle</span>
     </nav>
     <div class="page-hero-split sd-fade-up">
       <div class="page-hero-content">
@@ -24,8 +24,8 @@ js: white-paper.js
           <span class="eyebrow-dot eyebrow-dot-gold" aria-hidden="true"></span>
           <span class="mono" style="color: var(--gold-400);">06 / WHITE PAPER</span>
         </div>
-        <h1>Building pipeline with a long sales cycle</h1>
-        <p class="hero-lead">How to build and manage a pipeline for a 12-month capital equipment sales cycle.</p>
+        <h1>Building a pipeline with a 12-month sales cycle</h1>
+        <p class="hero-lead">Forecasting, nurture, and stage definitions for a capital purchase with four people in the decision.</p>
         <div class="article-meta" style="margin-top: 24px;">
           <div class="article-meta-item">
             <span class="article-meta-label">Author</span>
@@ -49,22 +49,36 @@ js: white-paper.js
 
       <section class="wp-section">
         <h2><span class="wp-num">01 /</span> Overview</h2>
-        <p>Forecasting, nurture, and stage definitions for a capital purchase with four people in the decision.</p>
+        <p><strong>The Long-Cycle Paradox in Capital Equipment Sales</strong></p>
+        <p>Capital equipment sales in life science and analytical instrumentation operate under a fundamental paradox: the deals are large enough to build a business on, but long enough to destroy a forecast. A single instrument sale (ranging from $50,000 to $500,000 or more) can take six to eighteen months from first contact to purchase order. The buying committee typically involves four or more stakeholders, each evaluating different criteria on different timelines. And the budget cycle that funds the purchase is often outside the seller's visibility, let alone control.</p>
+        <p>Traditional CRM pipeline management was designed for shorter, simpler transactions. When applied to capital equipment, it produces forecasts that are optimistic in the near term and meaningless beyond the current quarter. The root cause is structural: stage definitions based on what the seller has done (Demo Scheduled, Proposal Sent, Negotiating) tell you nothing about what the buyer has decided.</p>
+        <div class="wp-callout"><p>Forrester's 2024 research puts the average B2B buying group at 13 people, and Gartner has found that buyers spend only about 17% of their purchase time meeting with potential suppliers. In scientific capital equipment, the evaluation-to-order period alone can extend beyond twelve months.</p></div>
+        <p>This white paper provides a practical framework for managing long-cycle capital equipment pipelines. It redefines stage definitions around buyer commitment signals, maps the four stakeholders who control the purchase decision, addresses forecasting when the budget cycle is opaque, and offers specific guidance for the critical post-demonstration period where most deals stall or die.</p>
       </section>
       <section class="wp-section">
         <h2><span class="wp-num">02 /</span> Who it is for</h2>
-        <p>Commercial directors and founders forecasting capital equipment revenue.</p>
+        <p>This paper is written for commercial directors, sales managers, and founders who forecast capital equipment revenue. It draws on eighteen years of experience managing instrument sales pipelines with deal sizes from $50,000 to beyond $500,000, across academic, pharmaceutical, government, and startup customer segments.</p>
       </section>
       <section class="wp-section">
         <h2><span class="wp-num">03 /</span> What is inside</h2>
-        <ul>
-          <li>Stage definitions tied to buyer decisions rather than internal process</li>
-          <li>The four people in a capital purchase, and what each needs to see</li>
-          <li>Forecasting when the budget cycle is not yours to control</li>
-          <li>Nurture for a decision that is 12 months out</li>
-          <li>What to send after a demonstration</li>
-          <li>Reading a stalled deal honestly</li>
-        </ul>
+        <ol>
+          <li>Buyer-defined stage definitions</li>
+          <li>The four people in a capital equipment purchase</li>
+          <li>Forecasting when you don’t control the budget</li>
+          <li>The 12-month nurture architecture</li>
+          <li>After the demo: the critical 90 days</li>
+          <li>Reading a stalled deal</li>
+          <li>The Analytx Method applied to pipeline management</li>
+        </ol>
+      </section>
+
+      <section class="wp-section wp-preview" aria-label="Excerpt from the paper">
+        <h2><span class="wp-num">04 /</span> From the paper</h2>
+        <p><strong>Section 1: Buyer-Defined Stage Definitions</strong></p>
+        <h3 class="wp-preview-sub">1.1 Why Seller-Action Stages Fail</h3>
+        <p>Most CRM systems ship with pipeline stages defined by what the sales team has done: Lead Qualified, Discovery Call Completed, Demo Scheduled, Proposal Sent, Negotiating, Closed Won. These stages are convenient for activity reporting, but they are fundamentally misleading for forecasting because they measure seller effort, not buyer commitment.</p>
+        <p>Consider a common scenario. A sales representative demonstrates a particle size analyzer at a pharmaceutical company. The demonstration goes well. The representative updates the CRM: "Demo Complete, moved to Proposal stage." A quote is sent. The CRM now shows the deal at 60% probability. In reality, the scientist who attended the demonstration has no budget authority, has not spoken to procurement, and the department's capital expenditure window closed two months ago. The deal is twelve months away from a purchase order, but the pipeline says it is weeks away.</p>
+        <p>This is not a CRM configuration problem. It is a conceptual one. Seller-action stages answer the question "What have we done?" The question that matters for forecasting is "What has the buyer decided?"</p>
       </section>
 
       <div class="wp-gate-card" id="wp-gate-card">
@@ -82,7 +96,7 @@ js: white-paper.js
                   var el = $form[0].querySelector('input[name="' + name + '"]');
                   if (el) { el.value = value; el.dispatchEvent(new Event("input", { bubbles: true })); }
                 }
-                fill("white_paper_request", "pipeline-with-a-long-sales-cycle");
+                fill("white_paper_request", "building-a-pipeline-with-a-12-month-sales-cycle");
                 fill("lead_brand", "Marketing Analytx");
               },
               onFormSubmitted: function () { window.dispatchEvent(new Event("wp:submitted")); }

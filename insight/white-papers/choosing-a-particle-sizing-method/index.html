@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Choosing a particle sizing method"
-description: "A guide to selecting the right particle sizing technique — DLS, laser diffraction, NTA, and imaging."
+description: "A decision framework for laser diffraction, dynamic light scattering, image analysis, and sieving."
 nav: insight
 css: white-paper.css
 js: white-paper.js
@@ -25,7 +25,7 @@ js: white-paper.js
           <span class="mono" style="color: var(--gold-400);">01 / WHITE PAPER</span>
         </div>
         <h1>Choosing a particle sizing method</h1>
-        <p class="hero-lead">A guide to selecting the right particle sizing technique — DLS, laser diffraction, NTA, and imaging.</p>
+        <p class="hero-lead">A decision framework for laser diffraction, dynamic light scattering, image analysis, and sieving.</p>
         <div class="article-meta" style="margin-top: 24px;">
           <div class="article-meta-item">
             <span class="article-meta-label">Author</span>
@@ -49,22 +49,40 @@ js: white-paper.js
 
       <section class="wp-section">
         <h2><span class="wp-num">01 /</span> Overview</h2>
-        <p>There is an abundance of methods available to measure particle size in a sample, from laser diffraction and image analysis to flow imaging, dynamic light scattering, and more. Each technique has its benefits and limitations for answering questions about a sample. This white paper outlines the primary methods available today, and describes a framework for picking a technique that will answer your question.</p>
+        <p><strong>The Method Defines the Answer</strong></p>
+        <p>Particle size is not a fixed physical property. It is a measurement outcome shaped by the technique used to obtain it, the optical or physical model applied, and the distribution basis on which results are reported. A 10-micron sphere measured by laser diffraction, dynamic light scattering, image analysis, and sieve analysis will return four defensible but non-identical values. For formulation scientists and analytical leads tasked with specifying instruments, understanding why these values differ is not an academic exercise; it is the difference between a specification that holds across methods and one that generates out-of-specification investigations every time a contract lab reports results.</p>
+        <div class="wp-callout"><p>Two laboratories can measure the same material, follow their respective standard operating procedures flawlessly, and report particle size results that differ substantially, not because either made an error, but because they used different techniques that report different physical properties.</p></div>
+        <p>This white paper provides a structured decision framework for selecting among the four most widely deployed particle sizing techniques in pharmaceutical, chemical, and materials science laboratories. It explains what each technique physically measures, why they disagree, and how to match a method to your specific application, whether that application is R&amp;D screening, quality control release testing, process monitoring, or regulatory submission.</p>
       </section>
       <section class="wp-section">
         <h2><span class="wp-num">02 /</span> Who it is for</h2>
-        <p>Formulation scientists, analytical leads, and anyone about to specify a sizing instrument.</p>
+        <p>This paper is written for formulation scientists, analytical leads, and technical evaluators preparing to specify or purchase a particle sizing instrument. It covers the measurement physics of each technique, the regulatory standards governing them, and a practical decision framework for matching method to application, including when a single technique is insufficient and an orthogonal measurement strategy is required.</p>
       </section>
       <section class="wp-section">
         <h2><span class="wp-num">03 /</span> What is inside</h2>
+        <ol>
+          <li>Understanding particle size: what you measure depends on how you measure</li>
+          <li>The four core techniques</li>
+          <li>Where techniques disagree and why it matters</li>
+          <li>Matching technique to application</li>
+          <li>The vendor evaluation</li>
+          <li>Building a multi-technique strategy</li>
+        </ol>
+      </section>
+
+      <section class="wp-section wp-preview" aria-label="Excerpt from the paper">
+        <h2><span class="wp-num">04 /</span> From the paper</h2>
+        <p><strong>Section 1: Understanding Particle Size: What You Measure Depends on How You Measure</strong></p>
+        <h3 class="wp-preview-sub">1.1 The Equivalent Sphere Problem</h3>
+        <p>No real particle is a perfect sphere. Crystals are faceted. Milled excipients are irregular. Protein aggregates are amorphous. Yet every particle sizing technique reports its result as a diameter, specifically, as the diameter of a hypothetical sphere that would produce the same response in the measurement as the actual particle. This is the equivalent sphere diameter, and it is the reason different techniques produce different numbers for the same material.</p>
+        <p>Each technique defines its sphere differently:</p>
         <ul>
-          <li>What each technique physically measures, and what it infers</li>
-          <li>Where laser diffraction, DLS, image analysis, and sieving disagree — and why</li>
-          <li>Matching the technique to the question: specification, process control, or release</li>
-          <li>Polydispersity, and the point at which a single number stops being useful</li>
-          <li>A decision table you can take to an instrument vendor</li>
-          <li>Questions to ask before a demonstration</li>
+          <li>Laser Diffraction: Reports the diameter of a sphere that would produce the same angular scattering pattern as the particle. This is a volume-equivalent sphere diameter, weighted toward the largest particles in the distribution.</li>
+          <li>Dynamic Light Scattering (DLS): Reports the diameter of a sphere that would diffuse at the same rate as the particle in solution. This is the hydrodynamic diameter, which includes the solvation shell and any surface charge effects (the electrical double layer).</li>
+          <li>Image Analysis: Reports geometric dimensions measured directly from two-dimensional projections. The specific diameter depends on the algorithm selected: circle-equivalent diameter, Feret diameter, or Martin diameter. This is the only technique that also provides shape information.</li>
+          <li>Sieve Analysis: Reports the smallest sieve aperture through which a particle will pass. This is a mesh-equivalent diameter determined by the second-smallest dimension of the particle, since elongated particles orient to pass through the mesh.</li>
         </ul>
+        <p>None of these definitions is wrong. Each describes a different physical interaction between the instrument and the particle. The practical consequence is that specifying a particle size without specifying the method is an incomplete specification.</p>
       </section>
 
       <div class="wp-gate-card" id="wp-gate-card">

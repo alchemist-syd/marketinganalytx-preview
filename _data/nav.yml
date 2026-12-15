@@ -45,11 +45,7 @@
   children:
     - { label: Overview, url: /impact/ }
     - { label: Our approach, url: /impact/approach/ }
-    - { label: Nanoparticle sizing startup, url: /impact/case-studies/nanoparticle-sizing/ }
-    - { label: Nanoparticle counting startup, url: /impact/case-studies/nanoparticle-counting/ }
-    - { label: Stability analysis company, url: /impact/case-studies/stability-analysis/ }
-    - { label: Medical device SaaS company, url: /impact/case-studies/medical-device-saas/ }
-    - { label: Particle Analytx SaaS platform, url: /impact/case-studies/particle-analytx-saas/ }
+    - { label: Our engagements, url: /impact/engagements/ }
 - key: insight
   label: Insight
   url: /insight/

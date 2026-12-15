@@ -1,6 +1,6 @@
 title: Marketing Analytx
 description: Marketing leadership and market development for analytical instrumentation and biotech startups.
-url: https://preview.marketinganalytx.com
+url: https://marketinganalytx.com
 baseurl: ""
 
 # Keep these files/folders out of the build
@@ -10,6 +10,7 @@ exclude:
   - DESIGN.md
   - .impeccable
   - .claude
+  - _local
   - LICENSE
   - Gemfile
   - Gemfile.lock

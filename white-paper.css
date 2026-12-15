@@ -122,25 +122,14 @@
 .wp-table tbody tr:last-child td { border-bottom: none; }
 .wp-table tbody tr:nth-child(even) td { background-color: var(--grey-50); }
 
-/* ─── GATE — gradient + card + states ─── */
-.wp-gate-wrapper { position: relative; }
-.wp-fade-overlay {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 220px;
-  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 55%, rgba(255,255,255,1) 100%);
-  pointer-events: none;
-  z-index: 2;
-}
+/* ─── REQUEST CARD (full PDF is sent by email) ─── */
 .wp-gate-card {
-  position: relative;
-  z-index: 3;
-  margin-top: -60px;
+  margin-top: 3rem;
   padding: 40px 48px;
   background-color: var(--white);
   border: 1px solid var(--grey-200);
+  border-left: 4px solid var(--burgundy-700);
   border-radius: var(--radius-lg);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
 }
 .wp-gate-card h3 {
   font-family: var(--font-display);
@@ -150,28 +139,14 @@
   color: var(--grey-900);
   margin-bottom: 8px;
 }
-.wp-gate-card > p { font-size: 14px; line-height: 22px; color: var(--grey-700); margin-bottom: 0; }
-.wp-gate-note { font-size: 13px; line-height: 20px; color: var(--grey-700); margin-top: 20px; }
+.wp-gate-card p { font-size: 14px; line-height: 22px; color: var(--grey-700); margin: 0; max-width: none; }
+.wp-gate-note { font-size: 13px; line-height: 20px; color: var(--grey-700); margin-top: 20px !important; }
 .wp-gate-note a { color: var(--teal-700); text-decoration: underline; }
-
-/* Locked */
-.wp-gate-wrapper.is-locked .wp-locked-content { display: none; }
-/* Unlocked */
-.wp-gate-wrapper.is-unlocked .wp-fade-overlay,
-.wp-gate-wrapper.is-unlocked .wp-gate-card { display: none; }
-.wp-gate-wrapper.is-unlocked .wp-locked-content {
-  display: block;
-  animation: wpFadeIn 0.35s ease-out;
-}
-@keyframes wpFadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* HubSpot form frame inside gate */
 .wp-gate-card .hs-form-frame { margin-top: 24px; }
+.wp-gate-sent[hidden], #wp-gate-form[hidden] { display: none; }
+.wp-gate-sent:focus { outline: none; }
 
-/* In-article CTA after unlock */
+/* In-article CTA */
 .wp-cta {
   margin-top: 2rem;
   padding: 32px 40px;
@@ -182,7 +157,23 @@
 .wp-cta .h3 { color: var(--grey-900); margin-bottom: 8px; }
 .wp-cta p { font-size: 14px; line-height: 22px; color: var(--grey-700); margin-bottom: 20px; max-width: none; }
 
+/* ─── THANK-YOU DIALOG ─── */
+.wp-modal {
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  max-width: min(480px, calc(100vw - 32px));
+  width: 100%;
+  background: var(--white);
+  color: var(--grey-800);
+}
+.wp-modal::backdrop { background: rgba(58,16,32,0.72); }
+.wp-modal-card { padding: 40px; }
+.wp-modal h2 { font-size: 28px; line-height: 34px; font-weight: 500; letter-spacing: -0.01em; color: var(--grey-900); margin: 0 0 12px; }
+.wp-modal p { font-size: 16px; line-height: 26px; color: var(--grey-800); margin: 0 0 28px; }
+
 /* ─── RESPONSIVE ─── */
 @media (max-width: 720px) {
   .wp-gate-card { padding: 28px 24px; }
+  .wp-modal-card { padding: 28px 24px; }
 }

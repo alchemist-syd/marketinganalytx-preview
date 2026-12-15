@@ -1,37 +1,45 @@
 /* =========================================================
-   WHITE-PAPER.JS — gated content unlock logic
-   Loaded only on white paper detail pages via front matter:
-   js: white-paper.js
+   WHITE-PAPER.JS: request-by-email flow
+   The full PDF is emailed by a HubSpot workflow, so no paper text lives on the page.
+   When the HubSpot form is submitted, show a thank-you dialog and swap the form for a
+   confirmation. In HubSpot the form must be set to "Display a thank you message"
+   (not "Redirect to another page"), or the browser leaves before this runs.
    ========================================================= */
 (function () {
   'use strict';
-  var wrapper = document.getElementById('wp-gate-wrapper');
-  var lockedContent = document.getElementById('wp-locked-content');
-  if (!wrapper || !lockedContent) return;
+  var formWrap = document.getElementById('wp-gate-form');
+  var sentWrap = document.getElementById('wp-gate-sent');
+  var modal = document.getElementById('wp-modal');
+  var closeBtn = document.getElementById('wp-modal-close');
+  if (!formWrap || !sentWrap || !modal) return;
 
-  /* Each white paper uses its own localStorage key set in front matter
-     via a data attribute on the wrapper: data-storage-key="wp_unlocked_<slug>" */
-  var STORAGE_KEY = wrapper.getAttribute('data-storage-key') || 'wp_unlocked';
+  var shown = false;
+  function onSubmitted() {
+    if (shown) return;
+    shown = true;
+    formWrap.hidden = true;
+    sentWrap.hidden = false;
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
+    closeBtn.focus();
+  }
 
-  window.unlockWhitePaper = function () {
-    wrapper.classList.remove('is-locked');
-    wrapper.classList.add('is-unlocked');
-    lockedContent.setAttribute('aria-hidden', 'false');
-    try { localStorage.setItem(STORAGE_KEY, 'true'); } catch (e) {}
-  };
+  function close() {
+    if (typeof modal.close === 'function') modal.close();
+    else modal.removeAttribute('open');
+    sentWrap.setAttribute('tabindex', '-1');
+    sentWrap.focus();
+  }
 
-  /* Keep unlocked on return visit */
-  try {
-    if (localStorage.getItem(STORAGE_KEY) === 'true') {
-      window.unlockWhitePaper();
-    }
-  } catch (e) {}
+  closeBtn.addEventListener('click', close);
+  // click on the backdrop (outside the card) also dismisses
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
 
-  /* Listen for HubSpot form submission event.
-     The hs-form-frame embed fires a 'hsFormCallback' message on submit. */
-  window.addEventListener('message', function (event) {
-    if (event.data && event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormSubmitted') {
-      window.unlockWhitePaper();
-    }
+  window.addEventListener('wp:submitted', onSubmitted);
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d) return;
+    if (d.type === 'hsFormCallback' && d.eventName === 'onFormSubmitted') onSubmitted();
+    if (d.eventName === 'onFormSubmitted' || d.type === 'hs-form-event:on-submission:success') onSubmitted();
   });
 })();

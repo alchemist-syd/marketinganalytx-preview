@@ -137,7 +137,7 @@
       el.setAttribute('role', 'group');
       el.setAttribute('aria-roledescription', 'slide');
       el.setAttribute('aria-label', 'Slide ' + n + ' of ' + total + ': ' + c.title);
-      el.innerHTML = '<div class="case-top"><span class="mono case-counter">' + (n < 10 ? '0' : '') + n + ' / ' + (total < 10 ? '0' : '') + total + '</span><span class="mono tag-badge">' + c.tag + '</span></div><div class="case-bottom"><h3 class="case-title">' + c.title + '</h3><p class="case-desc body-sm">' + c.desc + '</p>' + (c.outcome ? '<p class="case-outcome"><span class="mono case-outcome-label">Outcome</span>' + c.outcome + '</p>' : '') + '<a href="mailto:hello@marketinganalytx.com?subject=Book%20a%20Call" class="text-link case-link"><span>Ask about this work</span>' + arrowSvg + '</a></div>';
+      el.innerHTML = '<div class="case-top"><span class="mono case-counter">' + (n < 10 ? '0' : '') + n + ' / ' + (total < 10 ? '0' : '') + total + '</span><span class="mono tag-badge">' + c.tag + '</span></div><div class="case-bottom"><h3 class="case-title">' + c.title + '</h3><p class="case-desc body-sm">' + c.desc + '</p>' + (c.outcome ? '<p class="case-outcome"><span class="mono case-outcome-label">Outcome</span>' + c.outcome + '</p>' : '') + '<a href="https://bookings.cloud.microsoft/bookwithme/user/b769dde00a7c4ff5a83d43aaf8f538e4@marketinganalytx.com?anonymous&ismsaljsauthenabled&ep=plink" class="text-link case-link"><span>Ask about this work</span>' + arrowSvg + '</a></div>';
       cStage.appendChild(el);
       cPanels.push(el);
     });

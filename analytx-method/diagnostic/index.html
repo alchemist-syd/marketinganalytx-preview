@@ -1,8 +1,10 @@
 ---
 layout: default
 title: "Velocity Diagnostic"
-description: "An interactive assessment that benchmarks your marketing operations against the 8 waste categories and calculates your process cycle efficiency."
+description: "A ten-question self-assessment that scores your marketing operations and places your team in one of three velocity bands."
 nav: method
+css: diagnostic.css
+js: diagnostic.js
 ---
 
 <section class="page-hero">
@@ -20,32 +22,155 @@ nav: method
         <span class="mono" style="color: var(--gold-400);">INTERACTIVE TOOL</span>
       </div>
       <h1>Velocity Diagnostic</h1>
-      <p class="hero-lead">Score your marketing operations against the 8 waste categories from the TIMWOODS taxonomy. The diagnostic takes about five minutes and produces a process cycle efficiency baseline with specific recommendations for each friction point.</p>
+      <p class="hero-lead">Answer ten questions about how your marketing operations run today. The diagnostic produces a Marketing Efficiency Index score from 10 to 30 and places your team in one of three bands, drawing on the TIMWOODS waste taxonomy.</p>
     </div>
   </div>
 </section>
 
 <div class="spectrum-stripe" aria-hidden="true"></div>
 
-<!-- Diagnostic tool placeholder -->
 <section class="section section-white">
   <div class="container">
-    <div class="sd-fade-up" style="max-width: 720px; margin: 0 auto;">
-      <div class="section-opener">
-        <div class="eyebrow" style="margin-top: 0;">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span class="mono" style="color: var(--teal-700);">ASSESSMENT</span>
+    <div class="section-opener sd-fade-up">
+      <div class="eyebrow" style="margin-top: 0;">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span class="mono" style="color: var(--teal-700);">SELF-ASSESSMENT</span>
+      </div>
+      <h2 style="color: var(--grey-900);">Marketing Velocity Diagnostic</h2>
+      <p class="section-lead body-constrained" style="margin-top: 16px;">Answer the ten questions to calculate your team's Marketing Efficiency Index (MEI). Your score updates as you answer.</p>
+    </div>
+
+    <div class="dx-split">
+      <div>
+        <form id="dx-form" onsubmit="return false">
+        <fieldset class="dxq-card">
+          <legend class="dxq-head"><span class="mono dxq-num">01 / 10</span><span class="mono dxq-tag">Lead Time</span></legend>
+          <h3>How long does it typically take from campaign brief to live market launch?</h3>
+          <div class="dxq-opts">
+          <label><input type="radio" name="q1" value="3"><span>2–4 weeks for core campaigns using repeatable sprint templates. <em>(3 pts)</em></span></label>
+          <label><input type="radio" name="q1" value="2"><span>5–10 weeks due to sequential department handoffs. <em>(2 pts)</em></span></label>
+          <label><input type="radio" name="q1" value="1"><span>3–6+ months locked into rigid quarterly or annual plans. <em>(1 pt)</em></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="dxq-card">
+          <legend class="dxq-head"><span class="mono dxq-num">02 / 10</span><span class="mono dxq-tag">Approval Queues</span></legend>
+          <h3>How are scientific, brand, and legal approvals handled in your workflow?</h3>
+          <div class="dxq-opts">
+          <label><input type="radio" name="q2" value="3"><span>Pre-approved claim banks with parallel SLA reviews inside each sprint. <em>(3 pts)</em></span></label>
+          <label><input type="radio" name="q2" value="2"><span>Sequential sign-offs that occasionally pause work for 1–2 weeks. <em>(2 pts)</em></span></label>
+          <label><input type="radio" name="q2" value="1"><span>Every deliverable enters multi-tiered queues with unpredictable wait times. <em>(1 pt)</em></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="dxq-card">
+          <legend class="dxq-head"><span class="mono dxq-num">03 / 10</span><span class="mono dxq-tag">WIP Management</span></legend>
+          <h3>How does your team handle incoming campaign requests and daily priorities?</h3>
+          <div class="dxq-opts">
+          <label><input type="radio" name="q3" value="3"><span>Capped WIP: We enforce strict limits on active projects, finishing tasks before pulling new ones. <em>(3 pts)</em></span></label>
+          <label><input type="radio" name="q3" value="2"><span>Priority Shifts: We try to limit overload, but urgent requests regularly disrupt active work. <em>(2 pts)</em></span></label>
+          <label><input type="radio" name="q3" value="1"><span>Task Overload: Marketers juggle dozens of half-finished assets, causing context-switching. <em>(1 pt)</em></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="dxq-card">
+          <legend class="dxq-head"><span class="mono dxq-num">04 / 10</span><span class="mono dxq-tag">Waste Elimination</span></legend>
+          <h3>How much time does your team spend on status meetings, asset re-formatting, or unneeded content?</h3>
+          <div class="dxq-opts">
+          <label><input type="radio" name="q4" value="3"><span>Minimal Waste: Workflows are streamlined around direct customer value and rapid testing. <em>(3 pts)</em></span></label>
+          <label><input type="radio" name="q4" value="2"><span>Noticeable Waste: We spend too much time in status meetings or making minor edits. <em>(2 pts)</em></span></label>
+          <label><input type="radio" name="q4" value="1"><span>High Friction: Teams are bogged down in manual tracking, agency handoffs, and large unverified campaigns. <em>(1 pt)</em></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="dxq-card">
+          <legend class="dxq-head"><span class="mono dxq-num">05 / 10</span><span class="mono dxq-tag">Testing &amp; Risk</span></legend>
+          <h3>How does your team validate major messaging shifts or new audience segmentations?</h3>
+          <div class="dxq-opts">
+          <label><input type="radio" name="q5" value="3"><span>Minimum Viable Campaigns (MVC): We test small, low-risk hypotheses first and scale winners. <em>(3 pts)</em></span></label>
+          <label><input type="radio" name="q5" value="2"><span>Partial Testing: We do some A/B testing on copy, but still bet heavily on large launches. <em>(2 pts)</em></span></label>
+          <label><input type="radio" name="q5" value="1"><span>Big-Bang Rollouts: We invest heavily upfront in large, all-or-nothing campaign launches. <em>(1 pt)</em></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="dxq-card">
+          <legend class="dxq-head"><span class="mono dxq-num">06 / 10</span><span class="mono dxq-tag">Pivot Speed</span></legend>
+          <h3>If market conditions or competitor moves occur, how quickly can your team pivot tactical execution?</h3>
+          <div class="dxq-opts">
+          <label><input type="radio" name="q6" value="3"><span>Real-Time Alignment: We adapt campaign tactics within a 2- to 4-week execution cadence. <em>(3 pts)</em></span></label>
+          <label><input type="radio" name="q6" value="2"><span>Delayed Pivot: We can adjust, but it requires resetting quarterly budgets and approvals. <em>(2 pts)</em></span></label>
+          <label><input type="radio" name="q6" value="1"><span>Fixed Plan Lock: Committed to annual plans; cannot pivot without scrapping months of work. <em>(1 pt)</em></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="dxq-card">
+          <legend class="dxq-head"><span class="mono dxq-num">07 / 10</span><span class="mono dxq-tag">R&amp;D Alignment</span></legend>
+          <h3>How closely integrated is your marketing engine with technical product teams, R&amp;D, and sales leadership?</h3>
+          <div class="dxq-opts">
+          <label><input type="radio" name="q7" value="3"><span>Embedded Collaboration: Shared goals, continuous feedback, and joint planning align execution. <em>(3 pts)</em></span></label>
+          <label><input type="radio" name="q7" value="2"><span>Hand-Off Relationship: Marketing is briefed when a product is near completion, leading to messaging gaps. <em>(2 pts)</em></span></label>
+          <label><input type="radio" name="q7" value="1"><span>Complete Silos: Marketing operates independently through rigid ticketing systems with little dialogue. <em>(1 pt)</em></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="dxq-card">
+          <legend class="dxq-head"><span class="mono dxq-num">08 / 10</span><span class="mono dxq-tag">Performance Metrics</span></legend>
+          <h3>How and when does your organization measure campaign success?</h3>
+          <div class="dxq-opts">
+          <label><input type="radio" name="q8" value="3"><span>Live In-Flight KPIs: We track velocity, throughput, and conversion metrics during execution. <em>(3 pts)</em></span></label>
+          <label><input type="radio" name="q8" value="2"><span>Post-Campaign Reviews: We evaluate campaign performance 30–60 days post-launch. <em>(2 pts)</em></span></label>
+          <label><input type="radio" name="q8" value="1"><span>Post-Mortem Vanity Metrics: We evaluate KPIs so long after execution that results aren't actionable. <em>(1 pt)</em></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="dxq-card">
+          <legend class="dxq-head"><span class="mono dxq-num">09 / 10</span><span class="mono dxq-tag">Governance</span></legend>
+          <h3>How do corporate management and marketing teams reconcile annual budgets with day-to-day execution?</h3>
+          <div class="dxq-opts">
+          <label><input type="radio" name="q9" value="3"><span>Hybrid Governance: Executive milestone guardrails paired with autonomous, iterative squad execution. <em>(3 pts)</em></span></label>
+          <label><input type="radio" name="q9" value="2"><span>Semi-Flexible: Annual budgets exist, but mid-year adjustments require lengthy justification. <em>(2 pts)</em></span></label>
+          <label><input type="radio" name="q9" value="1"><span>Rigid Waterfall: Locked line-item budgets mandate exact milestone adherence regardless of signals. <em>(1 pt)</em></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="dxq-card">
+          <legend class="dxq-head"><span class="mono dxq-num">10 / 10</span><span class="mono dxq-tag">AI &amp; Search</span></legend>
+          <h3>How responsive is your content strategy to generative search engines and evolving technical buyer queries?</h3>
+          <div class="dxq-opts">
+          <label><input type="radio" name="q10" value="3"><span>Continuous Knowledge Engine: We publish validated technical content frequently, keeping indexation fresh. <em>(3 pts)</em></span></label>
+          <label><input type="radio" name="q10" value="2"><span>Periodic Updates: We update digital assets and SEO keywords every few quarters. <em>(2 pts)</em></span></label>
+          <label><input type="radio" name="q10" value="1"><span>Stale Footprint: Long campaign cycles leave us quoted in AI tools with year-old data or missing entirely. <em>(1 pt)</em></span></label>
+          </div>
+        </fieldset>
+        </form>
+
+        <div class="dx-interp">
+          <h3>Understanding your efficiency index</h3>
+          <ul>
+            <li><strong>25–30 points, High Velocity Engine:</strong> your operations embrace flow and agility, and you are positioned to maintain a competitive advantage.</li>
+            <li><strong>17–24 points, Operational Friction Zone:</strong> your organization experiences campaign lag and review queue friction. Inefficient processes eat into your ROI.</li>
+            <li><strong>10–16 points, Pipeline Stagnation:</strong> your team is constrained by rigid planning and TIMWOODS waste, and time-to-market exposes you to more agile competitors.</li>
+          </ul>
+          <p>If your score reveals campaign delays or approval bottlenecks, your business is paying a hidden operational friction tax. The Analytx Method replaces slow waterfall planning with Lean waste removal and Agile execution.</p>
+          <a class="btn btn-outline" href="/analytx-method/framework-and-roi/">Learn about the operational architecture<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
         </div>
-        <h2 style="color: var(--grey-900);">Marketing operations assessment</h2>
-        <p class="section-lead body-constrained" style="margin-top: 16px;">Answer eight questions about your current marketing operations. Each question maps to one of the TIMWOODS waste categories. Your answers produce a process cycle efficiency score and a prioritized list of improvements.</p>
       </div>
 
-      <!-- Interactive diagnostic widget will be inserted here -->
-      <div id="velocity-diagnostic" style="margin-top: 32px; padding: 48px; background: var(--grey-50); border: 1px solid var(--grey-200); border-radius: var(--radius-lg); text-align: center;">
-        <span class="mono" style="color: var(--teal-700);">DIAGNOSTIC TOOL</span>
-        <p class="h3" style="margin-top: 12px; color: var(--grey-900);">Interactive assessment loading</p>
-        <p class="body-sm" style="margin-top: 8px; color: var(--grey-700);">The velocity diagnostic tool is being built and will appear here. In the meantime, book a call and we will run the diagnostic with you.</p>
-        <a href="https://bookings.cloud.microsoft/owa/calendar/ParticleAnalytx2@particleanalytx.com/bookings/?ismsaljsauthenabled" target="_blank" rel="noopener" class="btn btn-accent" style="margin-top: 24px;">Book a diagnostic call<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 11h18"></path></svg></a>
+      <div class="dx-sidebar">
+        <div class="dx-panel" role="region" aria-label="Your score">
+          <div class="dx-panel-head">
+            <h3>Marketing Efficiency Index</h3>
+            <span class="mono dx-badge" id="dx-answered">0 / 10 answered</span>
+          </div>
+
+          <div class="dx-sample-btns">
+            <button type="button" class="dx-sample-btn" data-sample="stagnant">Sample: stagnant team</button>
+            <button type="button" class="dx-sample-btn" data-sample="friction">Sample: friction team</button>
+            <button type="button" class="dx-sample-btn" data-sample="reset">Reset</button>
+          </div>
+
+          <div class="dx-gauge-wrap">
+            <div class="dx-gauge" id="dx-gauge" role="img" aria-label="Score 0 of 30"></div>
+            <span class="dx-score-big" id="dx-score">0 / 30</span>
+            <span class="mono dx-score-label">MEI COMPOSITE SCORE (RANGE 10–30)</span>
+          </div>
+
+          <div class="dx-status" id="dx-status" aria-live="polite">
+            <div class="mono dx-status-title">AWAITING INPUT</div>
+            <p>Answer all ten questions, or load a sample profile, to classify your team as High Velocity (25–30), Operational Friction (17–24) or Pipeline Stagnation (10–16).</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -59,23 +184,25 @@ nav: method
         <span class="eyebrow-dot eyebrow-dot-gold" aria-hidden="true"></span>
         <span class="mono" style="color: var(--gold-700);">WHAT IT MEASURES</span>
       </div>
-      <h2 style="color: var(--grey-900);">Eight friction points, one score</h2>
+      <h2 style="color: var(--grey-900);">Ten areas, one score</h2>
     </div>
     <div class="split sd-fade-up">
       <div>
         <ul class="deliverables">
-          <li><strong>Transport</strong> — unnecessary handoffs between teams and tools</li>
-          <li><strong>Inventory</strong> — finished content sitting unpublished in queues</li>
-          <li><strong>Motion</strong> — context switching and fragmented attention</li>
-          <li><strong>Waiting</strong> — approval queues and review bottlenecks</li>
+          <li>Lead Time</li>
+          <li>Approval Queues</li>
+          <li>WIP Management</li>
+          <li>Waste Elimination</li>
+          <li>Testing &amp; Risk</li>
         </ul>
       </div>
       <div>
         <ul class="deliverables">
-          <li><strong>Overproduction</strong> — building full campaigns before testing hypotheses</li>
-          <li><strong>Overprocessing</strong> — excess polish beyond buyer-visible quality</li>
-          <li><strong>Defects</strong> — rework from ambiguous briefs or missed reviews</li>
-          <li><strong>Skills</strong> — mismatched expertise on deliverables</li>
+          <li>Pivot Speed</li>
+          <li>R&amp;D Alignment</li>
+          <li>Performance Metrics</li>
+          <li>Governance</li>
+          <li>AI &amp; Search</li>
         </ul>
       </div>
     </div>

@@ -14,20 +14,7 @@ nav: about
       </div>
       <h1>Thank you for getting in touch</h1>
       <p>We have received your message and will respond within one business day. If the question is urgent, call <strong>+1 (281) 210-9355</strong> directly.</p>
-      <p class="body-sm" style="color: var(--grey-700);">You will be redirected to the homepage in <span id="countdown">10</span> seconds.</p>
       <a href="/" class="btn btn-outline" style="margin-top: 8px;">Back to homepage<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </div>
   </div>
 </section>
-
-<script>
-(function(){
-  var n = 10;
-  var el = document.getElementById('countdown');
-  var t = setInterval(function(){
-    n--;
-    if (el) el.textContent = n;
-    if (n <= 0) { clearInterval(t); window.location.href = '/'; }
-  }, 1000);
-})();
-</script>

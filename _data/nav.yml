@@ -1,0 +1,66 @@
+- key: services
+  label: Services
+  url: /services/
+  children:
+    - { label: All services, url: /services/ }
+    - { label: Fractional CMO, url: /services/fractional-cmo/ }
+    - { label: Strategic planning, url: /services/strategic-planning/ }
+    - { label: Market research and positioning, url: /services/market-research-positioning/ }
+    - { label: Brand and messaging, url: /services/brand-messaging/ }
+    - { label: Content development, url: /services/content-development/ }
+    - { label: Product launch, url: /services/product-launch/ }
+    - { label: Sales enablement, url: /services/sales-enablement/ }
+    - { label: Workshops and training, url: /services/workshops-training/ }
+    - { label: Digital marketing, url: /services/digital-marketing/ }
+- key: method
+  label: The Method
+  url: /analytx-method/overview/
+  children:
+    - { label: Overview, url: /analytx-method/overview/ }
+    - { label: Eliminating marketing waste, url: /analytx-method/waste-and-diagnostic/ }
+    - { label: Velocity Diagnostic, url: /analytx-method/diagnostic/ }
+    - { label: Operational architecture and ROI, url: /analytx-method/framework-and-roi/ }
+- key: how
+  label: How It Works
+  url: /how-it-works/
+  children:
+    - { label: Overview, url: /how-it-works/ }
+    - { label: 90 Days to Market, url: /how-it-works/90-days-to-market/ }
+    - { label: Your first 30 days, url: /how-it-works/first-30-days/ }
+    - { label: Sprints and governance, url: /how-it-works/sprints-and-governance/ }
+    - { label: Engagement models, url: /how-it-works/engagement-models/ }
+    - { label: Who we work with, url: /how-it-works/who-we-work-with/ }
+    - { label: The first year is the hardest, url: /how-it-works/startup-marketing-challenges/ }
+- key: industries
+  label: Industries
+  url: /industries/
+  children:
+    - { label: Overview, url: /industries/ }
+    - { label: Analytical instrumentation, url: /industries/analytical-instrumentation/ }
+    - { label: Biotech startups, url: /industries/biotech-startups/ }
+    - { label: Life science tools, url: /industries/life-science-tools/ }
+- key: impact
+  label: Impact
+  url: /impact/
+  children:
+    - { label: Overview, url: /impact/ }
+    - { label: Our approach, url: /impact/approach/ }
+    - { label: Nanoparticle sizing startup, url: /impact/case-studies/nanoparticle-sizing/ }
+    - { label: Nanoparticle counting startup, url: /impact/case-studies/nanoparticle-counting/ }
+    - { label: Stability analysis company, url: /impact/case-studies/stability-analysis/ }
+    - { label: Medical device SaaS company, url: /impact/case-studies/medical-device-saas/ }
+    - { label: Particle Analytx SaaS platform, url: /impact/case-studies/particle-analytx-saas/ }
+- key: insight
+  label: Insight
+  url: /insight/
+  children:
+    - { label: Overview, url: /insight/ }
+    - { label: White papers, url: /insight/white-papers/ }
+    - { label: Blog, url: /insight/blog/ }
+    - { label: Talks and webinars, url: /insight/talks/ }
+- key: about
+  label: About
+  url: /about/
+  children:
+    - { label: About us, url: /about/ }
+    - { label: Contact, url: /contact/ }

@@ -48,61 +48,61 @@ js: white-paper.js
     <article class="wp-reader" id="wp-reader">
 
       <section class="wp-section">
-        <h2><span class="wp-num">01 /</span> Introduction</h2>
+        <h2><span class="wp-num">01 /</span> Overview</h2>
         <p>What a formulation audience reads, what it discards on sight, and how a technical buyer builds a shortlist.</p>
       </section>
       <section class="wp-section">
-        <h2><span class="wp-num">02 /</span> Background</h2>
-        <p>Who it is for. Marketers who need to hold a credible conversation with a technical audience.</p>
+        <h2><span class="wp-num">02 /</span> Who it is for</h2>
+        <p>Marketers who need to hold a credible conversation with a technical audience.</p>
       </section>
       <section class="wp-section">
-        <h2><span class="wp-num">03 /</span> Background</h2>
-        <p>- What a formulation audience reads, and what it discards on sight- How a technical buyer builds a shortlist before you know they exist- Stating a result with its method attached- The role of application data in a first conversation- Why "industry-leading" costs you credibility- Channels this audience actually uses</p>
+        <h2><span class="wp-num">03 /</span> What is inside</h2>
+        <ul>
+          <li>What a formulation audience reads, and what it discards on sight</li>
+          <li>How a technical buyer builds a shortlist before you know they exist</li>
+          <li>Stating a result with its method attached</li>
+          <li>The role of application data in a first conversation</li>
+          <li>Why "industry-leading" costs you credibility</li>
+          <li>Channels this audience actually uses</li>
+        </ul>
       </section>
 
-      <div class="wp-gate-wrapper is-locked" id="wp-gate-wrapper" data-storage-key="wp_unlocked_marketing_to_formulation_scientists">
-        <section class="wp-section wp-teaser">
-          <h2><span class="wp-num">04 /</span> Analysis</h2>
-          <p>Download</p>
-        </section>
-
-        <div class="wp-fade-overlay" aria-hidden="true"></div>
-
-        <div class="wp-gate-card" id="wp-gate-card">
-          <h3>Continue reading the full white paper</h3>
-          <p>Enter your details to unlock the remaining sections.</p>
-          <script src="https://js-na2.hsforms.net/forms/embed/247236353.js" defer></script>
-          <div class="hs-form-frame" data-region="na2" data-form-id="4126f32b-67e1-4d29-b4e0-6647cba459e7" data-portal-id="247236353"></div>
-          <p class="wp-gate-note">Please enter your details to receive a copy of this white paper. See <a href="/privacy/">Privacy Policy</a>.</p>
+      <div class="wp-gate-card" id="wp-gate-card">
+        <div id="wp-gate-form">
+          <h3>Get the full white paper by email</h3>
+          <p>Enter your details and we will email you the full PDF.</p>
+          <div id="wp-hs-form"></div>
+          <script charset="utf-8" src="https://js-na2.hsforms.net/forms/embed/v2.js"></script>
+          <script>
+            hbspt.forms.create({
+              region: "na2", portalId: "247236353", formId: "4126f32b-67e1-4d29-b4e0-6647cba459e7",
+              target: "#wp-hs-form",
+              onFormReady: function ($form) {
+                function fill(name, value) {
+                  var el = $form[0].querySelector('input[name="' + name + '"]');
+                  if (el) { el.value = value; el.dispatchEvent(new Event("input", { bubbles: true })); }
+                }
+                fill("white_paper_request", "marketing-to-formulation-scientists");
+                fill("lead_brand", "Marketing Analytx");
+              },
+              onFormSubmitted: function () { window.dispatchEvent(new Event("wp:submitted")); }
+            });
+          </script>
+          <p class="wp-gate-note">By requesting this paper you agree to be emailed a copy. See our <a href="/privacy/">Privacy Policy</a>.</p>
         </div>
-
-        <div class="wp-locked-content" id="wp-locked-content" aria-hidden="true">
-
-          <section class="wp-section">
-            <p>Please enter your details to receive a copy of this white paper. See Privacy Policy.</p>
-          </section>
-          <section class="wp-section">
-            <p>Prefer to talk it through instead?</p>
-          </section>
-          <section class="wp-section">
-            <p>Book a call</p>
-          </section>
-          <section class="wp-section">
-            <p>Related</p>
-          </section>
-          <section class="wp-section">
-            <h2><span class="wp-num">07 /</span> Conclusions</h2>
-            <p>For specific guidance on how this applies to your situation, <a href="/contact/" style="color: var(--teal-700); text-decoration: underline;">book a call</a> and bring the application.</p>
-          </section>
-
-          <div class="wp-cta">
-            <p class="h3">Need help with this topic?</p>
-            <p>Book a 30-minute call and bring the application — we will tell you which approach answers your question.</p>
-            <a href="/contact/" class="btn btn-primary">Book a call</a>
-          </div>
+        <div class="wp-gate-sent" id="wp-gate-sent" hidden>
+          <h3>Check your inbox</h3>
+          <p>The full PDF is on its way. If it has not arrived after a few minutes, check your spam folder.</p>
         </div>
       </div>
+
+      <div class="wp-cta">
+        <p class="h3">Prefer to talk it through?</p>
+        <p>Book a 30-minute call and bring the application. We will tell you which approach answers your question.</p>
+        <a href="https://bookings.cloud.microsoft/bookwithme/user/b769dde00a7c4ff5a83d43aaf8f538e4@marketinganalytx.com?anonymous&amp;ismsaljsauthenabled&amp;ep=plink" target="_blank" rel="noopener" class="btn btn-primary">Book a call</a>
+      </div>
     </article>
+    {% include wp-modal.html %}
   </div>
 </section>
 
@@ -117,7 +117,7 @@ js: white-paper.js
       <h2>Tell us the market and the question.</h2>
       <p>A first call is 30 minutes and costs nothing. Bring the technology, the audience you think you have, and the number you are being measured on.</p>
       <div class="btn-row">
-        <a href="https://bookings.cloud.microsoft/owa/calendar/ParticleAnalytx2@particleanalytx.com/bookings/?ismsaljsauthenabled" target="_blank" rel="noopener" class="btn btn-accent">Book a call<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 11h18"></path></svg></a>
+        <a href="https://bookings.cloud.microsoft/bookwithme/user/b769dde00a7c4ff5a83d43aaf8f538e4@marketinganalytx.com?anonymous&amp;ismsaljsauthenabled&amp;ep=plink" target="_blank" rel="noopener" class="btn btn-accent">Book a call<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 11h18"></path></svg></a>
         <a href="/contact/" class="btn btn-ghost">Contact us<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
       </div>
     </div>

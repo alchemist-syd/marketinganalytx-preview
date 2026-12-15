@@ -21,6 +21,7 @@
   <link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  {% include analytics.html %}
   {{ page.head_extra }}
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/homepage.css">
@@ -42,6 +43,8 @@
   {% include footer.html %}
 
   <script src="/site.js"></script>
+  <script src="/consent-banner.js"></script>
+  <script src="/conversions.js"></script>
   <script src="/homepage.js"></script>
 </body>
 </html>

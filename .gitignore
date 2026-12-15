@@ -3,3 +3,6 @@ _site/
 Gemfile.lock
 .claude/
 .impeccable/
+
+# Local-only drafts, never published
+_local/

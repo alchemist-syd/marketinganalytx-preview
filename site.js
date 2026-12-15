@@ -58,3 +58,21 @@
   });
 
 })();
+
+/* === Header dropdowns === */
+(function(){
+  var items = document.querySelectorAll('.nav-item.has-dropdown');
+  function close(it){ it.classList.remove('is-open'); var b=it.querySelector('.nav-toggle'); if(b) b.setAttribute('aria-expanded','false'); }
+  items.forEach(function(it){
+    var b = it.querySelector('.nav-toggle');
+    b.addEventListener('click', function(){
+      var open = !it.classList.contains('is-open');
+      items.forEach(close);
+      if (open) { it.classList.add('is-open'); b.setAttribute('aria-expanded','true'); }
+    });
+    it.addEventListener('mouseenter', function(){ b.setAttribute('aria-expanded','true'); });
+    it.addEventListener('mouseleave', function(){ if(!it.classList.contains('is-open')) b.setAttribute('aria-expanded','false'); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ items.forEach(close); if(document.activeElement && document.activeElement.blur && document.activeElement.closest('.nav-dropdown')) document.activeElement.closest('.nav-item').querySelector('.nav-toggle').focus(); } });
+  document.addEventListener('click', function(e){ if(!e.target.closest('.nav-item')) items.forEach(close); });
+})();

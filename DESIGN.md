@@ -2,21 +2,30 @@
 name: Marketing Analytx
 description: Full Expression for Your Science. A burgundy, teal and gold lab-notebook system for science-literate marketing.
 colors:
+  burgundy-char: "#1c0810"
   burgundy-ink: "#3A1020"
   burgundy-deep: "#5c1830"
   burgundy: "#7E2040"
+  burgundy-wine: "#962848"
   burgundy-bright: "#a83050"
   burgundy-rose: "#c45872"
+  burgundy-petal: "#d88498"
   burgundy-blush: "#e8b0be"
   burgundy-mist: "#faf0f3"
+  teal-night: "#0a2f36"
   teal-deep: "#166872"
+  teal-mid: "#1d8390"
   teal: "#249eae"
   teal-light: "#50b5c2"
-  gold: "#c9941e"
+  teal-pale: "#7cccd6"
+  gold-dark: "#8b6a08"
   gold-deep: "#b5850f"
+  gold: "#c9941e"
+  gold-light: "#d6ac4a"
   graphite: "#2d2a2b"
   graphite-soft: "#454142"
   graphite-muted: "#5e5a5b"
+  graphite-faint: "#b8b4b5"
   paper: "#f8f6f7"
   paper-rule: "#dedadb"
   white: "#ffffff"
@@ -72,12 +81,31 @@ components:
     height: "42px"
   button-primary-hover:
     backgroundColor: "{colors.burgundy-deep}"
+  button-accent:
+    backgroundColor: "{colors.teal-deep}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.md}"
+    padding: "12px 20px"
+    height: "42px"
+  button-accent-hover:
+    backgroundColor: "{colors.teal-mid}"
+  button-gold:
+    backgroundColor: "{colors.gold}"
+    textColor: "{colors.burgundy-char}"
+    rounded: "{rounded.md}"
+    padding: "12px 20px"
+    height: "42px"
+  button-gold-hover:
+    backgroundColor: "{colors.gold-light}"
   button-outline:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "transparent"
     textColor: "{colors.burgundy}"
     rounded: "{rounded.md}"
     padding: "12px 20px"
     height: "42px"
+  button-outline-hover:
+    backgroundColor: "{colors.burgundy}"
+    textColor: "{colors.white}"
   button-inverse:
     backgroundColor: "{colors.white}"
     textColor: "{colors.burgundy-ink}"
@@ -88,7 +116,7 @@ components:
     backgroundColor: "{colors.white}"
     textColor: "{colors.graphite-soft}"
     rounded: "{rounded.md}"
-    padding: "40px"
+    padding: "32px"
   card-feature:
     backgroundColor: "{colors.teal-deep}"
     textColor: "{colors.white}"
@@ -111,6 +139,49 @@ components:
     backgroundColor: "{colors.gold}"
     textColor: "{colors.graphite}"
     rounded: "{rounded.md}"
+  page-hero:
+    backgroundColor: "{colors.burgundy-ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.headline}"
+  callout:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.graphite}"
+    padding: "20px 24px"
+  table-header:
+    backgroundColor: "{colors.burgundy-ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.label}"
+    padding: "12px 16px"
+  timeline-marker:
+    backgroundColor: "{colors.burgundy}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.md}"
+    size: "48px"
+  request-card:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.graphite-muted}"
+    rounded: "{rounded.lg}"
+    padding: "40px 48px"
+  cta-panel:
+    backgroundColor: "{colors.burgundy-mist}"
+    textColor: "{colors.graphite-muted}"
+    rounded: "{rounded.lg}"
+    padding: "32px 40px"
+  dialog:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.graphite-soft}"
+    rounded: "{rounded.lg}"
+    padding: "40px"
+  nav-dropdown:
+    backgroundColor: "{colors.burgundy-ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.md}"
+    padding: "8px"
+  diagnostic-option-selected:
+    backgroundColor: "{colors.burgundy-mist}"
+    textColor: "{colors.graphite-soft}"
+    rounded: "{rounded.md}"
+    padding: "10px 12px"
 ---
 
 # Design System: Marketing Analytx
@@ -152,11 +223,18 @@ A burgundy-led palette with a teal technical accent and a gold annotation accent
 
 ### Neutral
 - **Paper** (#f8f6f7) and **White** (#ffffff) alternate section grounds; **Paper Rule** (#dedadb) is every hairline on light.
-- **Graphite** (#2d2a2b) for headings, Graphite Soft (#454142) for body, Graphite Muted (#5e5a5b) for secondary text.
+- **Graphite** (#2d2a2b) for headings, Graphite Soft (#454142) for body, Graphite Muted (#5e5a5b) for secondary text. Graphite Faint (#b8b4b5) is the neutral left rule on the diagnostic status panel before a result exists.
+
+### Ramp steps in use
+The full ramps live as `--burgundy-*`, `--teal-*`, `--gold-*` and `--grey-*` custom properties in `styles.css`. Beyond the named colours above, these steps carry real roles:
+- **Burgundy Char** (#1c0810): text on Gold (gold button, gold timeline marker). Never a ground.
+- **Burgundy Wine** (#962848): decline-button hover in the cookie banner.
+- **Burgundy Petal** (#d88498): the hover border on every bordered card, outline-button border, breadcrumb links on dark, selected diagnostic option border.
+- **Teal Mid** (#1d8390): accent-button and feature-card hover.
+- **Teal Pale** (#7cccd6): footer labels and dots, cookie-banner links.
+- **Gold Light** (#d6ac4a): gold-button hover, footer link hover. **Gold Dark** (#8b6a08): gold text on light grounds (the mid diagnostic band title), where Gold itself is too light.
 
 ### Named Rules
-**The Three-Pen Rule.** Burgundy, teal and gold rotate across sets of three (bars, timeline dots, article rules). Never use all three inside one component, and never add a fourth hue.
-
 **The Dark Field Rule.** Dark sections are Burgundy Ink, with one owner-approved exception: the footer is Teal Night (#0a2f36). Never black or grey. Pure #000 and #fff text on large areas are avoided; body on dark is `rgba(248,246,247,0.85)`.
 
 ## Typography
@@ -173,6 +251,8 @@ Gotham Medium at tight tracking gives headlines a confident, geometric voice; mo
 - **Label** (mono 500, 11px/16px, uppercase, 0.08em): eyebrows, index numbers, scope labels, specs. 13px in capsules.
 - **Script** (Amsterdam, 28px, 1.55): the single "overwhelmed" quote only.
 
+Inner pages step the scale down by one: the page-hero `h1` and every section opener set at Headline size, and only the home hero uses Display. Long-form headings (blog, white paper, legal) are Title size; white-paper section headings add a mono burgundy index and a trailing hairline. Legal copy is 14px/24px. Stat numbers reuse Display size in Burgundy (Gold on dark); the diagnostic score is 36-48px with tabular figures.
+
 ### Named Rules
 **The One Signature Rule.** Amsterdam script appears once per page as a human voice. It is never a heading or a label.
 
@@ -182,6 +262,8 @@ A 1200px container with fluid gutters (`clamp(16px, 4vw, 48px)`) and vertical se
 
 Section openers use eyebrow-with-dot, then a headline pushed 28-72px below, giving an unhurried cadence. Spectrum stripes (4px gradient) divide light sections; registration-cross hairlines divide dark ones.
 
+Inner pages share one skeleton (`inner.css`): a Burgundy Ink page hero (7fr/5fr split, bottom-aligned, content capped at 640px) with a mono breadcrumb above it, then alternating paper, white and dark sections, each opened by eyebrow plus Headline with `clamp(32px, 4vw, 48px)` below, and a Burgundy Ink next-step block before the footer. Grids reflow 3 → 2 → 1 columns at 1080px and 720px. Long-form reading (blog, white papers, legal) sits in a centred 720px column with paragraphs held to the 560px measure. The Velocity Diagnostic is a 1fr/340px split whose score sidebar sticks at 100px from the top, moving above the questions under 1080px.
+
 ## Elevation & Depth
 
 Flat by default. Hierarchy is carried by tonal blocks (paper, white, burgundy ink, teal deep) and 1px hairlines; hover changes the border colour to Burgundy 300 rather than lifting.
@@ -189,12 +271,14 @@ Flat by default. Hierarchy is carried by tonal blocks (paper, white, burgundy in
 **Shadow Vocabulary**
 - **Carousel lift** (`0 4px 20px rgba(0,0,0,0.06)`): the active case panel only.
 
+Two non-shadow depth cues exist. The thank-you dialog's backdrop is Burgundy Ink at 72% (`rgba(58,16,32,0.72)`), never grey. A gated white-paper excerpt fades to white over its last 260px so the text runs under the request card (which overlaps it by 32px) instead of stopping dead.
+
 ### Named Rules
 **The Hairline Rule.** Separation is a 1px border (`#dedadb` on light, `rgba(232,176,190,0.28)` on dark). Do not add shadows to cards.
 
 ## Shapes
 
-Gently rounded and consistent: 8px for buttons, cards, capsules and bars; 12px for large callouts and contrast panels; 4px for tag badges. Dots are circles (7px eyebrow dot); timeline dots are square. Accent cards use a 3-4px left rule (gold callout, burgundy/teal/gold article panels).
+Gently rounded and consistent: 8px for buttons, cards, capsules and bars; 12px for large callouts and contrast panels; 4px for tag badges. Dots are circles (7px eyebrow dot); timeline dots are square. Accent cards use a 3-4px left rule (gold callout, burgundy/teal/gold article panels). The 4px left rule is the system's way of saying "this panel matters": the gold callout and blockquote, the burgundy request card and diagnostic interpretation, and the diagnostic status panel, whose rule changes to the band colour. Callouts square their left corners (`0 8px 8px 0`) so the rule meets the edge cleanly.
 
 ## Components
 
@@ -213,7 +297,7 @@ Nine flip cards in three labelled groups (Lead, Position, Launch and grow), each
 All nine cards share one height. A script measures the tallest card and sets `--card-h` on the group wrapper, re-measuring on load, resize and font load, so a longer back never makes the grid ragged. The "Inspect scope" hint is Teal 700 and pulses continuously (2s, opacity .55 to 1, lifting to Teal 500) while on screen; this is a deliberate owner decision, so do not cap the iterations. Without JavaScript, or with reduced motion, both faces show as plain stacked text and nothing rotates.
 
 ### Cards and panels
-White, 1px Paper Rule border, 8px radius (12px for large panels), 40-48px padding. Feature variants fill Teal Deep with white text. Article panels add a 4px left rule in the three-pen sequence.
+White, 1px Paper Rule border, 8px radius (12px for large panels), 32px padding on inner-page cards and 48px on home-page panels. Hover darkens the border to Burgundy Petal over 160ms; nothing lifts. Feature variants fill Teal Deep with white text (Teal Mid border on hover). Article panels add a 4px left rule, rotating burgundy, teal and gold across a set.
 
 ### Case carousel
 Five overlapping 400px panels (300px under 720px): centre active at scale 1, sides at 0.88 and 50% opacity, 450ms transition. Each panel carries a counter and tag, a title, a description, an **Outcome** line and an "Ask about this work" link. The Outcome line is the proof point: a mono burgundy label over a 15px/24px weight-500 sentence in Graphite, set darker than body copy so it reads first. Its wording is supplied by the owner from real work and must not be edited or invented. Stage height is 540px (640px under 720px) to fit the Outcome line. Inactive panels are `inert` and `aria-hidden`; arrow keys act only when focus is inside the carousel. Dots stretch to a 20px burgundy pill when active.
@@ -225,10 +309,55 @@ A 42px square button, bottom right of the hero, with a 1px `line-on-dark` border
 Hairline Graphite Muted rules; open item floods Gold with an 8px radius and a rotating plus; panel animates via `grid-template-rows` in 250ms.
 
 ### Navigation
-Sticky burgundy ink header, 60px logo, 14px Gotham Book links in Paper that turn Teal on hover; nav becomes a scrollable second row under 720px.
+Sticky burgundy ink header, 60px logo, 14px Gotham Book links in Paper that turn Teal on hover; the current section is Teal Light with a 2px underline. Seven top-level items (from `_data/nav.yml`) each carry a small chevron toggle that opens a dropdown: a Burgundy Ink panel with a `line-on-dark` border, 8px radius, 8px padding and 260px minimum width, links 9px 12px on a 4px radius that turn Teal Light over a faint blush wash (`rgba(232,176,190,0.08)`). It opens on hover, keyboard focus or the toggle (`aria-expanded`, chevron rotates), with a 160ms fade and 4px drop; the last item's panel aligns right. Under 720px the dropdowns and toggles hide, the logo drops to 44px and the top-level links become a scrollable second row.
 
 ### Footer
-Teal Night (#0a2f36) block that closes the page, set against the Burgundy Ink next-step section above it. A 4px spectrum stripe opens it; the 28px graph-paper grid starts at that hard edge (no fade, so the texture change is part of the divider); two soft teal glows stay. Layout mirrors the next step: 5fr/7fr split with a 48px gap. Left: 64px reversed logo, one-line descriptor (the page title wording), and the contact email with a hairline underline. Right: three link columns (Pages, Social, Legal), each headed by a mono 11px Teal 300 label with a Three-Pen dot (teal, gold, burgundy) over a hairline; links are 15px Gotham Medium in Paper, 36px tall, turning Gold 400 on hover; external links carry a small arrow and a screen-reader "opens in a new tab". Bottom bar: hairline, mono copyright, "Back to top". Under 720px it stacks: brand block, then Pages left with Social over Legal on the right.
+Teal Night (#0a2f36) block that closes the page, set against the Burgundy Ink next-step section above it. A 4px spectrum stripe opens it; the 28px graph-paper grid starts at that hard edge (no fade, so the texture change is part of the divider); two soft teal glows stay. Layout mirrors the next step: 5fr/7fr split with a 48px gap. Left: 64px reversed logo, one-line descriptor (the page title wording), and the contact email (info@marketinganalytx.com) with the phone number stacked 8px below it, both with hairline underlines that turn Gold Light on hover. Right: three link columns (Pages, Social, Legal), each headed by a mono 11px Teal 300 label with a coloured dot (teal, gold, burgundy) over a hairline; links are 15px Gotham Medium in Paper, 36px tall, turning Gold 400 on hover; external links carry a small arrow and a screen-reader "opens in a new tab". Bottom bar: hairline, mono copyright, "Back to top". Under 720px it stacks: brand block, then Pages left with Social over Legal on the right. A "Cookie settings" text button sits with the legal links and reopens the consent banner.
+
+### Page hero and breadcrumb
+Every inner page opens on Burgundy Ink: a mono 11px breadcrumb (Burgundy Petal links turning Teal Light, faint Paper separators, current page in Paper), an eyebrow, a Headline-size white `h1`, an 85%-Paper lead at 560px, and up to two buttons (primary plus ghost or inverse). The right column of the 7fr/5fr split is optional; white papers fill it with a contents sidebar (translucent Burgundy Deep at 40%, `line-on-dark` border, 12px radius, gold mono title, burgundy mono numbers).
+
+### Next step
+The closing call to action on every inner page: Burgundy Ink, eyebrow, Headline-size white heading, one 560px sentence, and a button row. It always sits directly above the Teal Night footer.
+
+### Callout and blockquote
+Paper ground, 4px Gold left rule, 20px 24px padding, `0 8px 8px 0` radius, text in Graphite at weight 500. Blog blockquotes and white-paper callouts use the same treatment, so a pulled line always looks the same.
+
+### Data table
+Wrapped in a 1px Paper Rule border with an 8px radius and horizontal scroll. Header row is Burgundy Ink with mono 11px Paper labels; cells are 14px/22px Graphite Soft at 12px 16px, hairline rows, even rows banded in Paper.
+
+### Timeline steps
+A vertical list of steps separated by hairlines, each a 48px square marker (8px radius, mono 13px index) beside a Title-size heading and a 560px paragraph. Markers rotate Burgundy, Teal Deep and Gold (Gold carries Burgundy Char text). Under 720px markers shrink to 36px.
+
+### Stat blocks
+Three centred figures per row: Display-size number in Burgundy (Gold on dark) over a 14px Graphite Muted label. Only real, sourced figures go here.
+
+### Deliverables list
+Unmarked list with a 7px Teal dot per item, 12px gaps, 16px/26px Graphite Soft text.
+
+### Case study card
+The grid version of the carousel panel: white card, 32px padding, tag badge, Title-size heading, description, then a hairline and the **Outcome** label (mono Burgundy) over a 15px/24px weight-500 Graphite sentence. The same rules as the carousel apply: Outcome wording comes from the owner and is never edited or invented.
+
+### Article body (blog and legal)
+A 720px centred column. Blog `h2` at Title size with a hairline beneath; body 16px/26px at a 560px measure; `strong` at weight 500 in Graphite; links Teal Deep, underlined with a 2px offset; sources at 14px and allowed to break anywhere; a hairline-topped byline. In the hero, article metadata sits under a `line-on-dark` rule as mono Burgundy Rose labels over 14px Paper values. Legal pages use the same column at 14px/24px.
+
+### White paper reader
+White ground, 720px column. Each section heading is a mono Burgundy index, the Title-size heading, then a hairline that runs to the column edge. The gated excerpt fades to white and the **request card** overlaps it: white, 1px Paper Rule border, 4px Burgundy left rule, 12px radius, 40px 48px padding, Title heading, 14px Graphite Muted copy and the embedded HubSpot form below it, with a 13px note under the form. An **in-article CTA** panel (Burgundy Mist ground, Burgundy Blush border, 12px radius, 32px 40px padding) offers the next step partway through.
+
+### Thank-you dialog
+A native `<dialog>`: white, 1px Paper Rule border, 12px radius, up to 480px wide, 40px padding (28px 24px on small screens), a 28px/34px heading, one paragraph and a button. Backdrop is Burgundy Ink at 72%.
+
+### Velocity Diagnostic
+Ten question cards and a sticky score sidebar. Each **question card** is a white 8px-radius bordered panel with 32px padding, a mono Burgundy `NN` index and a mono Teal Deep category tag (hairline-bordered, 4px radius), an 18px/26px question, and options as full-width rows (15px/24px, 10px 12px, 8px radius) that gain a Burgundy Petal border on hover and a Burgundy Mist fill when chosen; radios use Burgundy as the accent colour. The **score panel** (white, 12px radius, 24px padding) has a burgundy mono badge, outlined sample-answer chips, a half-circle SVG gauge with a needle that eases over 500ms, a 36-48px Burgundy Ink tabular score, and a status panel whose 4px left rule and title take the band colour (Burgundy low, Gold mid with Gold Dark text, Teal Deep high). Once scored, the inactive gauge zones dim to 35%. The **interpretation** block below is a white 8px-radius panel with the 4px Burgundy left rule, fluid 24-40px padding and a 24px/32px heading. Under reduced motion the needle and zones change without transition.
+
+### Contact form wrapper
+White panel, 1px Paper Rule border, 12px radius, 40px 48px padding (28px 24px on small screens). Contact details beside it pair a mono Burgundy Rose label with the value.
+
+### Cookie banner
+Fixed to the bottom of the viewport on Burgundy Ink with a blush hairline above. 14.5px Burgundy Blush copy with Teal Pale links, and two equal buttons at least 164px wide with 14px 24px padding: Accept in Teal Deep, Decline in Burgundy (Burgundy Wine on hover). Focus ring is Teal Light on this dark ground. The buttons go full width under 720px.
+
+### Thank-you and 404 pages
+A centred 560px column with twice the section padding: mono Burgundy Rose code or eyebrow, Headline-size heading, one paragraph, one button.
 
 ## Do's and Don'ts
 
@@ -240,11 +369,16 @@ Teal Night (#0a2f36) block that closes the page, set against the Burgundy Ink ne
 - **Do** keep every service card the same height and the "Inspect scope" hint teal.
 - **Do** give any autoplaying motion a pause control.
 - **Do** cap body measure near 560px and keep headlines at weight 500 with negative tracking.
+- **Do** build every new inner page on the shared skeleton (Burgundy Ink page hero with breadcrumb, alternating paper and white sections, Burgundy Ink next step), with headings one step below the home page.
+- **Do** mark a panel that matters with a 4px left rule (Gold for callouts, Burgundy for requests and results), not with a fill or a shadow.
+- **Do** set long-form reading in the 720px column with paragraphs at the 560px measure.
 
 ### Don't:
 - **Don't** use gradient blobs, glossy shadows, or pill-and-glow cards (generic SaaS).
 - **Don't** drift toward cold white-and-blue lab imagery (clinical sterile).
 - **Don't** set Amsterdam script as a heading or label; it is a single signature quote.
-- **Don't** use more than one of burgundy, teal and gold as a fill inside a single component, or introduce a fourth hue.
+- **Don't** introduce a hue outside the fixed burgundy, teal and gold palette.
 - **Don't** limit the hint pulse, reword the Outcome lines, or invent outcomes, names or testimonials.
 - **Don't** use pure black or grey for dark sections, or add box-shadows beyond the carousel lift.
+- **Don't** reach for a hex value outside the `--burgundy-*`, `--teal-*`, `--gold-*` and `--grey-*` ramps in `styles.css`; use the custom property.
+- **Don't** fill stat blocks with estimates or placeholders; a figure appears only when it is real and sourced.

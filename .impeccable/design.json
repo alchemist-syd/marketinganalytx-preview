@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T05:52:58+00:00",
+  "title": "Design System: Marketing Analytx",
+  "extensions": {
+    "colorMeta": {
+      "burgundy-ink": {
+        "role": "primary",
+        "displayName": "Burgundy Ink",
+        "canonical": "#3A1020",
+        "tonalRamp": [
+          "#1c0810",
+          "#3A1020",
+          "#5c1830",
+          "#7E2040",
+          "#a83050",
+          "#c45872",
+          "#e8b0be",
+          "#faf0f3"
+        ]
+      },
+      "burgundy": {
+        "role": "primary",
+        "displayName": "Burgundy",
+        "canonical": "#7E2040",
+        "tonalRamp": [
+          "#1c0810",
+          "#3A1020",
+          "#5c1830",
+          "#7E2040",
+          "#a83050",
+          "#c45872",
+          "#e8b0be",
+          "#faf0f3"
+        ]
+      },
+      "teal-deep": {
+        "role": "secondary",
+        "displayName": "Teal Deep",
+        "canonical": "#166872",
+        "tonalRamp": [
+          "#0a2f36",
+          "#166872",
+          "#1d8390",
+          "#249eae",
+          "#50b5c2",
+          "#7cccd6",
+          "#b3e2e8",
+          "#e6f5f7"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Teal",
+        "canonical": "#249eae",
+        "tonalRamp": [
+          "#0a2f36",
+          "#166872",
+          "#1d8390",
+          "#249eae",
+          "#50b5c2",
+          "#7cccd6",
+          "#b3e2e8",
+          "#e6f5f7"
+        ]
+      },
+      "teal-night": {
+        "role": "secondary",
+        "displayName": "Teal Night",
+        "canonical": "#0a2f36",
+        "tonalRamp": [
+          "#0a2f36",
+          "#166872",
+          "#1d8390",
+          "#249eae",
+          "#50b5c2",
+          "#7cccd6",
+          "#b3e2e8",
+          "#e6f5f7"
+        ]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Gold",
+        "canonical": "#c9941e",
+        "tonalRamp": [
+          "#3d2e05",
+          "#6a5108",
+          "#8b6a08",
+          "#b5850f",
+          "#c9941e",
+          "#d6ac4a",
+          "#ead39a",
+          "#f8f0dc"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#2d2a2b",
+        "tonalRamp": [
+          "#1a1718",
+          "#2d2a2b",
+          "#454142",
+          "#5e5a5b",
+          "#b8b4b5",
+          "#dedadb",
+          "#f0eced",
+          "#f8f6f7"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f8f6f7",
+        "tonalRamp": [
+          "#1a1718",
+          "#2d2a2b",
+          "#454142",
+          "#5e5a5b",
+          "#b8b4b5",
+          "#dedadb",
+          "#f0eced",
+          "#f8f6f7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero and home section headlines; stat numbers."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Inner-page hero h1, section openers, next-step headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, step and long-form section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All copy, capped at a 560px measure."
+      },
+      "label": {
+        "displayName": "Label (mono)",
+        "purpose": "Eyebrows, NN / indexes, breadcrumbs, tags, table headers."
+      },
+      "script": {
+        "displayName": "Signature script",
+        "purpose": "One quote per page; never a heading or label."
+      }
+    },
+    "shadows": [
+      {
+        "name": "carousel-lift",
+        "value": "0 4px 20px rgba(0,0,0,0.06)",
+        "purpose": "Active case carousel panel only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ui-fast",
+        "value": "160ms ease",
+        "purpose": "Button, card-border and dropdown transitions."
+      },
+      {
+        "name": "link",
+        "value": "150ms ease",
+        "purpose": "Link colour and arrow nudge."
+      },
+      {
+        "name": "accordion",
+        "value": "250ms cubic-bezier(0.4,0,0.2,1)",
+        "purpose": "FAQ open and close."
+      },
+      {
+        "name": "card-flip",
+        "value": "520ms cubic-bezier(0.22,1,0.36,1)",
+        "purpose": "Service card rotateY."
+      },
+      {
+        "name": "carousel",
+        "value": "450ms cubic-bezier(0.25,0.1,0.25,1)",
+        "purpose": "Case carousel slide."
+      },
+      {
+        "name": "gauge-needle",
+        "value": "500ms cubic-bezier(.22,.61,.36,1)",
+        "purpose": "Velocity Diagnostic needle."
+      },
+      {
+        "name": "reveal",
+        "value": "600ms cubic-bezier(0.22,1,0.36,1)",
+        "purpose": "Scroll reveal fallback when view timelines are unsupported."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "720px"
+      },
+      {
+        "name": "lg",
+        "value": "1080px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action: book a call, request a paper.",
+      "html": "<button class=\"ds-btn-primary\">Book a call</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 42px; padding: 12px 20px; font-family: var(--font-display, 'Gotham', 'Montserrat', system-ui, sans-serif); font-size: 14px; line-height: 20px; font-weight: 500; border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 80ms ease; background: var(--burgundy-700, #7E2040); color: var(--white, #ffffff); } .ds-btn-primary:hover { background: var(--burgundy-800, #5c1830); } .ds-btn-primary:focus-visible { outline: 2px solid var(--teal-500, #249eae); outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Teal Deep secondary action on light grounds.",
+      "html": "<button class=\"ds-btn-accent\">Take the diagnostic</button>",
+      "css": ".ds-btn-accent { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 42px; padding: 12px 20px; font-family: var(--font-display, 'Gotham', 'Montserrat', system-ui, sans-serif); font-size: 14px; line-height: 20px; font-weight: 500; border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 80ms ease; background: var(--teal-700, #166872); color: var(--white, #ffffff); } .ds-btn-accent:hover { background: var(--teal-600, #1d8390); } .ds-btn-accent:focus-visible { outline: 2px solid var(--teal-500, #249eae); outline-offset: 2px; } .ds-btn-accent:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Gold Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "Gold action with Burgundy Char text, never white.",
+      "html": "<button class=\"ds-btn-gold\">Read the white paper</button>",
+      "css": ".ds-btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 42px; padding: 12px 20px; font-family: var(--font-display, 'Gotham', 'Montserrat', system-ui, sans-serif); font-size: 14px; line-height: 20px; font-weight: 500; border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 80ms ease; background: var(--gold-500, #c9941e); color: var(--burgundy-950, #1c0810); } .ds-btn-gold:hover { background: var(--gold-400, #d6ac4a); } .ds-btn-gold:focus-visible { outline: 2px solid var(--teal-500, #249eae); outline-offset: 2px; } .ds-btn-gold:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Quiet secondary action that fills Burgundy on hover.",
+      "html": "<button class=\"ds-btn-outline\">Contact us</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 42px; padding: 12px 20px; font-family: var(--font-display, 'Gotham', 'Montserrat', system-ui, sans-serif); font-size: 14px; line-height: 20px; font-weight: 500; border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 80ms ease; background: transparent; color: var(--burgundy-700, #7E2040); border-color: var(--burgundy-300, #d88498); } .ds-btn-outline:hover { background: var(--burgundy-700, #7E2040); color: var(--white, #ffffff); border-color: var(--burgundy-700, #7E2040); } .ds-btn-outline:focus-visible { outline: 2px solid var(--teal-500, #249eae); outline-offset: 2px; } .ds-btn-outline:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Card with three-pen rule",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White hairline card; the left rule rotates burgundy, teal, gold across a set.",
+      "html": "<article class=\"ds-card\"><p class=\"ds-card-index\">01 / LEAN</p><h3 class=\"ds-card-title\">Eliminating marketing waste</h3><p class=\"ds-card-body\">The friction points constraining marketing output, mapped against Lean waste categories.</p><a class=\"ds-text-link\" href=\"#\">Read more <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></article>",
+      "css": ".ds-card { background: var(--white, #ffffff); border: 1px solid var(--grey-200, #dedadb); border-left: 4px solid var(--burgundy-700, #7E2040); border-radius: 8px; padding: 32px; max-width: 360px; font-family: var(--font-display, 'Gotham', 'Montserrat', system-ui, sans-serif); transition: border-color 160ms ease; } .ds-card:hover { border-color: var(--burgundy-300, #d88498); border-left-color: var(--burgundy-700, #7E2040); } .ds-card-index { font-family: var(--font-mono, 'SF Mono', 'Fira Code', Consolas, monospace); font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--burgundy-700, #7E2040); margin: 0 0 10px; } .ds-card-title { font-size: 20px; line-height: 28px; font-weight: 500; color: var(--grey-900, #2d2a2b); margin: 0 0 12px; } .ds-card-body { font-size: 16px; line-height: 26px; color: var(--grey-800, #454142); margin: 0; } .ds-text-link { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; margin-top: 16px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--grey-900, #2d2a2b); text-decoration: none; transition: color 150ms ease; } .ds-text-link svg { transition: transform 150ms ease; } .ds-text-link:hover { color: var(--teal-500, #249eae); } .ds-text-link:hover svg { transform: translateX(4px); } .ds-text-link:focus-visible { outline: 2px solid var(--teal-500, #249eae); outline-offset: 2px; }"
+    },
+    {
+      "name": "Callout",
+      "kind": "custom",
+      "refersTo": "callout",
+      "description": "Gold-ruled pulled line for blog quotes and white-paper callouts.",
+      "html": "<aside class=\"ds-callout\"><p>A better spec does not sell an instrument on its own.</p></aside>",
+      "css": ".ds-callout { border-left: 4px solid var(--gold-500, #c9941e); background: var(--grey-50, #f8f6f7); padding: 20px 24px; border-radius: 0 8px 8px 0; max-width: 560px; font-family: var(--font-display, 'Gotham', 'Montserrat', system-ui, sans-serif); } .ds-callout p { margin: 0; color: var(--grey-900, #2d2a2b); font-weight: 500; font-size: 16px; line-height: 26px; }"
+    },
+    {
+      "name": "Tag Badge",
+      "kind": "chip",
+      "refersTo": "tag-badge",
+      "description": "Mono uppercase label for case and article categories.",
+      "html": "<span class=\"ds-tag\">Particle sizing</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; height: 24px; padding: 4px 10px; border-radius: 4px; background: var(--burgundy-700, #7E2040); color: var(--white, #ffffff); font-family: var(--font-mono, 'SF Mono', 'Fira Code', Consolas, monospace); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Data Table",
+      "kind": "custom",
+      "refersTo": "table-header",
+      "description": "Burgundy Ink header row, hairline rows, Paper banding.",
+      "html": "<div class=\"ds-table-wrap\"><table class=\"ds-table\"><thead><tr><th>Method</th><th>Range</th></tr></thead><tbody><tr><td>Dynamic light scattering</td><td>1 nm to 10 µm</td></tr><tr><td>Laser diffraction</td><td>10 nm to 3 mm</td></tr></tbody></table></div>",
+      "css": ".ds-table-wrap { overflow-x: auto; border: 1px solid var(--grey-200, #dedadb); border-radius: 8px; max-width: 560px; } .ds-table { width: 100%; border-collapse: collapse; font-family: var(--font-display, 'Gotham', 'Montserrat', system-ui, sans-serif); font-size: 14px; line-height: 22px; } .ds-table th { background: var(--burgundy-900, #3A1020); color: var(--grey-50, #f8f6f7); font-family: var(--font-mono, 'SF Mono', 'Fira Code', Consolas, monospace); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; text-align: left; padding: 12px 16px; } .ds-table td { padding: 12px 16px; border-bottom: 1px solid var(--grey-200, #dedadb); color: var(--grey-800, #454142); } .ds-table tbody tr:last-child td { border-bottom: none; } .ds-table tbody tr:nth-child(even) td { background: var(--grey-50, #f8f6f7); }"
+    },
+    {
+      "name": "Timeline Step",
+      "kind": "custom",
+      "refersTo": "timeline-marker",
+      "description": "Square indexed marker beside a titled step; markers rotate the three pens.",
+      "html": "<div class=\"ds-step\"><span class=\"ds-step-marker\">01</span><div><h3>Evidence</h3><p>Interviews, market sizing and a read of the competitive field.</p></div></div>",
+      "css": ".ds-step { display: grid; grid-template-columns: 48px 1fr; gap: 24px; padding: 32px 0; border-bottom: 1px solid var(--grey-200, #dedadb); font-family: var(--font-display, 'Gotham', 'Montserrat', system-ui, sans-serif); max-width: 640px; } .ds-step-marker { width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: var(--burgundy-700, #7E2040); color: var(--white, #ffffff); font-family: var(--font-mono, 'SF Mono', 'Fira Code', Consolas, monospace); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; } .ds-step h3 { margin: 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 500; color: var(--grey-900, #2d2a2b); } .ds-step p { margin: 0; font-size: 16px; line-height: 26px; color: var(--grey-800, #454142); max-width: 560px; }"
+    },
+    {
+      "name": "White Paper Request Card",
+      "kind": "card",
+      "refersTo": "request-card",
+      "description": "Burgundy-ruled card that holds the HubSpot form for the full PDF.",
+      "html": "<section class=\"ds-gate\"><h3>Get the full paper</h3><p>The complete PDF is sent to your inbox.</p><button class=\"ds-gate-btn\">Send me the paper</button><p class=\"ds-gate-note\">We email the paper once. See our <a href=\"#\">privacy policy</a>.</p></section>",
+      "css": ".ds-gate { max-width: 560px; padding: 40px 48px; background: var(--white, #ffffff); border: 1px solid var(--grey-200, #dedadb); border-left: 4px solid var(--burgundy-700, #7E2040); border-radius: 12px; font-family: var(--font-display, 'Gotham', 'Montserrat', system-ui, sans-serif); } .ds-gate h3 { margin: 0 0 8px; font-size: 20px; line-height: 28px; font-weight: 500; color: var(--grey-900, #2d2a2b); } .ds-gate p { margin: 0; font-size: 14px; line-height: 22px; color: var(--grey-700, #5e5a5b); } .ds-gate-note { margin-top: 20px !important; font-size: 13px !important; line-height: 20px !important; } .ds-gate-note a { color: var(--teal-700, #166872); text-decoration: underline; } .ds-gate-note a:focus-visible { outline: 2px solid var(--teal-500, #249eae); outline-offset: 2px; } .ds-gate-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 42px; padding: 12px 20px; font-family: var(--font-display, 'Gotham', 'Montserrat', system-ui, sans-serif); font-size: 14px; line-height: 20px; font-weight: 500; border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 80ms ease; margin-top: 24px; background: var(--burgundy-700, #7E2040); color: var(--white, #ffffff); } .ds-gate-btn:hover { background: var(--burgundy-800, #5c1830); } .ds-gate-btn:focus-visible { outline: 2px solid var(--teal-500, #249eae); outline-offset: 2px; } .ds-gate-btn:active { transform: translateY(1px); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lab Notebook",
+    "overview": "A rigorous record with one handwritten voice. The system borrows from instrument documentation: mono spec labels, numbered indexes (`01 / SPEC`), registration crosses, 28px grid paper, hairline rules. Against that precision sits a deep burgundy field and a single script flourish (Amsterdam), the human who signs the page. Burgundy carries the brand, teal marks the technical and the \"inspect\" gesture, and gold is the annotation pen.\n\nThe mood is rigorous but warm, confident and unhurried. Marquees run for 140 seconds a lap, scroll reveals are slow fades, and nothing shouts. The site speaks to scientists who punish sloppiness, so decoration is always instrument-derived (grids, orbitals, waves, spectra) rather than ornamental.\n\nIt explicitly rejects generic SaaS (gradient blobs, glossy agency polish, pill-and-shadow cards) and clinical sterility (cold white-and-blue biotech clichés).",
+    "keyCharacteristics": [
+      "Flat and bordered: depth comes from color blocks and 1px hairlines, not shadows.",
+      "Burgundy-900 as the dark field for header, hero, process and next step; the footer is the one exception, a cooler Teal Night, so it reads as its own block; paper and white alternate in between.",
+      "Mono uppercase labels as the connective tissue (indexes, hints, capsules).",
+      "Service scope sits one deliberate gesture away (the flip), signalled by a teal \"Inspect scope\" hint that keeps pulsing.",
+      "Script type is rare: one quote, never headings.",
+      "Three accents rotate in sequence (burgundy, teal, gold) across numbered items."
+    ],
+    "rules": [
+      {
+        "name": "The Dark Field Rule",
+        "body": "Dark sections are Burgundy Ink, with one owner-approved exception: the footer is Teal Night (#0a2f36). Never black or grey. Pure #000 and #fff text on large areas are avoided; body on dark is `rgba(248,246,247,0.85)`.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Signature Rule",
+        "body": "Amsterdam script appears once per page as a human voice. It is never a heading or a label.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Separation is a 1px border (`#dedadb` on light, `rgba(232,176,190,0.28)` on dark). Do not add shadows to cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Burgundy Ink (#3A1020) for every dark section except the footer (Teal Night #0a2f36), and Burgundy (#7E2040) for primary actions.",
+      "**Do** label with mono uppercase 11px and `NN /` indexes to keep the lab-notebook voice.",
+      "**Do** separate surfaces with 1px hairlines and tonal blocks; keep radii at 4/8/12px.",
+      "**Do** keep the 2px Teal focus ring and honour `prefers-reduced-motion` (poster replaces video, marquees stop, cards stop flipping and show both faces).",
+      "**Do** keep every service card the same height and the \"Inspect scope\" hint teal.",
+      "**Do** give any autoplaying motion a pause control.",
+      "**Do** cap body measure near 560px and keep headlines at weight 500 with negative tracking.",
+      "**Do** build every new inner page on the shared skeleton (Burgundy Ink page hero with breadcrumb, alternating paper and white sections, Burgundy Ink next step), with headings one step below the home page.",
+      "**Do** mark a panel that matters with a 4px left rule (Gold for callouts, Burgundy for requests and results), not with a fill or a shadow.",
+      "**Do** set long-form reading in the 720px column with paragraphs at the 560px measure."
+    ],
+    "donts": [
+      "**Don't** use gradient blobs, glossy shadows, or pill-and-glow cards (generic SaaS).",
+      "**Don't** drift toward cold white-and-blue lab imagery (clinical sterile).",
+      "**Don't** set Amsterdam script as a heading or label; it is a single signature quote.",
+      "**Don't** introduce a hue outside the fixed burgundy, teal and gold palette.",
+      "**Don't** limit the hint pulse, reword the Outcome lines, or invent outcomes, names or testimonials.",
+      "**Don't** use pure black or grey for dark sections, or add box-shadows beyond the carousel lift.",
+      "**Don't** reach for a hex value outside the `--burgundy-*`, `--teal-*`, `--gold-*` and `--grey-*` ramps in `styles.css`; use the custom property.",
+      "**Don't** fill stat blocks with estimates or placeholders; a figure appears only when it is real and sourced."
+    ]
+  }
+}

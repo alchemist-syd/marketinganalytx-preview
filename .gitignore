@@ -2,7 +2,7 @@ _site/
 .jekyll-cache/
 Gemfile.lock
 .claude/
-.impeccable/
+.impeccable/config.local.json
 
 # Local-only drafts, never published
 _local/

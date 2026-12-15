@@ -83,7 +83,9 @@
 
     var copy = document.createElement('p');
     copy.className = 'cc-copy';
-    copy.innerHTML = 'We use cookies that are needed to run this site and its forms. With your agreement we also use analytics and advertising cookies, which show us which pages are useful and which ads brought you here. See our <a href="' + PRIVACY_URL + '">Privacy Policy</a>.';
+    /* Full copy on wider screens, shorter copy on phones (CSS shows one, display:none hides the other from screen readers too) */
+    copy.innerHTML = '<span class="cc-copy-full">We use cookies that are needed to run this site and its forms. With your agreement we also use analytics and advertising cookies, which show us which pages are useful and which ads brought you here. See our <a href="' + PRIVACY_URL + '">Privacy Policy</a>.</span>' +
+      '<span class="cc-copy-short">We use essential cookies to run this site. With your OK we also use analytics and advertising cookies. <a href="' + PRIVACY_URL + '">Privacy Policy</a></span>';
 
     var actions = document.createElement('div');
     actions.className = 'cc-actions';

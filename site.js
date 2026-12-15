@@ -76,3 +76,47 @@
   document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ items.forEach(close); if(document.activeElement && document.activeElement.blur && document.activeElement.closest('.nav-dropdown')) document.activeElement.closest('.nav-item').querySelector('.nav-toggle').focus(); } });
   document.addEventListener('click', function(e){ if(!e.target.closest('.nav-item')) items.forEach(close); });
 })();
+
+/* === Mobile menu (under 720px) === */
+(function(){
+  var btn = document.querySelector('.menu-btn'), panel = document.getElementById('mobile-menu');
+  if (!btn || !panel) return;
+  var root = document.documentElement;
+  function isOpen(){ return btn.getAttribute('aria-expanded') === 'true'; }
+  function setOpen(open, returnFocus){
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    panel.hidden = !open;
+    root.classList.toggle('menu-open', open);
+    if (open) panel.style.setProperty('--mm-top', Math.round(btn.closest('.site-header').getBoundingClientRect().bottom) + 'px');
+    if (open) { var f = panel.querySelector('.mm-toggle'); if (f) f.focus(); }
+    else if (returnFocus) { btn.focus(); }
+  }
+  btn.addEventListener('click', function(){ setOpen(!isOpen(), true); });
+
+  /* Accordion: one section open at a time */
+  var toggles = panel.querySelectorAll('.mm-toggle');
+  toggles.forEach(function(t){
+    t.addEventListener('click', function(){
+      var open = t.getAttribute('aria-expanded') !== 'true';
+      toggles.forEach(function(o){ o.setAttribute('aria-expanded', 'false'); document.getElementById(o.getAttribute('aria-controls')).hidden = true; });
+      t.setAttribute('aria-expanded', String(open));
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !open;
+    });
+  });
+
+  panel.addEventListener('click', function(e){ if (e.target.closest('a')) setOpen(false, false); });
+
+  /* Escape closes; Tab stays inside the menu button and panel while open */
+  document.addEventListener('keydown', function(e){
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { setOpen(false, true); return; }
+    if (e.key !== 'Tab') return;
+    var f = [btn].concat([].slice.call(panel.querySelectorAll('button, a[href]')).filter(function(el){ return el.offsetParent !== null; }));
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  window.matchMedia('(min-width: 721px)').addEventListener('change', function(m){ if (m.matches && isOpen()) setOpen(false, false); });
+})();

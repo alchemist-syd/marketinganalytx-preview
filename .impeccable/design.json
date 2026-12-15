@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T05:52:58+00:00",
+  "generatedAt": "2026-12-15T21:25:58+00:00",
   "title": "Design System: Marketing Analytx",
   "extensions": {
     "colorMeta": {
@@ -68,6 +68,21 @@
         "role": "secondary",
         "displayName": "Teal Night",
         "canonical": "#0a2f36",
+        "tonalRamp": [
+          "#0a2f36",
+          "#166872",
+          "#1d8390",
+          "#249eae",
+          "#50b5c2",
+          "#7cccd6",
+          "#b3e2e8",
+          "#e6f5f7"
+        ]
+      },
+      "teal-dark": {
+        "role": "secondary",
+        "displayName": "Teal Dark",
+        "canonical": "#0f4d54",
         "tonalRamp": [
           "#0a2f36",
           "#166872",
@@ -192,7 +207,22 @@
       {
         "name": "reveal",
         "value": "600ms cubic-bezier(0.22,1,0.36,1)",
-        "purpose": "Scroll reveal fallback when view timelines are unsupported."
+        "purpose": "Scroll reveal fallback when view timelines are unsupported; off under reduced motion, where content renders at rest."
+      },
+      {
+        "name": "glow-drift",
+        "value": "100ms tick, 0.00012 rad/ms",
+        "purpose": "Home background glows; stops in hidden tabs, when paused, and under reduced motion."
+      },
+      {
+        "name": "marquee",
+        "value": "140s / 150s linear infinite",
+        "purpose": "Capsule rows; paused by the motion control, stopped under reduced motion."
+      },
+      {
+        "name": "hint-pulse",
+        "value": "2s ease infinite",
+        "purpose": "Inspect scope hint; continuous by owner decision, paused only by the motion control."
       }
     ],
     "breakpoints": [
@@ -320,13 +350,16 @@
       "**Do** use Burgundy Ink (#3A1020) for every dark section except the footer (Teal Night #0a2f36), and Burgundy (#7E2040) for primary actions.",
       "**Do** label with mono uppercase 11px and `NN /` indexes to keep the lab-notebook voice.",
       "**Do** separate surfaces with 1px hairlines and tonal blocks; keep radii at 4/8/12px.",
-      "**Do** keep the 2px Teal focus ring and honour `prefers-reduced-motion` (poster replaces video, marquees stop, cards stop flipping and show both faces).",
+      "**Do** keep the 2px Teal focus ring and honour `prefers-reduced-motion` (poster replaces video, marquees and glows stop, scroll reveals and scroll-linked animations are off, cards stop flipping and show both faces).",
+      "**Do** make every scroll-revealed element visible at rest: hide it only when the reveal will run (not under reduced motion, and a `<noscript>` style shows it with JavaScript off).",
       "**Do** keep every service card the same height and the \"Inspect scope\" hint teal.",
-      "**Do** give any autoplaying motion a pause control.",
+      "**Do** give any autoplaying motion a pause control; on the home page, register it with the one motion pause control rather than adding another button.",
       "**Do** cap body measure near 560px and keep headlines at weight 500 with negative tracking.",
       "**Do** build every new inner page on the shared skeleton (Burgundy Ink page hero with breadcrumb, alternating paper and white sections, Burgundy Ink next step), with headings one step below the home page.",
       "**Do** mark a panel that matters with a 4px left rule (Gold for callouts, Burgundy for requests and results), not with a fill or a shadow.",
-      "**Do** set long-form reading in the 720px column with paragraphs at the 560px measure."
+      "**Do** set long-form reading in the 720px column with paragraphs at the 560px measure.",
+      "**Do** give every control a tap target of at least 24px square, extending the hit area with padding or negative margins when the visual mark is smaller.",
+      "**Do** style new markup with component classes. The `u-*` utilities at the end of `styles.css` (margins, token colours, measure) exist to replace legacy inline styles and carry `!important` to match them; use them sparingly and never write a new `style=\"\"`."
     ],
     "donts": [
       "**Don't** use gradient blobs, glossy shadows, or pill-and-glow cards (generic SaaS).",
@@ -336,7 +369,9 @@
       "**Don't** limit the hint pulse, reword the Outcome lines, or invent outcomes, names or testimonials.",
       "**Don't** use pure black or grey for dark sections, or add box-shadows beyond the carousel lift.",
       "**Don't** reach for a hex value outside the `--burgundy-*`, `--teal-*`, `--gold-*` and `--grey-*` ramps in `styles.css`; use the custom property.",
-      "**Don't** fill stat blocks with estimates or placeholders; a figure appears only when it is real and sourced."
+      "**Don't** fill stat blocks with estimates or placeholders; a figure appears only when it is real and sourced.",
+      "**Don't** set small text in Burgundy Rose (#c45872); use Burgundy Petal on dark and Burgundy on light.",
+      "**Don't** hard-code an inline multi-column grid; it cannot collapse on phones. Use `grid-3`, `stat-row`, `case-cols` or a new class with a 720px rule."
     ]
   }
 }

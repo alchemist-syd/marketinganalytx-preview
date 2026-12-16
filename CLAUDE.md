@@ -73,6 +73,20 @@ On submit, `white-paper.js` hides the form, shows the sent state and opens `#wp-
 
 In HubSpot, each form must be set to "Display a thank you message", not to redirect. With a redirect, the browser leaves the page before this script runs.
 
+## Publishing a white paper or blog post
+
+The white papers page, the blog page, the Insight hub's "Latest white papers" and the home page's "Latest from Insight" feed are all built from front matter, newest `date` first. To publish, copy an existing paper or post folder and set:
+
+```yaml
+kind: white-paper            # or: blog
+date: 2027-01-20 09:00:00    # always with a time; it decides the order
+topic: "Positioning"         # blog posts only; shown as the card label
+card_title: "Shorter title"  # optional; the card uses title when absent
+summary: "One or two sentences for the card."
+```
+
+White paper dates are used only for ordering and are never shown; blog dates are shown on the blog page. Do not hand-write cards on the list pages, and do not put a paper count ("nine papers") in copy.
+
 ## Content rules (from PRODUCT.md)
 
 - Never invent client names, quotes, testimonials, metrics, stat figures or pricing. The five engagements are real but anonymous.

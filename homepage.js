@@ -440,4 +440,30 @@
     }
   }
 
+  // Latest from Insight: arrow buttons scroll the feed one card at a time (native swipe and scroll work without JS)
+  (function initInsightFeed(){
+    var feed = document.getElementById('insight-feed');
+    var buttons = document.getElementById('insight-feed-buttons');
+    if (!feed || !buttons) return;
+    var prev = document.getElementById('insight-prev');
+    var next = document.getElementById('insight-next');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function step(){
+      var item = feed.querySelector('.insight-feed-item');
+      var gap = parseFloat(getComputedStyle(feed).columnGap) || 0;
+      return item ? item.getBoundingClientRect().width + gap : feed.clientWidth;
+    }
+    function update(){
+      prev.disabled = feed.scrollLeft <= 2;
+      next.disabled = feed.scrollLeft + feed.clientWidth >= feed.scrollWidth - 2;
+      buttons.hidden = feed.scrollWidth <= feed.clientWidth + 2;
+    }
+    function go(dir){ feed.scrollBy({ left: dir * step(), behavior: reduce.matches ? 'auto' : 'smooth' }); }
+    prev.addEventListener('click', function(){ go(-1); });
+    next.addEventListener('click', function(){ go(1); });
+    feed.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
 })();

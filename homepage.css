@@ -155,9 +155,9 @@ html:not(.js-animate) .flip-face-back { transform: none; visibility: visible; ma
 .timeline-shimmer { position: absolute; top: -1px; height: 3px; width: 120px; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.7) 40%, rgba(201,148,30,1) 50%, rgba(255,255,255,0.7) 60%, transparent 100%); border-radius: 2px; will-change: left; }
 .timeline-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; position: relative; z-index: 2; }
 .timeline-stage { position: relative; padding-top: 32px; }
-.timeline-dot { position: absolute; top: 0; left: 0; width: 7px; height: 7px; background-color: var(--teal-500); }
-.timeline-dot-2 { background-color: var(--burgundy-400); }
-.timeline-dot-3 { background-color: var(--gold-500); }
+.timeline-dot { position: absolute; top: 0; left: 0; width: 7px; height: 7px; background-color: var(--burgundy-400); } /* low band */
+.timeline-dot-2 { background-color: var(--gold-500); } /* mid band */
+.timeline-dot-3 { background-color: var(--teal-500); } /* high band, matching the Velocity Diagnostic's colour order */
 .timeline-meta { display: flex; align-items: baseline; gap: 16px; margin-bottom: 20px; }
 .timeline-num { color: var(--gold-500); }
 .timeline-title { font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 500; letter-spacing: -0.01em; color: var(--grey-50); margin-bottom: 20px; }
@@ -220,14 +220,23 @@ html:not(.js-animate) .flip-face-back { transform: none; visibility: visible; ma
    ========================================================= */
 .section-insight { position: relative; background-color: var(--grey-50); padding: var(--section-y) 0; overflow: hidden; }
 .insight-headline { margin-top: 56px; max-width: 760px; color: var(--grey-900); }
-.articles-grid { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+/* Latest from Insight: a row of cards built from page front matter; swipe on touch, arrows on desktop */
+.insight-feed-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.insight-feed-controls { display: flex; align-items: center; gap: 24px; flex-shrink: 0; }
+.insight-feed { list-style: none; margin: 64px 0 0; padding: 0 0 12px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--grey-300) transparent; }
+.insight-feed:focus-visible { outline: 2px solid var(--burgundy-700); outline-offset: 4px; }
+.insight-feed-item { scroll-snap-align: start; display: flex; }
+.insight-feed .article-panel { width: 100%; }
+.feed-kind { color: var(--burgundy-700); display: block; }
+.article-panel .article-title { margin-top: 20px; margin-bottom: 16px; }
+.feed-summary { color: var(--grey-700); margin-bottom: 32px; }
+.carousel-btn:disabled { opacity: 0.4; cursor: default; }
+.carousel-btn:disabled:hover { background-color: transparent; color: var(--burgundy-700); border-color: var(--grey-200); }
 .article-panel { background-color: var(--white); border: 1px solid var(--grey-200); border-radius: var(--radius-md); padding: 48px; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 180ms ease; }
 .article-panel:hover { border-color: var(--burgundy-300); }
 .article-accent-burgundy { border-left: 4px solid var(--burgundy-700); }
 .article-accent-teal { border-left: 4px solid var(--teal-700); }
 .article-accent-gold { border-left: 4px solid var(--gold-500); }
-.article-counter { color: var(--grey-700); }
-.article-category { color: var(--burgundy-500); margin-top: 16px; display: block; }
 .article-title { font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 500; color: var(--grey-900); margin-top: 24px; margin-bottom: 32px; }
 
 /* =========================================================
@@ -263,9 +272,12 @@ html:not(.js-animate) .flip-face-back { transform: none; visibility: visible; ma
   .hero-inner, .grid-5-7, .pairing-block, .wwd-header, .audiences-header, .audiences-grid, .impact-header, .questions-header, .next-step-grid { grid-template-columns: 1fr; gap: 36px; }
   .bar-row { flex-direction: column; align-items: flex-start; gap: 12px; }
   .bar-fill { width: 100% !important; }
+  .insight-feed { grid-auto-columns: calc((100% - 24px) / 2); }
 }
 @media (max-width: 720px) {
-  .contrast-grid, .service-matrix, .articles-grid { grid-template-columns: 1fr; gap: 24px; }
+  .contrast-grid, .service-matrix { grid-template-columns: 1fr; gap: 24px; }
+  .insight-feed { grid-auto-columns: 85%; gap: 16px; margin-top: 48px; }
+  .insight-feed-head { flex-direction: column; align-items: flex-start; gap: 24px; }
   .cases-stage { height: 640px; }
   .case-panel { width: 300px; padding: 32px 24px; }
   .case-panel.carousel-left { transform: translate(calc(-50% - 240px), -50%) scale(0.88); }

@@ -37,10 +37,27 @@
 .dxq-opts input[type="radio"] { margin-top: 5px; accent-color: var(--burgundy-700); flex: none; }
 .dxq-opts em { color: var(--grey-700); font-style: normal; white-space: nowrap; }
 
-.dx-interp { background: var(--white); border: 1px solid var(--grey-200); border-left: 4px solid var(--burgundy-700); border-radius: var(--radius-md); padding: clamp(24px, 3vw, 40px); margin-top: 32px; }
-.dx-interp h3 { font-size: 24px; line-height: 32px; font-weight: 500; color: var(--grey-900); margin: 0 0 16px; }
-.dx-interp ul { color: var(--grey-800); line-height: 26px; padding-left: 20px; margin: 0 0 20px; }
-.dx-interp p { color: var(--grey-800); line-height: 26px; margin: 0 0 24px; max-width: 560px; }
+.dx-status p a { color: var(--teal-700); text-decoration: underline; text-underline-offset: 2px; }
+/* Full result: shown below the questions once all ten are answered */
+.dx-result { background: var(--white); border: 1px solid var(--grey-200); border-left: 4px solid var(--burgundy-700); border-radius: var(--radius-md); padding: clamp(24px, 3vw, 40px); margin-top: 32px; scroll-margin-top: 100px; }
+.dx-result:focus { outline: none; }
+.dx-result--mid { border-left-color: var(--gold-500); }
+.dx-result--high { border-left-color: var(--teal-700); }
+.dx-result-eyebrow { display: block; color: var(--burgundy-700); margin-bottom: 12px; }
+.dx-result--mid .dx-result-eyebrow { color: var(--gold-700); }
+.dx-result--high .dx-result-eyebrow { color: var(--teal-700); }
+.dx-result h3 { font-size: 24px; line-height: 32px; font-weight: 500; color: var(--grey-900); margin: 0 0 16px; }
+.dx-result-score { color: var(--grey-700); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dx-result p { color: var(--grey-800); line-height: 26px; margin: 0 0 16px; max-width: 560px; }
+.dx-result h4 { font-size: 20px; line-height: 28px; font-weight: 500; color: var(--grey-900); margin: 32px 0 16px; padding-top: 24px; border-top: 1px solid var(--grey-200); }
+.dx-areas { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
+.dx-areas li { background: var(--grey-50); border: 1px solid var(--grey-200); border-radius: var(--radius-md); padding: 20px 24px; }
+.dx-area-name { display: block; color: var(--burgundy-700); margin-bottom: 8px; }
+.dx-areas p { font-size: 15px; line-height: 24px; margin: 0 0 6px; }
+.dx-areas p:last-child { margin-bottom: 0; }
+.dx-areas strong { font-weight: 500; color: var(--grey-900); }
+.dx-result .btn-row { margin-top: 24px; }
+
 
 @media (max-width: 1080px) { .dx-split { grid-template-columns: 1fr; gap: 32px; } .dx-sidebar { position: static; order: -1; } }
 @media (max-width: 720px) { .dxq-card { padding: 20px; } }

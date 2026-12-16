@@ -30,7 +30,7 @@ nav: insight
     <div class="grid-3 sd-fade-up">
       <a class="card card-rule-burgundy" href="/insight/white-papers/">
         <span class="mono u-text-burgundy-700">WHITE PAPERS</span>
-        <h2 class="card-title">Nine papers on method choice, positioning, and pipeline</h2>
+        <h2 class="card-title">Long-form papers on method choice, positioning, and pipeline</h2>
         <p class="card-body">Long-form technical guides for scientists and founders evaluating instrumentation, building an analytical package, or planning a go-to-market strategy.</p>
         <span class="text-link u-mt-16">Browse white papers<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
       </a>
@@ -55,30 +55,24 @@ nav: insight
     <div class="section-opener sd-fade-up">
       <div class="eyebrow">
         <span class="eyebrow-dot eyebrow-dot-burgundy" aria-hidden="true"></span>
-        <span class="mono u-text-burgundy-700">FEATURED WHITE PAPERS</span>
+        <span class="mono u-text-burgundy-700">LATEST WHITE PAPERS</span>
       </div>
-      <h2>Three papers to start with</h2>
-      <p class="section-lead">One on the science, one on the market, one on the money. Each is written for a reader who will check the method before trusting the conclusion.</p>
+      <h2>The newest papers</h2>
+      <p class="section-lead">Each is written for a reader who will check the method before trusting the conclusion.</p>
     </div>
     <div class="grid-3 sd-fade-up">
-      <a class="card card-rule-burgundy" href="/insight/white-papers/choosing-a-particle-sizing-method/">
-        <span class="mono u-text-burgundy-700">METHOD CHOICE</span>
-        <h3 class="card-title">Choosing a particle sizing method</h3>
-        <p class="card-body">Why laser diffraction, dynamic light scattering, image analysis and sieving return different but defensible values for the same material, and how to choose between them.</p>
+      {%- comment -%} The three newest papers, from each paper's front matter (kind: white-paper, date, summary). {%- endcomment -%}
+      {%- assign colours = "burgundy,teal,gold" | split: "," -%}
+      {%- assign papers = site.pages | where: "kind", "white-paper" | sort: "date" | reverse -%}
+      {%- for p in papers limit: 3 -%}
+      {%- assign c = forloop.index0 | modulo: 3 -%}{%- assign c = colours[c] %}
+      <a class="card card-rule-{{ c }}" href="{{ p.url }}">
+        <span class="mono u-text-{{ c }}-700">WHITE PAPER</span>
+        <h3 class="card-title">{{ p.card_title | default: p.title }}</h3>
+        <p class="card-body">{{ p.summary }}</p>
         <span class="text-link u-mt-16">Read paper<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
       </a>
-      <a class="card card-rule-teal" href="/insight/white-papers/positioning-an-instrument-against-an-entrenched-incumbent/">
-        <span class="mono u-text-teal-700">POSITIONING</span>
-        <h3 class="card-title">Positioning an instrument against an entrenched incumbent</h3>
-        <p class="card-body">A lab with validated methods, trained staff and regulatory filings is not irrational to keep its old instrument. The paper explains what does move it.</p>
-        <span class="text-link u-mt-16">Read paper<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-gold" href="/insight/white-papers/what-venture-investors-expect-from-an-instrument-company/">
-        <span class="mono u-text-gold-700">INVESTOR READINESS</span>
-        <h3 class="card-title">What venture investors expect from an instrument company</h3>
-        <p class="card-body">Diligence is rarely about the physics. Investors ask who has used the instrument, what it costs to build at volume, and who has paid.</p>
-        <span class="text-link u-mt-16">Read paper<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
+      {%- endfor %}
     </div>
   </div>
 </section>

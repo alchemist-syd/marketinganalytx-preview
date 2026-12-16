@@ -38,125 +38,19 @@ nav: insight
       <p class="section-lead">Each post takes one problem we see in instrument and biotech companies and says what we would do about it. Most run to a few minutes' reading. For the long-form version, see the <a class="u-text-teal-700 u-underline" href="/insight/white-papers/">white papers</a>.</p>
     </div>
     <div class="grid-2 sd-fade-up">
-      <a class="card card-rule-burgundy" href="/insight/blog/a-better-spec-does-not-sell-an-instrument/">
-        <span class="mono u-text-burgundy-700">POSITIONING</span>
-        <h2 class="card-title">A better spec does not sell an instrument</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">September 2, 2026</p>
-        <p class="card-body u-mt-8">Most labs already own a working instrument with an approved method. They switch when their hand is forced, and they buy confidence more than sensitivity.</p>
+      {%- comment -%} Built from each post's front matter (kind: blog, date, topic, summary). Newest first. {%- endcomment -%}
+      {%- assign colours = "burgundy,teal,gold" | split: "," -%}
+      {%- assign posts = site.pages | where: "kind", "blog" | sort: "date" | reverse -%}
+      {%- for p in posts -%}
+      {%- assign c = forloop.index0 | modulo: 3 -%}{%- assign c = colours[c] %}
+      <a class="card card-rule-{{ c }}" href="{{ p.url }}">
+        <span class="mono u-text-{{ c }}-700">{{ p.topic }}</span>
+        <h2 class="card-title">{{ p.card_title | default: p.title }}</h2>
+        <p class="body-sm u-mt-8 u-text-grey-700">{{ p.date | date: "%B %-d, %Y" }}</p>
+        <p class="card-body u-mt-8">{{ p.summary }}</p>
         <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
       </a>
-      <a class="card card-rule-teal" href="/insight/blog/conference-booth-is-a-research-budget/">
-        <span class="mono u-text-teal-700">MARKET INTELLIGENCE</span>
-        <h2 class="card-title">Your conference booth is a research budget</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">November 27, 2026</p>
-        <p class="card-body u-mt-8">A week on a trade show floor is cheap market research. A little structure turns booth conversations into next quarter's messaging.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-gold" href="/insight/blog/fix-the-process-before-you-buy-the-ai-tool/">
-        <span class="mono u-text-gold-700">LEAN MARKETING</span>
-        <h2 class="card-title">Fix the process before you buy the AI tool</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">December 14, 2026</p>
-        <p class="card-body u-mt-8">AI speeds up the process you already have. Name it, measure it once, then put four questions to the tool before you buy.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-burgundy" href="/insight/blog/how-a-small-team-runs-marketing/">
-        <span class="mono u-text-burgundy-700">LEAN MARKETING</span>
-        <h2 class="card-title">How a small team runs marketing</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">November 23, 2026</p>
-        <p class="card-body u-mt-8">One message per quarter, one recorded working session cut into several formats, and a fixed weekly slot to review the results.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-teal" href="/insight/blog/one-statistic-is-not-an-ai-search-plan/">
-        <span class="mono u-text-teal-700">MARKET INTELLIGENCE</span>
-        <h2 class="card-title">One statistic is not an AI search plan</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">December 14, 2026</p>
-        <p class="card-body u-mt-8">Three studies of what AI assistants cite reach three different answers. Count your own buyers' questions before you move the budget.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-gold" href="/insight/blog/pipeline-maths-for-capital-equipment/">
-        <span class="mono u-text-gold-700">DEMAND</span>
-        <h2 class="card-title">Pipeline math for capital equipment</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">July 16, 2026</p>
-        <p class="card-body u-mt-8">Software-style conversion rates do not fit a 6 to 18 month cycle. Define stages as buyer decisions and keep the assumptions visible.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-burgundy" href="/insight/blog/read-the-methods-section-before-you-cite-the-statistic/">
-        <span class="mono u-text-burgundy-700">MARKET INTELLIGENCE</span>
-        <h2 class="card-title">Read the methods section before you cite the statistic</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">December 14, 2026</p>
-        <p class="card-body u-mt-8">A startup report built on AI personas shows why a number should never travel without its method. Run a four-question check before the board deck.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-teal" href="/insight/blog/research-lab-to-qc-lab-rewrite-the-spec-sheet/">
-        <span class="mono u-text-teal-700">SCIENCE INTO MARKET LANGUAGE</span>
-        <h2 class="card-title">Research lab to QC lab: rewrite the spec sheet</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">December 14, 2026</p>
-        <p class="card-body u-mt-8">When an instrument moves into quality control, the buyer and the questions change. Five questions a QC buyer asks, and how to rewrite the sheet.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-gold" href="/insight/blog/start-go-to-market-plan-before-launch/">
-        <span class="mono u-text-gold-700">GO-TO-MARKET</span>
-        <h2 class="card-title">Start the go-to-market plan before launch</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">November 25, 2026</p>
-        <p class="card-body u-mt-8">A plan written after the product is ready is a list of things to catch up on. Build it early, with named owners.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-burgundy" href="/insight/blog/stop-explaining-the-science/">
-        <span class="mono u-text-burgundy-700">CONTENT</span>
-        <h2 class="card-title">Stop explaining the science</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">July 30, 2026</p>
-        <p class="card-body u-mt-8">Your reader already knows the physics. Tell them whether it fits their material and what they would have to change to use it.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-teal" href="/insight/blog/stop-guessing-start-engineering/">
-        <span class="mono u-text-teal-700">THE ANALYTX METHOD</span>
-        <h2 class="card-title">Stop guessing, start engineering</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">November 30, 2026</p>
-        <p class="card-body u-mt-8">Why a 12-month marketing plan decays in a market that moves in weeks, and the short-cycle loop we use in its place.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-gold" href="/insight/blog/stop-leading-with-the-spec-sheet/">
-        <span class="mono u-text-gold-700">SCIENCE INTO MARKET LANGUAGE</span>
-        <h2 class="card-title">Stop leading with the spec sheet</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">November 24, 2026</p>
-        <p class="card-body u-mt-8">Put the decision the instrument supports first, then the specification that proves it.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-burgundy" href="/insight/blog/stop-waiting-for-a-marketing-team/">
-        <span class="mono u-text-burgundy-700">LEAN MARKETING</span>
-        <h2 class="card-title">Stop waiting for a marketing team</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">December 14, 2026</p>
-        <p class="card-body u-mt-8">Lean is a deliberate choice. One owner, four themes, batch production, and a monthly review let a small team show up consistently.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-teal" href="/insight/blog/the-two-audiences-problem/">
-        <span class="mono u-text-teal-700">MESSAGING</span>
-        <h2 class="card-title">The two audiences problem</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">August 12, 2026</p>
-        <p class="card-body u-mt-8">The scientist and the manager ask different questions and both hold a veto. One averaged message satisfies neither.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-gold" href="/insight/blog/what-ninety-days-actually-buys-you/">
-        <span class="mono u-text-gold-700">90 DAYS TO MARKET</span>
-        <h2 class="card-title">What ninety days actually buys you</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">August 21, 2026</p>
-        <p class="card-body u-mt-8">Evidence about your buyers, a position that survives an argument, and a pipeline plan. Not leads, a finished brand or a campaign.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-burgundy" href="/insight/blog/when-a-quiet-biotech-should-start-talking/">
-        <span class="mono u-text-burgundy-700">GO-TO-MARKET</span>
-        <h2 class="card-title">When a quiet biotech should start talking</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">December 14, 2026</p>
-        <p class="card-body u-mt-8">Silence works only if you need nothing from anyone. Four triggers that justify going public, and a one-sentence test for what to say first.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
-      <a class="card card-rule-teal" href="/insight/blog/who-actually-signs-the-purchase-order/">
-        <span class="mono u-text-teal-700">SALES ENABLEMENT</span>
-        <h2 class="card-title">Who actually signs the purchase order</h2>
-        <p class="body-sm u-mt-8 u-text-grey-700">July 2, 2026</p>
-        <p class="card-body u-mt-8">Four roles shape a lab capital purchase. Selling to only one of them is why promising deals stall after the demonstration.</p>
-        <span class="text-link u-mt-12">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-      </a>
+      {%- endfor %}
     </div>
   </div>
 </section>

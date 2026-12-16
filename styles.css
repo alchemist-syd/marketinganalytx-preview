@@ -14,6 +14,7 @@
   --burgundy-300: #d88498;
   --burgundy-200: #e8b0be;
   --burgundy-50: #faf0f3;
+  --teal-900: #0a2f36;
   --teal-800: #0f4d54;
   --teal-700: #166872;
   --teal-600: #1d8390;
@@ -171,7 +172,7 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
 /* =========================================================
    FOOTER
    ========================================================= */
-.site-footer { position: relative; --footer-bg: #0a2f36; --footer-line: rgba(124,204,214,0.26); --footer-label: var(--teal-300); background-color: var(--footer-bg); color: var(--grey-50); padding-top: 0; padding-bottom: 32px; overflow: hidden; }
+.site-footer { position: relative; --footer-bg: var(--teal-900); --footer-line: rgba(124,204,214,0.26); --footer-label: var(--teal-300); background-color: var(--footer-bg); color: var(--grey-50); padding-top: 0; padding-bottom: 32px; overflow: hidden; }
 .footer-stripe { position: relative; z-index: 1; width: 100%; height: 4px; background: linear-gradient(90deg, var(--burgundy-700) 0%, var(--burgundy-500) 25%, var(--burgundy-400) 50%, var(--gold-500) 75%, var(--teal-500) 100%); }
 .footer-grid-bg { position: absolute; inset: 4px 0 0 0; pointer-events: none; z-index: 0; background-image: repeating-linear-gradient(90deg, rgba(248,246,247,0.07) 0px, rgba(248,246,247,0.07) 1px, transparent 1px, transparent 28px), repeating-linear-gradient(0deg, rgba(248,246,247,0.07) 0px, rgba(248,246,247,0.07) 1px, transparent 1px, transparent 28px); background-size: 28px 28px; }
 .footer-flare { position: absolute; pointer-events: none; z-index: 0; border-radius: 50%; }

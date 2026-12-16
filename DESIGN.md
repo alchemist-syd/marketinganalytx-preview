@@ -216,7 +216,7 @@ A burgundy-led palette with a teal technical accent and a gold annotation accent
 
 ### Secondary
 - **Teal Deep** (#166872): accent button, feature cards, link colour for case links. Teal (#249eae) is the hover, focus ring and eyebrow dot; Teal Light (#50b5c2) is for hints on dark.
-- **Teal Night** (#0a2f36): the footer ground only. Chosen over a deeper burgundy, which reads as muddy brown under the warm bokeh glows, and it breaks the seam with the Burgundy Ink next step above. Footer hairlines are `rgba(124,204,214,0.26)`, labels Teal 300 (#7cccd6).
+- **Teal Night** (#0a2f36, `--teal-900`): the footer ground only. Chosen over a deeper burgundy, which reads as muddy brown under the warm bokeh glows, and it breaks the seam with the Burgundy Ink next step above. Footer hairlines are `rgba(124,204,214,0.26)`, labels Teal 300 (#7cccd6).
 
 ### Tertiary
 - **Gold** (#c9941e): numerals on dark, callout rule, open FAQ item, the gold capsule and bar. Gold Deep (#b5850f) is the hover.
@@ -260,7 +260,7 @@ A 1200px container with fluid gutters (`clamp(16px, 4vw, 48px)`) and vertical se
 
 Section openers use eyebrow-with-dot, then a headline pushed 28-72px below, giving an unhurried cadence. Spectrum stripes (4px gradient) divide light sections; registration-cross hairlines divide dark ones.
 
-Inner pages share one skeleton (`inner.css`): a Burgundy Ink page hero (7fr/5fr split, bottom-aligned, content capped at 640px) with a mono breadcrumb above it, then alternating paper, white and dark sections, each opened by eyebrow plus Headline with `clamp(32px, 4vw, 48px)` below, and a Burgundy Ink next-step block before the footer. Grids reflow 3 → 2 → 1 columns at 1080px and 720px. Long-form reading (blog, white papers, legal) sits in a centred 720px column with paragraphs held to the 560px measure and lists to 540px (the measure less their indent). The same 560px measure holds for cookie-banner copy and FAQ answers (616px panels less 28px padding each side). The Velocity Diagnostic is a 1fr/340px split whose score sidebar sticks at 100px from the top, moving above the questions under 1080px.
+Inner pages share one skeleton (`inner.css`): a Burgundy Ink page hero (7fr/5fr split, bottom-aligned, content capped at 640px) with a mono breadcrumb above it, then alternating paper, white and dark sections, each opened by eyebrow plus Headline with `clamp(32px, 4vw, 48px)` below, and a Burgundy Ink next-step block before the footer. Grids reflow 3 → 2 → 1 columns at 1080px and 720px. Long-form reading (blog, white papers, legal) sits in a centred 720px column with paragraphs held to the 560px measure and lists to 540px (the measure less their indent), white-paper lists included. The same 560px measure holds for cookie-banner copy and FAQ answers (616px panels less 28px padding each side). The Velocity Diagnostic is a 1fr/340px split whose score sidebar sticks at 100px from the top, moving above the questions under 1080px.
 
 ## Elevation & Depth
 
@@ -287,7 +287,7 @@ Quiet and rectangular-ish: 42px tall, 12px 20px padding, 14px Gotham Medium, 8px
 14px Medium with a 16px arrow that slides 4px right on hover; colour moves to Teal.
 
 ### Capsule marquee
-Mono uppercase pill-rectangles (52px tall, 8px radius) scrolling in two opposed rows (140s/150s). Outlined by default; accented capsules fill teal (or burgundy on dark) and gold. The rows stop under reduced motion and pause with the motion control.
+Mono uppercase pill-rectangles (52px tall, 8px radius) scrolling in two opposed rows (140s/150s). Outlined by default; accented capsules fill teal (or burgundy on dark) and gold. Gold capsules always carry Burgundy Char text, on the dark band too. The rows stop under reduced motion and pause with the motion control.
 
 ### Service card (signature)
 Nine flip cards in three labelled groups (Lead, Position, Launch and grow), each group introduced by a dot-and-hairline heading. The front shows a 20px title, a mono two-digit index, a one-line description and a teal mono "Inspect scope" hint. Click, Enter or Space turns the card over (`rotateY`, 520ms ease-out-expo) to a Burgundy Ink back carrying the title, a gold `NN / SPEC` index, the deliverables at 14px/22px and a "Back to summary" hint. The card is one `role="button"` with `aria-expanded` and a per-card `aria-label` that names the action. Hover darkens the border to Burgundy 300.
@@ -346,7 +346,7 @@ White ground, 720px column. Each section heading is a mono Burgundy index, the T
 A native `<dialog>`: white, 1px Paper Rule border, 12px radius, up to 480px wide, 40px padding (28px 24px on small screens), a 28px/34px heading, one paragraph and a button. Backdrop is Burgundy Ink at 72%.
 
 ### Velocity Diagnostic
-Ten question cards and a sticky score sidebar. Each **question card** is a white 8px-radius bordered panel with 32px padding, a mono Burgundy `NN` index and a mono Teal Deep category tag (hairline-bordered, 4px radius), an 18px/26px question, and options as full-width rows (15px/24px, 10px 12px, 8px radius) that gain a Burgundy Petal border on hover and a Burgundy Mist fill when chosen; radios use Burgundy as the accent colour. The **score panel** (white, 12px radius, 24px padding) has a burgundy mono badge, outlined sample-answer chips, a half-circle SVG gauge with a needle that eases over 500ms, a 36-48px Burgundy Ink tabular score, and a status panel whose 4px left rule and title take the band colour (Burgundy low, Gold mid with Gold Dark text, Teal Deep high). Once scored, the inactive gauge zones dim to 35%. The **interpretation** block below is a white 8px-radius panel with the 4px Burgundy left rule, fluid 24-40px padding and a 24px/32px heading. Under reduced motion the needle and zones change without transition.
+Ten question cards and a sticky score sidebar. Each **question card** is a white 8px-radius bordered panel with 32px padding, a mono Burgundy `NN` index and a mono Teal Deep category tag (hairline-bordered, 4px radius), an 18px/26px question, and options as full-width rows (15px/24px, 10px 12px, 8px radius) that gain a Burgundy Petal border on hover and a Burgundy Mist fill when chosen; radios use Burgundy as the accent colour. The **score panel** (white, 12px radius, 24px padding) has a burgundy mono badge, outlined sample-answer chips, a half-circle SVG gauge with a needle that eases over 500ms, a 36-48px Burgundy Ink tabular score, and a status panel whose 4px left rule and title take the band colour (Burgundy low, Gold mid with Gold Dark text, Teal Deep high). Once scored, the inactive gauge zones dim to 35%. The **interpretation** block below is a white 8px-radius panel with the 4px Burgundy left rule, fluid 24-40px padding and a 24px/32px heading. Under reduced motion the needle and zones change without transition. The gauge's SVG colours are read from the `--burgundy-*`, `--gold-*`, `--teal-*` and `--grey-*` custom properties at load, never typed as hex.
 
 ### Contact form wrapper
 White panel, 1px Paper Rule border, 12px radius, 40px 48px padding (28px 24px on small screens). Contact details beside it pair a mono Burgundy label with the value. Social links sit in a 12px-gap row, each at least 24px square so the short "X" link is still an easy target.
@@ -372,7 +372,7 @@ A centred 560px column with twice the section padding: mono Burgundy code or eye
 - **Do** mark a panel that matters with a 4px left rule (Gold for callouts, Burgundy for requests and results), not with a fill or a shadow.
 - **Do** set long-form reading in the 720px column with paragraphs at the 560px measure.
 - **Do** give every control a tap target of at least 24px square, extending the hit area with padding or negative margins when the visual mark is smaller.
-- **Do** style new markup with component classes. The `u-*` utilities at the end of `styles.css` (margins, token colours, measure) exist to replace legacy inline styles and carry `!important` to match them; use them sparingly and never write a new `style=""`.
+- **Do** style new markup with component classes. The `u-*` utilities at the end of `styles.css` (margins, token colours, measure) exist to replace legacy inline styles and carry `!important` to match them; use them sparingly. Layout helpers in `inner.css` (`stack` with `stack-4/8/32`, `split-middle`, `card-span-all`, `section-compact`, `btn-row-center`, `eyebrow-center`, `formula`, `intro-block`, `reg-divider-band`) cover the rest. No page carries a `style=""` attribute; never add one.
 
 ### Don't:
 - **Don't** use gradient blobs, glossy shadows, or pill-and-glow cards (generic SaaS).

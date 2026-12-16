@@ -46,7 +46,7 @@
 .marquee-band-dark .capsule { border-color: rgba(201,148,30,0.4); color: var(--grey-50); }
 .capsule-accent { background-color: var(--teal-700); border-color: var(--teal-700); color: var(--white); }
 .marquee-band-dark .capsule-accent { background-color: var(--burgundy-700); border-color: var(--burgundy-700); }
-.capsule-gold { background-color: var(--gold-500); border-color: var(--gold-500); color: var(--burgundy-950); }
+.capsule-gold, .marquee-band-dark .capsule-gold { background-color: var(--gold-500); border-color: var(--gold-500); color: var(--burgundy-950); }
 
 /* =========================================================
    BOKEH CANVAS

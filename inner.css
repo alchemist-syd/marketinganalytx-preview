@@ -506,6 +506,24 @@
 .accordion-content p { padding: 0 28px 28px 28px; color: var(--grey-900); max-width: 616px; /* 560px text measure + padding */ font-size: 16px; line-height: 26px; }
 .accordion-content a { color: var(--teal-700); text-decoration: underline; }
 
+/* ─── LAYOUT HELPERS — replace former inline styles ─── */
+.stack { display: flex; flex-direction: column; }
+.stack-4 { gap: 4px; }
+.stack-8 { gap: 8px; }
+.stack-32 { gap: 32px; }
+.split.split-middle { align-items: center; }
+.card.card-span-all { grid-column: 1 / -1; }
+.section.section-compact { padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(48px, 6vw, 88px); }
+.btn-row-center { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+.eyebrow.eyebrow-center { justify-content: center; }
+.callout p.formula { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; }
+.stat-label .stat-sub { font-size: 10px; }
+.contact-details { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--grey-200); }
+.contact-details h3.mono { margin-bottom: 20px; }
+.intro-block { max-width: 720px; margin-bottom: 40px; }
+.reg-divider-band { background-color: var(--burgundy-900); padding: 0 var(--gutter-page); }
+.reg-divider-band > .container { padding: 0; }
+
 /* ─── RESPONSIVE ─── */
 @media (max-width: 1080px) {
   .page-hero-split { grid-template-columns: 1fr; gap: 32px; }

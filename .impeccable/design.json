@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T23:10:48+00:00",
+  "generatedAt": "2026-12-15T23:28:43+00:00",
   "title": "Design System: Marketing Analytx",
   "extensions": {
     "colorMeta": {
@@ -353,7 +353,7 @@
       "**Do** mark a panel that matters with a 4px left rule (Gold for callouts, Burgundy for requests and results), not with a fill or a shadow.",
       "**Do** set long-form reading in the 720px column with paragraphs at the 560px measure.",
       "**Do** give every control a tap target of at least 24px square, extending the hit area with padding or negative margins when the visual mark is smaller.",
-      "**Do** style new markup with component classes. The `u-*` utilities at the end of `styles.css` (margins, token colours, measure) exist to replace legacy inline styles and carry `!important` to match them; use them sparingly and never write a new `style=\"\"`."
+      "**Do** style new markup with component classes. The `u-*` utilities at the end of `styles.css` (margins, token colours, measure) exist to replace legacy inline styles and carry `!important` to match them; use them sparingly. Layout helpers in `inner.css` (`stack` with `stack-4/8/32`, `split-middle`, `card-span-all`, `section-compact`, `btn-row-center`, `eyebrow-center`, `formula`, `intro-block`, `reg-divider-band`) cover the rest. No page carries a `style=\"\"` attribute; never add one."
     ],
     "donts": [
       "**Don't** use gradient blobs, glossy shadows, or pill-and-glow cards (generic SaaS).",

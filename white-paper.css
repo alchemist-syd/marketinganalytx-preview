@@ -86,6 +86,7 @@
 }
 .wp-section p:last-child { margin-bottom: 0; }
 .wp-section ul, .wp-section ol {
+  max-width: 540px; /* 560px measure, less the 20px list indent */
   margin: 0.75rem 0 1rem 1.25rem;
   color: var(--grey-800);
   font-size: 16px;

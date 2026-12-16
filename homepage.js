@@ -13,22 +13,48 @@
     })});
   }
 
-  /* === Hero video pause/play === */
+  /* === Pause control: hero video plus ambient motion (marquees, glow, hint pulse) ===
+     One button pauses everything that moves on its own (WCAG 2.2.2). Motion runs by default. */
+  var motionPaused = false, motionHooks = [];
   var hv = document.querySelector('.hero-video-bg video'), ht = document.getElementById('hero-video-toggle');
-  if (hv && ht) {
+
+  /* Hero video loads only on screens wider than 720px, without reduced motion or data saver.
+     Phones keep the poster image and never download the 2-3 MB video. */
+  var vidOn = false, setBtn = function(){};
+  var wideMq = window.matchMedia('(min-width: 721px)');
+  var attachVideo = function(){
+    if (vidOn || !hv || pr || !wideMq.matches || (navigator.connection && navigator.connection.saveData)) return;
+    hv.querySelectorAll('source[data-src]').forEach(function(s){ s.src = s.getAttribute('data-src'); });
+    hv.preload = 'metadata';
+    hv.load();
+    vidOn = true;
+    if (!motionPaused) { var pv = hv.play(); if (pv && pv.catch) pv.catch(function(){}); }
+    setBtn();
+  };
+  attachVideo();
+  if (wideMq.addEventListener) wideMq.addEventListener('change', attachVideo);
+
+  if (ht) {
     var pauseSvg = ht.innerHTML;
     var playSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>';
-    var setVid = function(paused){
-      ht.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
-      ht.innerHTML = paused ? playSvg : pauseSvg;
+    setBtn = function(){
+      var what = vidOn ? 'video and animations' : 'animations';
+      var lbl = (motionPaused ? 'Play ' : 'Pause ') + what;
+      ht.setAttribute('aria-label', lbl);
+      ht.setAttribute('title', lbl);
+      ht.innerHTML = motionPaused ? playSvg : pauseSvg;
     };
     ht.addEventListener('click', function(){
-      if (hv.paused) { var p0 = hv.play(); if (p0 && p0.catch) p0.catch(function(){}); } else { hv.pause(); }
+      motionPaused = !motionPaused;
+      document.documentElement.classList.toggle('motion-paused', motionPaused);
+      if (hv && vidOn) {
+        if (motionPaused) { hv.pause(); }
+        else { var p0 = hv.play(); if (p0 && p0.catch) p0.catch(function(){}); }
+      }
+      motionHooks.forEach(function(fn){ fn(motionPaused); });
+      setBtn();
     });
-    hv.addEventListener('play', function(){ setVid(false); });
-    hv.addEventListener('pause', function(){ setVid(true); });
-    if (navigator.connection && navigator.connection.saveData) { hv.pause(); }
-    setVid(hv.paused);
+    setBtn();
   }
 
   /* === Flip cards ===
@@ -350,22 +376,26 @@
           {x:0.2,  y:0.7,  r:240, pf:0.1,  ph:4.5, c:'201,148,30'},
           {x:0.78, y:0.85, r:280, pf:0.09, ph:2,   c:'126,32,64'}
         ];
-        var sY = 0, glowT = 0;
+        var sY = window.scrollY, glowT = 0;
+
+        /* Dark sections, measured once and again only when the page layout changes (not every frame) */
         var dks = document.querySelectorAll('.hero-section,.section-how-it-works,.section-next-step');
+        var dkRanges = [];
+        var measure = function(){
+          var y = window.scrollY;
+          dkRanges = [].map.call(dks, function(s){ var r = s.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
+        };
         var gvt = function(){
           var vm = sY + h / 2;
-          for (var s of dks) {
-            var r = s.getBoundingClientRect();
-            var t = r.top + sY, b = t + r.height;
-            if (vm >= t && vm <= b) return 'd';
-          }
+          for (var i = 0; i < dkRanges.length; i++) { if (vm >= dkRanges[i][0] && vm <= dkRanges[i][1]) return 'd'; }
           return 'l';
         };
+
         var df = function(){
+          drawQueued = false;
           cx.clearRect(0, 0, w, h);
-          glowT += 0.002;
           var st = gvt();
-          var alpha = st === 'd' ? 0.16 : 0.10;
+          var alpha = st === 'd' ? 0.22 : 0.15;  /* glow strength: over dark sections : over light sections */
           glows.forEach(function(g){
             var ox = Math.sin(glowT + g.ph) * 25;
             var oy = Math.cos(glowT * 0.7 + g.ph) * 18;
@@ -379,14 +409,33 @@
             cx.fillRect(0, 0, w, h);
           });
         };
-        window.addEventListener('scroll', function(){ sY = window.scrollY; if (glowRunning) requestAnimationFrame(df); }, {passive:true});
-        var glowRunning = true;
-        var glowLoop = function(){ if (!glowRunning) return; requestAnimationFrame(df); requestAnimationFrame(glowLoop); };
-        document.addEventListener('visibilitychange', function(){
-          if (!document.hidden) { glowRunning = true; glowLoop(); }
-          else { glowRunning = false; }
-        });
-        glowLoop();
+        /* At most one draw per frame, however many scroll events arrive */
+        var drawQueued = false;
+        var queueDraw = function(){ if (!drawQueued && !document.hidden) { drawQueued = true; requestAnimationFrame(df); } };
+        window.addEventListener('scroll', function(){ sY = window.scrollY; queueDraw(); }, {passive:true});
+        window.addEventListener('resize', function(){ measure(); queueDraw(); });
+        window.addEventListener('load', function(){ measure(); queueDraw(); });
+        if ('ResizeObserver' in window) { new ResizeObserver(function(){ measure(); queueDraw(); }).observe(document.body); }
+
+        /* Drift ticks about 10 times a second (it moves ~25px over a minute, so 60fps adds nothing).
+           One timer only; it stops while the tab is hidden or the visitor has paused motion (issue 4 control).
+           Scrolling still repositions the glow while paused, since the visitor is causing that movement. */
+        var DRIFT_PER_MS = 0.00012, TICK_MS = 100, driftTimer = null, lastTick = 0;
+        var tick = function(){
+          var now = performance.now();
+          glowT += (now - lastTick) * DRIFT_PER_MS;
+          lastTick = now;
+          queueDraw();
+          driftTimer = setTimeout(tick, TICK_MS);
+        };
+        var startDrift = function(){ if (driftTimer || document.hidden || motionPaused) return; lastTick = performance.now(); driftTimer = setTimeout(tick, TICK_MS); };
+        var stopDrift = function(){ clearTimeout(driftTimer); driftTimer = null; };
+        document.addEventListener('visibilitychange', function(){ if (document.hidden) stopDrift(); else { startDrift(); queueDraw(); } });
+        motionHooks.push(function(paused){ if (paused) stopDrift(); else startDrift(); });
+
+        measure();
+        queueDraw();
+        startDrift();
       }
     }
   }

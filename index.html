@@ -63,9 +63,10 @@ head_extra: |
 
     <section class="hero-section">
       <div class="hero-video-bg">
-        <video autoplay loop muted playsinline preload="metadata" poster="assets/hero-poster.webp">
-          <source src="assets/hero-dna.webm" type="video/webm">
-          <source src="assets/hero-dna.mp4" type="video/mp4">
+        <!-- Sources are attached by homepage.js on screens wider than 720px only; phones and no-JS visitors get the poster -->
+        <video autoplay loop muted playsinline preload="none" poster="assets/hero-poster.webp">
+          <source data-src="assets/hero-dna.webm" type="video/webm">
+          <source data-src="assets/hero-dna.mp4" type="video/mp4">
         </video>
         <div class="hero-scrim"></div>
       </div>
@@ -77,7 +78,7 @@ head_extra: |
           <div class="hero-cta-wrap"><a href="https://bookings.cloud.microsoft/bookwithme/user/b769dde00a7c4ff5a83d43aaf8f538e4@marketinganalytx.com?anonymous&amp;ismsaljsauthenabled&amp;ep=plink" target="_blank" rel="noopener" class="btn btn-gold">Book a free 30-minute call</a></div>
         </div>
       </div>
-      <button type="button" class="hero-video-toggle" id="hero-video-toggle" aria-label="Pause background video"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
+      <button type="button" class="hero-video-toggle" id="hero-video-toggle" aria-label="Pause video and animations" title="Pause video and animations"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
     </section>
 
     <!-- SOUND FAMILIAR -->

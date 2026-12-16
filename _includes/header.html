@@ -15,5 +15,22 @@
       {% endfor %}
     </nav>
     <a href="/contact/" class="btn btn-gold">Book a call</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg class="menu-icon-open" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+      <svg class="menu-icon-close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+    </button>
   </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
+    <ul class="mm-list">
+      {% for item in site.data.nav %}{% assign mm_open = false %}{% if page.nav == item.key %}{% assign mm_open = true %}{% endif %}
+      <li class="mm-section">
+        <button type="button" class="mm-toggle{% if mm_open %} is-current{% endif %}" aria-expanded="{{ mm_open }}" aria-controls="mm-{{ item.key }}">{{ item.label }}</button>
+        <ul class="mm-sub" id="mm-{{ item.key }}"{% unless mm_open %} hidden{% endunless %}>
+          {% for c in item.children %}<li><a href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
 </header>

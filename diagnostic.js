@@ -10,12 +10,15 @@
   if (!form || !gaugeEl) return;
 
   var MAX = 30, QUESTIONS = 10;
+  /* Colours come from the design tokens in styles.css (fallbacks match them) */
+  var rootCss = getComputedStyle(document.documentElement);
+  function tok(name, fallback) { return rootCss.getPropertyValue(name).trim() || fallback; }
   var BANDS = [
-    { key: 'low',  from: 0, to: 17, color: '#a83050', title: 'Pipeline Stagnation',
+    { key: 'low',  from: 0, to: 17, color: tok('--burgundy-500', '#a83050'), title: 'Pipeline Stagnation',
       desc: 'Your team is constrained by rigid planning and TIMWOODS waste. Time-to-market exposes your business to agile competitors. A full operational transformation using the Analytx Method is recommended.' },
-    { key: 'mid',  from: 17, to: 25, color: '#c9941e', title: 'Operational Friction Zone',
+    { key: 'mid',  from: 17, to: 25, color: tok('--gold-500', '#c9941e'), title: 'Operational Friction Zone',
       desc: 'Your organization experiences campaign lag and review queue friction. Inefficient processes eat into your ROI. The Analytx Method targets these friction points to accelerate your execution velocity.' },
-    { key: 'high', from: 25, to: 30, color: '#166872', title: 'High Velocity Engine',
+    { key: 'high', from: 25, to: 30, color: tok('--teal-700', '#166872'), title: 'High Velocity Engine',
       desc: 'Your operations embrace flow and agility. You are positioned to maintain a competitive advantage. The Analytx Method can help you sustain this edge and optimize further.' }
   ];
 
@@ -49,13 +52,13 @@
   [0, 10, 17, 25, 30].forEach(function (v) {
     var p = pt(v, R + 17);
     var t = el('text', { x: p.x.toFixed(1), y: (p.y + 3).toFixed(1), 'text-anchor': 'middle',
-      'font-size': 9, fill: '#5e5a5b', 'font-family': 'SF Mono, Fira Code, Consolas, monospace' }, svg);
+      'font-size': 9, fill: tok('--grey-700', '#5e5a5b'), 'font-family': 'SF Mono, Fira Code, Consolas, monospace' }, svg);
     t.textContent = v;
   });
   // needle: drawn pointing straight up, rotated about the hub. -90deg = 0, +90deg = 30.
   var needle = el('g', { 'class': 'dx-needle' }, svg);
-  el('line', { x1: CX, y1: CY, x2: CX, y2: CY - NEEDLE, stroke: '#3A1020', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, needle);
-  el('circle', { cx: CX, cy: CY, r: 5, fill: '#3A1020' }, needle);
+  el('line', { x1: CX, y1: CY, x2: CX, y2: CY - NEEDLE, stroke: tok('--burgundy-900', '#3A1020'), 'stroke-width': 2.5, 'stroke-linecap': 'round' }, needle);
+  el('circle', { cx: CX, cy: CY, r: 5, fill: tok('--burgundy-900', '#3A1020') }, needle);
   needle.style.transformOrigin = CX + 'px ' + CY + 'px';
 
   /* ---- Live scoring ---- */

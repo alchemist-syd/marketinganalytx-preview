@@ -8,6 +8,7 @@ exclude:
   - README.md
   - PRODUCT.md
   - DESIGN.md
+  - CLAUDE.md
   - .impeccable
   - .claude
   - _local

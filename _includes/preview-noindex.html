@@ -1,0 +1,4 @@
+{%- comment -%} GitHub Pages sets site.github.url from the repo's CNAME. Only the preview domain gets noindex; marketinganalytx.com and local builds do not. {%- endcomment -%}
+{%- if site.github.url contains 'preview.' %}
+  <meta name="robots" content="noindex, nofollow">
+{%- endif %}

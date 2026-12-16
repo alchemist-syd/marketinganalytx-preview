@@ -76,6 +76,8 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
 .body-constrained { max-width: 560px; color: var(--grey-800); }
 .body-constrained-sm { max-width: 380px; color: var(--grey-700); }
 .text-link-light { color: var(--burgundy-300); }
+/* External-link cue on buttons that open another site (booking) */
+.ext-icon { width: 14px; height: 14px; flex-shrink: 0; }
 .container-raised { position: relative; z-index: 1; }
 .mb-24 { margin-bottom: 24px; }
 .anim-delay-1 { animation-delay: 120ms; }

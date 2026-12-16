@@ -201,7 +201,7 @@ It explicitly rejects generic SaaS (gradient blobs, glossy agency polish, pill-a
 - Flat and bordered: depth comes from color blocks and 1px hairlines, not shadows.
 - Burgundy-900 as the dark field for header, hero, process and next step; the footer is the one exception, a cooler Teal Night, so it reads as its own block; paper and white alternate in between.
 - Mono uppercase labels as the connective tissue (indexes, hints, capsules).
-- Service scope sits one deliberate gesture away (the flip), signalled by a teal "Inspect scope" hint that keeps pulsing.
+- Service scope sits one deliberate gesture away (the flip), signalled by a teal "Click to reveal scope" hint that keeps pulsing.
 - Three accents rotate in sequence (burgundy, teal, gold) across numbered items.
 
 ## Colors
@@ -276,12 +276,14 @@ Three non-shadow depth cues exist. On the home page a fixed canvas of soft radia
 
 ## Shapes
 
-Gently rounded and consistent: 8px for buttons, cards, capsules and bars; 12px for large callouts and contrast panels; 4px for tag badges. Dots are circles (7px eyebrow dot); timeline dots are square. Accent cards use a 3-4px left rule (gold callout, burgundy/teal/gold article panels). The 4px left rule is the system's way of saying "this panel matters": the gold callout and blockquote, the burgundy request card and diagnostic interpretation, and the diagnostic status panel, whose rule changes to the band colour. Callouts square their left corners (`0 8px 8px 0`) so the rule meets the edge cleanly.
+Gently rounded and consistent: 8px for buttons, cards, capsules and bars; 12px for contrast panels; 4px for tag badges. Dots are circles (7px eyebrow dot); timeline dots are square. Accent cards use a 3-4px left rule (gold callout, burgundy/teal/gold article panels). The 4px left rule is the system's way of saying "this panel matters": the gold callout and blockquote, the burgundy request card and diagnostic interpretation, and the diagnostic status panel, whose rule changes to the band colour. Callouts square their left corners (`0 8px 8px 0`) so the rule meets the edge cleanly.
 
 ## Components
 
 ### Buttons
 Quiet and rectangular-ish: 42px tall, 12px 20px padding, 14px Gotham Medium, 8px radius, 1px transparent border. Primary is Burgundy with Burgundy Deep hover; Accent is Teal Deep; Gold carries Burgundy 950 text (never white) and lightens to Gold 400 on hover; Outline is Burgundy text with a Burgundy 300 border, filling Burgundy on hover; Inverse is white on burgundy ink for dark sections; Ghost is white on dark with a hairline border. Hover transitions 160ms; active nudges 1px down. Focus is a 2px Teal outline with 2px offset.
+
+Every "Book a call" goes to the Microsoft Bookings page in a new tab, the header button included, never to /contact/. A booking button without its own icon carries the small up-right arrow (`.ext-icon`, 14px), and every booking link carries screen-reader text "(opens in a new tab)".
 
 ### Text link
 14px Medium with a 16px arrow that slides 4px right on hover; colour moves to Teal.
@@ -290,15 +292,17 @@ Quiet and rectangular-ish: 42px tall, 12px 20px padding, 14px Gotham Medium, 8px
 Mono uppercase pill-rectangles (52px tall, 8px radius) scrolling in two opposed rows (140s/150s). Outlined by default; accented capsules fill teal (or burgundy on dark) and gold. Gold capsules always carry Burgundy Char text, on the dark band too. The rows stop under reduced motion and pause with the motion control.
 
 ### Service card (signature)
-Nine flip cards in three labelled groups (Lead, Position, Launch and grow), each group introduced by a dot-and-hairline heading. The front shows a 20px title, a mono two-digit index, a one-line description and a teal mono "Inspect scope" hint. Click, Enter or Space turns the card over (`rotateY`, 520ms ease-out-expo) to a Burgundy Ink back carrying the title, a gold `NN / SPEC` index, the deliverables at 14px/22px and a "Back to summary" hint. The card is one `role="button"` with `aria-expanded` and a per-card `aria-label` that names the action. Hover darkens the border to Burgundy 300.
+Nine flip cards in three labelled groups (Lead, Position, Launch and grow), each group introduced by a dot-and-hairline heading. The front shows a 20px title, a mono two-digit index, a one-line description and a teal mono "Click to reveal scope" hint. The back is Burgundy Ink, with the title, a gold `NN / SPEC` index, the deliverables at 14px/22px, a "Full scope" link to the service's own page and a "Back to summary" hint. Turning over is `rotateY`, 520ms ease-out-expo. The first card is titled "Marketing leadership (fractional CMO)" so it matches the menu's Fractional CMO page. Hover darkens the border to Burgundy 300.
 
-All nine cards share one height. A script measures the tallest card and sets `--card-h` on the group wrapper, re-measuring on load, resize and font load, so a longer back never makes the grid ragged. The "Inspect scope" hint is Teal 700 and pulses continuously (2s, opacity .55 to 1, lifting to Teal 500) while on screen; this is a deliberate owner decision, so do not cap the iterations. The only thing that stops it is the visitor pressing the motion control. Without JavaScript, or with reduced motion, both faces show as plain stacked text and nothing rotates.
+The two hints are real buttons (24px tall targets, `aria-expanded` on the front one, each described by the card title), and a click anywhere else on the card also turns it; a click on the "Full scope" link just follows the link. The hidden face is `inert`, so its link and button can't be focused, and after a flip focus moves to the visible face's button. The card itself is a plain container, never a `role="button"`, because it holds a link.
+
+Where cards sit side by side they share one height: a script measures the tallest card and sets `--card-h` on the group wrapper, re-measuring on load, resize and font load, so a longer back never makes the grid ragged. In the one-column phone layout each card keeps its natural height. The "Click to reveal scope" hint is Teal 700 and pulses continuously (2s, opacity .55 to 1, lifting to Teal 500) while on screen; this is a deliberate owner decision, so do not cap the iterations. The only thing that stops it is the visitor pressing the motion control. Without JavaScript, or with reduced motion, both faces show as plain stacked text, nothing rotates, and the hint buttons are hidden (the link stays).
 
 ### Cards and panels
 White, 1px Paper Rule border, 8px radius (12px for large panels), 32px padding on inner-page cards and 48px on home-page panels. Hover darkens the border to Burgundy Petal over 160ms; nothing lifts. Feature variants fill Teal Deep with white text (Teal Mid border on hover). Article panels add a 4px left rule, rotating burgundy, teal and gold across a set.
 
 ### Case carousel
-Five overlapping 400px panels (300px under 720px): centre active at scale 1, sides at 0.88 and 50% opacity, 450ms transition. Each panel carries a counter and tag, a title, a description, an **Outcome** line and an "Ask about this work" link. The Outcome line is the proof point: a mono burgundy label over a 15px/24px weight-500 sentence in Graphite, set darker than body copy so it reads first. Its wording is supplied by the owner from real work and must not be edited or invented. Stage height is 540px (640px under 720px) to fit the Outcome line. Inactive panels are `inert` and `aria-hidden`; arrow keys act only when focus is inside the carousel. Dots stretch to a 20px burgundy pill when active.
+Five overlapping 400px panels, rendered in the page HTML from `_data/cases.yml` (so they show without JavaScript, as a plain grid, and search engines can read them) (300px under 720px): centre active at scale 1, sides at 0.88 and 50% opacity, 450ms transition. Each panel carries a counter and tag, a title, a description, an **Outcome** line and an "Ask about this work" link. The Outcome line is the proof point: a mono burgundy label over a 15px/24px weight-500 sentence in Graphite, set darker than body copy so it reads first. Its wording is supplied by the owner from real work and must not be edited or invented. Stage height is 540px (640px under 720px) to fit the Outcome line. Inactive panels are `inert` and `aria-hidden`; arrow keys act only when focus is inside the carousel. Dots stretch to a 20px burgundy pill when active. The arrows and dots stay hidden until the script runs. Under 720px the side panels show only their edge: their text is hidden so no clipped words peek in from the screen edges. "Ask about this work" opens the booking page in a new tab, like every booking link.
 
 ### Insight feed
 The home page's "Latest from Insight" row: the six newest blog posts and white papers, newest first, built by Liquid from each page's front matter (`kind`, `date`, `summary`, `topic`), never written by hand. Article panels (4px left rule rotating burgundy, teal, gold) sit in a horizontal scroll-snap row: three across on desktop, two under 1080px, one at 85% width under 720px so the next card shows at the edge. Each panel carries a mono Burgundy kind label ("White paper", or "Blog · topic"), a Title-size heading, a Graphite Muted summary and a "Read paper" / "Read post" link. Two 42px carousel buttons scroll one card at a time and disable at either end; they stay hidden until the script runs, so without JavaScript the row still scrolls natively. Nothing moves by itself, and scrolling is instant under reduced motion. The white papers, blog and Insight hub lists use the same front matter and order.
@@ -322,7 +326,7 @@ Every inner page opens on Burgundy Ink: a mono 11px breadcrumb (Burgundy Petal l
 The closing call to action on every inner page: Burgundy Ink, eyebrow, Headline-size white heading, one 560px sentence, and a button row. It always sits directly above the Teal Night footer.
 
 ### Callout and blockquote
-Paper ground, 4px Gold left rule, 20px 24px padding, `0 8px 8px 0` radius, text in Graphite at weight 500. Blog blockquotes and white-paper callouts use the same treatment, so a pulled line always looks the same.
+Paper ground, 4px Gold left rule, 20px 24px padding, `0 8px 8px 0` radius, text in Graphite at weight 500. The home page "Sound familiar?" quote, blog blockquotes and white-paper callouts use the same treatment, so a pulled line always looks the same.
 
 ### Data table
 Wrapped in a 1px Paper Rule border with an 8px radius and horizontal scroll. Header row is Burgundy Ink with mono 11px Paper labels; cells are 14px/22px Graphite Soft at 12px 16px, hairline rows, even rows banded in Paper.
@@ -368,7 +372,8 @@ A centred 560px column with twice the section padding: mono Burgundy code or eye
 - **Do** separate surfaces with 1px hairlines and tonal blocks; keep radii at 4/8/12px.
 - **Do** keep the 2px Teal focus ring and honour `prefers-reduced-motion` (poster replaces video, marquees and glows stop, scroll reveals and scroll-linked animations are off, cards stop flipping and show both faces).
 - **Do** make every scroll-revealed element visible at rest: hide it only when the reveal will run (not under reduced motion, and a `<noscript>` style shows it with JavaScript off).
-- **Do** keep every service card the same height and the "Inspect scope" hint teal.
+- **Do** send every "Book a call" to the booking page in a new tab, with the arrow cue and "(opens in a new tab)" text.
+- **Do** keep side-by-side service cards the same height and the "Click to reveal scope" hint teal.
 - **Do** give any autoplaying motion a pause control; on the home page, register it with the one motion pause control rather than adding another button.
 - **Do** cap body measure near 560px and keep headlines at weight 500 with negative tracking.
 - **Do** build every new inner page on the shared skeleton (Burgundy Ink page hero with breadcrumb, alternating paper and white sections, Burgundy Ink next step), with headings one step below the home page.

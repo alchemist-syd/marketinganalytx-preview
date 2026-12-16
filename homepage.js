@@ -58,46 +58,42 @@
   }
 
   /* === Flip cards ===
-     The card's own title is its accessible name; the scope (back face) is its
-     description, so screen readers can reach it without flipping. */
+     Each face has a real <button> toggle ("Click to reveal scope" / "Back to summary"),
+     and the back carries a "Full scope" link to the service page. Clicking anywhere
+     else on the card also flips it. The hidden face is inert, so its link and button
+     can't be focused, and focus moves to the visible face's toggle after a flip. */
   document.querySelectorAll('.flip-card').forEach(function(c, n){
     var front = c.querySelector('.flip-face:not(.flip-face-back)');
     var back = c.querySelector('.flip-face-back');
     var title = c.querySelector('.service-title');
-    var spec = c.querySelector('.flip-back-spec');
-
-    if (title) {
-      title.id = 'fc-title-' + n;
-      c.setAttribute('aria-labelledby', title.id);
-    }
-    if (spec) {
-      spec.id = 'fc-spec-' + n;
-      c.setAttribute('aria-describedby', spec.id);
-    }
-    c.removeAttribute('aria-label');
-    c.removeAttribute('aria-pressed');
-    c.setAttribute('aria-expanded', 'false');
-
-    /* Back face hidden from screen readers until flipped */
-    if (back) back.setAttribute('aria-hidden', 'true');
+    var frontBtn = front && front.querySelector('.flip-toggle');
+    var backBtn = back && back.querySelector('.flip-toggle');
+    if (title) title.id = 'fc-title-' + n;
+    [frontBtn, backBtn].forEach(function(b){ if (b && title) b.setAttribute('aria-describedby', title.id); });
+    if (frontBtn && back) { back.id = 'fc-back-' + n; frontBtn.setAttribute('aria-controls', back.id); }
+    if (back) { back.setAttribute('aria-hidden', 'true'); back.inert = true; }
 
     var tog = function(){
       var f = c.classList.toggle('is-flipped');
-      c.setAttribute('aria-expanded', String(f));
-      if (front) front.setAttribute('aria-hidden', f ? 'true' : 'false');
-      if (back) back.setAttribute('aria-hidden', f ? 'false' : 'true');
+      var hadFocus = c.contains(document.activeElement);
+      if (frontBtn) frontBtn.setAttribute('aria-expanded', String(f));
+      if (front) { front.setAttribute('aria-hidden', f ? 'true' : 'false'); front.inert = f; }
+      if (back) { back.setAttribute('aria-hidden', f ? 'false' : 'true'); back.inert = !f; }
+      if (hadFocus) { var t = f ? backBtn : frontBtn; if (t) t.focus(); }
     };
-    c.addEventListener('click', tog);
-    c.addEventListener('keydown', function(e){
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); }
+    c.addEventListener('click', function(e){
+      if (e.target.closest && e.target.closest('a')) return;
+      tog();
     });
   });
 
   /* === Equal flip-card heights === */
   var svcWrap = document.querySelector('.service-groups');
   if (svcWrap) {
+    var oneCol = window.matchMedia('(max-width: 720px)');
     var eqCards = function(){
       svcWrap.style.setProperty('--card-h', '0px');
+      if (oneCol.matches) return;   /* one column on phones: each card keeps its natural height */
       var mx = 0;
       svcWrap.querySelectorAll('.flip-card-inner').forEach(function(i){ mx = Math.max(mx, i.offsetHeight); });
       svcWrap.style.setProperty('--card-h', mx + 'px');
@@ -125,14 +121,9 @@
     }
   }
 
-  /* === Impact carousel === */
-  var caseData = [
-    { tag: 'Analytical instrumentation', title: 'Nanoparticle counting startup', outcome: 'Identified 40+ qualified accounts and built a 6-month pipeline within 90 days of US launch', desc: 'Developing the US market for a nanoparticle counting platform — key account identification, competitive strategy, go-to-market planning, and digital marketing.' },
-    { tag: 'Analytical instrumentation', title: 'Nanoparticle sizing startup', outcome: 'Positioned against 3 incumbent competitors and secured first US beta installations at 2 pharma accounts', desc: 'Sales, marketing, and strategic development for a nanoparticle sizing instrument entering the US market. Competitive positioning, key account mapping, and demand generation.' },
-    { tag: 'Medical devices & SaaS', title: 'Medical device SaaS company', outcome: 'Delivered full product documentation suite and investor-ready growth narrative for Series A fundraising', desc: 'Product management, marketing, and sales development consulting. Full documentation set for product development, validation, regulatory, and support. Growth strategy and VC fundraising advisory.' },
-    { tag: 'Stability & rheology', title: 'Stability analysis company', outcome: 'Launched LinkedIn presence from zero to consistent engagement and coordinated 3 conference booth activations in one season', desc: 'Social media management and conference planning for a manufacturer of stability analysis instrumentation for emulsions, dispersions, and concentrated systems.' },
-    { tag: 'SaaS · Particle characterization', title: 'Particle Analytx', outcome: 'Built vendor-neutral analysis platform adopted across 4 instrument types, eliminating single-vendor dependency for regulated labs', desc: 'Instrument-agnostic image analysis platform with ML classification models. Reconciles cross-instrument data into a common framework, eliminating vendor lock-in in regulated environments.' }
-  ];
+  /* === Impact carousel ===
+     The five panels are in the page HTML (rendered from _data/cases.yml), so they
+     show without JavaScript. This script turns them into the carousel. */
   var cStage = document.getElementById('cases-stage');
   var cDots = document.getElementById('carousel-dots');
   var cNext = document.getElementById('case-next');
@@ -140,9 +131,13 @@
   var cIdx = 0;
   var cPanels = [];
   var cDotEls = [];
-  var arrowSvg = '<svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>';
-  if (cStage && cNext && cPrev) {
-    var total = caseData.length;
+  if (cStage && cNext && cPrev && cStage.querySelector('.case-panel')) {
+    cPanels = [].slice.call(cStage.querySelectorAll('.case-panel'));
+    var total = cPanels.length;
+    var cTitles = cPanels.map(function(p){ var h = p.querySelector('.case-title'); return h ? h.textContent : ''; });
+    cStage.classList.add('is-carousel');
+    var cNav = cStage.parentNode.querySelector('.carousel-nav');
+    if (cNav) cNav.hidden = false;
 
     /* ARIA: make the stage a labelled carousel region */
     cStage.setAttribute('role', 'region');
@@ -156,16 +151,10 @@
     liveRegion.className = 'sr-only';
     cStage.parentNode.insertBefore(liveRegion, cStage.nextSibling);
 
-    caseData.forEach(function(c, i) {
-      var n = i + 1;
-      var el = document.createElement('article');
-      el.className = 'case-panel carousel-hidden';
+    cPanels.forEach(function(el, i) {
       el.setAttribute('role', 'group');
       el.setAttribute('aria-roledescription', 'slide');
-      el.setAttribute('aria-label', 'Slide ' + n + ' of ' + total + ': ' + c.title);
-      el.innerHTML = '<div class="case-top"><span class="mono case-counter">' + (n < 10 ? '0' : '') + n + ' / ' + (total < 10 ? '0' : '') + total + '</span><span class="mono tag-badge">' + c.tag + '</span></div><div class="case-bottom"><h3 class="case-title">' + c.title + '</h3><p class="case-desc body-sm">' + c.desc + '</p>' + (c.outcome ? '<p class="case-outcome"><span class="mono case-outcome-label">Outcome</span>' + c.outcome + '</p>' : '') + '<a href="https://bookings.cloud.microsoft/bookwithme/user/b769dde00a7c4ff5a83d43aaf8f538e4@marketinganalytx.com?anonymous&ismsaljsauthenabled&ep=plink" class="text-link case-link"><span>Ask about this work</span>' + arrowSvg + '</a></div>';
-      cStage.appendChild(el);
-      cPanels.push(el);
+      el.setAttribute('aria-label', 'Slide ' + (i + 1) + ' of ' + total + ': ' + cTitles[i]);
     });
     for (var j = 0; j < total; j++) {
       var dot = document.createElement('div');
@@ -204,7 +193,7 @@
         d.setAttribute('tabindex', active ? '0' : '-1');
       });
       /* Announce to screen readers */
-      liveRegion.textContent = caseData[cIdx].title + ', slide ' + (cIdx + 1) + ' of ' + total;
+      liveRegion.textContent = cTitles[cIdx] + ', slide ' + (cIdx + 1) + ' of ' + total;
     }
     updateCarousel();
     cNext.addEventListener('click', function(){ cIdx = (cIdx + 1) % total; updateCarousel(); });
@@ -324,9 +313,14 @@
     if (twQ && 'IntersectionObserver' in window) {
       var twText = twQ.textContent;
       twQ.innerHTML = '';
+      var twSr = document.createElement('span');   /* read as one sentence, not letter by letter */
+      twSr.className = 'sr-only';
+      twSr.textContent = twText;
+      twQ.appendChild(twSr);
       for (var i = 0; i < twText.length; i++) {
         var sp = document.createElement('span');
         sp.className = 'tw-char';
+        sp.setAttribute('aria-hidden', 'true');
         sp.textContent = twText[i];
         twQ.appendChild(sp);
       }

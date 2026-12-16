@@ -68,7 +68,7 @@
 .section-sound-familiar { position: relative; background-color: var(--grey-50); padding: var(--section-y) 0; overflow: hidden; }
 .grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; margin-top: 48px; align-items: start; }
 .sf-headline { max-width: 440px; color: var(--grey-900); }
-.sf-callout { margin-top: 48px; background-color: var(--white); border: 1px solid var(--grey-200); border-left: 3px solid var(--gold-500); border-radius: var(--radius-lg); min-height: 120px; padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.sf-callout { margin-top: 48px; background-color: var(--grey-50); border-left: 4px solid var(--gold-500); border-radius: 0 var(--radius-md) var(--radius-md) 0; min-height: 120px; padding: 20px 24px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
 .sf-quote { font-family: var(--font-script); font-size: 28px; line-height: 1.55; color: var(--burgundy-600); max-width: 420px; }
 
 /* =========================================================
@@ -81,10 +81,8 @@
 .contrast-grid { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .contrast-panel { position: relative; background-color: var(--white); border: 1px solid var(--grey-200); border-radius: var(--radius-lg); padding: 48px; color: var(--grey-800); transition: border-color 180ms ease; }
 .contrast-panel:hover { border-color: var(--burgundy-300); }
-.contrast-panel-teal { background-color: var(--teal-700); border-color: var(--teal-700); color: var(--white); }
-.contrast-panel-teal:hover { border-color: var(--teal-500); }
 .contrast-title { font-family: var(--font-display); font-size: 24px; line-height: 30px; font-weight: 500; margin-bottom: 16px; }
-.pairing-block { margin-top: 48px; display: grid; grid-template-columns: 2fr 1fr; gap: 64px; align-items: end; }
+.pairing-block { margin-top: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; border-left: 4px solid var(--burgundy-700); padding: 4px 0 4px 28px; }
 .pairing-block .btn { width: fit-content; }
 .pairing-copy { max-width: 560px; color: var(--grey-800); }
 
@@ -100,6 +98,8 @@
 .bar-fill-teal { background-color: var(--teal-700); width: 23%; }
 .bar-fill-gold { background-color: var(--gold-500); color: var(--burgundy-950); width: 35%; }
 .bar-detail { flex: 1; color: var(--grey-800); }
+.bar-detail a { color: var(--teal-700); text-decoration: underline; text-underline-offset: 2px; }
+.bar-detail a:hover { color: var(--teal-500); }
 .bar-num { flex-shrink: 0; width: 24px; }
 
 /* =========================================================
@@ -109,6 +109,8 @@
 .wwd-header { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
 .wwd-headline { max-width: 480px; color: var(--grey-900); }
 .wwd-right p { max-width: 560px; margin-bottom: 36px; }
+.wwd-right { display: flex; flex-direction: column; align-items: flex-start; }
+.wwd-right .text-link + .text-link { margin-top: 8px; }
 .service-matrix { margin-top: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .service-groups { margin-top: 24px; }
 .service-group { margin-top: 48px; }
@@ -138,6 +140,11 @@ html:not(.js-animate) .flip-face-back { transform: none; visibility: visible; ma
 .flip-hint { font-family: var(--font-mono); font-size: 11px; line-height: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-700); margin-top: 16px; display: inline-flex; }
 .flip-face-back .flip-hint { color: var(--teal-300); }
 .flip-hint.hint-pulse { animation: hintPulse 2s ease infinite; }
+.flip-toggle { background: none; border: 0; padding: 0; cursor: pointer; min-height: 24px; align-items: center; text-align: left; }
+.flip-toggle:focus-visible, .flip-scope-link:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 3px; border-radius: 2px; }
+.flip-back-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 16px; }
+.flip-back-actions .flip-hint { margin-top: 0; }
+html:not(.js-animate) .flip-toggle { display: none; }
 /* Hero pause button stops ambient motion */
 .motion-paused .marquee-row, .motion-paused .flip-hint.hint-pulse { animation-play-state: paused; }
 
@@ -176,6 +183,11 @@ html:not(.js-animate) .flip-face-back { transform: none; visibility: visible; ma
 .audiences-grid { margin-top: 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .audience-card { background-color: var(--white); border: 1px solid var(--grey-200); border-radius: var(--radius-md); padding: 40px 44px; display: flex; gap: 24px; align-items: flex-start; transition: border-color 180ms ease; }
 .audience-card:hover { border-color: var(--burgundy-300); }
+a.audience-card { text-decoration: none; }
+a.audience-card:not(.audience-card-teal) { color: inherit; }
+.audience-link { margin-top: 16px; color: var(--burgundy-700); }
+.audience-card-teal .audience-link { color: var(--white); }
+a.audience-card:hover .text-link svg { transform: translateX(4px); }
 .audience-card-teal { background-color: var(--teal-700); border-color: var(--teal-700); color: var(--white); }
 .audience-card-teal:hover { border-color: var(--teal-500); }
 .audience-card-teal .audience-title { color: var(--white); }
@@ -251,6 +263,7 @@ html:not(.js-animate) .flip-face-back { transform: none; visibility: visible; ma
 .accordion-q { font-family: var(--font-display); font-size: 16px; line-height: 22px; font-weight: 500; color: var(--grey-900); }
 .accordion-plus { width: 22px; height: 22px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: var(--grey-900); transition: transform 250ms cubic-bezier(0.4,0,0.2,1); }
 .accordion-item.is-open .accordion-plus { transform: rotate(45deg); }
+.accordion-item.is-open .accordion-q, .accordion-item.is-open .accordion-plus { color: var(--burgundy-950); }
 .accordion-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 250ms cubic-bezier(0.4,0,0.2,1); }
 .accordion-item.is-open .accordion-panel { grid-template-rows: 1fr; }
 .accordion-panel-inner { overflow: hidden; }
@@ -280,6 +293,7 @@ html:not(.js-animate) .flip-face-back { transform: none; visibility: visible; ma
   .insight-feed-head { flex-direction: column; align-items: flex-start; gap: 24px; }
   .cases-stage { height: 640px; }
   .case-panel { width: 300px; padding: 32px 24px; }
+  .case-panel.carousel-left > *, .case-panel.carousel-right > * { visibility: hidden; }   /* phones: side cards show only their edge */
   .case-panel.carousel-left { transform: translate(calc(-50% - 240px), -50%) scale(0.88); }
   .case-panel.carousel-right { transform: translate(calc(-50% + 240px), -50%) scale(0.88); }
   .timeline-grid { grid-template-columns: 1fr; gap: 36px; padding-left: 24px; }
@@ -288,7 +302,6 @@ html:not(.js-animate) .flip-face-back { transform: none; visibility: visible; ma
   .timeline-dot { left: -24px; top: 6px; }
   .contrast-panel, .article-panel { padding: 32px 24px; }
   .audience-card { padding: 28px 24px; gap: 16px; }
-  .sf-callout { padding: 28px 24px; }
   .capsule { height: 44px; padding: 0 20px; font-size: 11px; }
 }
 @media (hover: hover) {
@@ -305,3 +318,9 @@ html:not(.js-animate) .flip-face-back { transform: none; visibility: visible; ma
   .js-animate .hero-eyebrow, .js-animate .hero-line, .js-animate .hero-sub, .js-animate .hero-cta-wrap { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 .sf-quote .tw-char { visibility: hidden; } .sf-quote.tw-done .tw-char { visibility: visible; }
+
+/* Impact cases are in the HTML; until the carousel script runs (or without JavaScript) they sit in a plain grid */
+.cases-stage:not(.is-carousel) { height: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.cases-stage:not(.is-carousel) .case-panel { position: static; width: auto; max-width: none; transform: none; opacity: 1; }
+/* Controls that only work with JavaScript start hidden; keep them hidden despite their display rules */
+.carousel-nav[hidden], .carousel-controls[hidden] { display: none; }

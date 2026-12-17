@@ -29,7 +29,7 @@ Ruby 3.3 is at `C:\Ruby33-x64`. `Gemfile.lock`, `_site/` and `.jekyll-cache/` ar
   - `inner.css`: inner-page patterns.
   - `homepage.css` and `homepage.js`: the home page.
   - `white-paper.css` and `white-paper.js`: the white paper gate.
-  - `diagnostic.css` and `diagnostic.js`: the Velocity Diagnostic, scored in the browser.
+  - `diagnostic.css` and `diagnostic.js`: the Velocity Diagnostic, scored in the browser. After a result, it shows that band's HubSpot form (new forms editor) and fills its hidden `diagnostic_*` fields; HubSpot emails the band's PDF. The form IDs are in `analytx-method/diagnostic/index.html`.
   - `site.js`: shared by all pages (scroll-reveal fallback, FAQ accordion, dropdowns, mobile menu).
   - `consent-banner.js`: the cookie banner. It loads HubSpot tracking after the visitor accepts.
   - `conversions.js`: Google Ads conversions for white paper and contact form submits, and for clicks on `bookwithme` booking links.

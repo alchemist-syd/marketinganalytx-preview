@@ -107,6 +107,7 @@
       statusEl.innerHTML = '<div class="mono dx-status-title">' + band.title.toUpperCase() + ' (' + r.total + '/' + MAX + ')</div><p>What your result means, and where to start, is set out below the questions. <a href="#dx-result">Read your result</a></p>';
     }
     renderResult(done ? band : null, r.total);
+    renderReport(done ? band : null, r.total);
   }
 
   /* ---- Full result: band summary, then the visitor's weakest areas, read from their own answers ---- */
@@ -158,6 +159,46 @@
     resultEl.className = 'dx-result dx-result--' + band.key;
     resultEl.innerHTML = html;
     resultEl.hidden = false;
+  }
+
+  /* ---- Emailed report: one HubSpot form per band, built in the new forms editor.
+     HubSpot's script loads only once a visitor has a result. The score, band and ten
+     answers go into the forms' hidden fields (contact properties diagnostic_*).
+     Each form must show a thank-you message, not redirect. ---- */
+  var reportEl = document.getElementById('dx-report');
+  var HS_SCRIPT = 'https://js-na2.hsforms.net/forms/embed/247236353.js';
+  var hsRequested = false, reportValues = null;
+
+  function fillForm(f) {
+    if (!f || !reportValues || typeof f.setFieldValue !== 'function') return;
+    Object.keys(reportValues).forEach(function (k) { f.setFieldValue(k, reportValues[k]); });
+  }
+  /* Registered before the embed script is added, as HubSpot requires */
+  window.addEventListener('hs-form-event:on-ready', function (e) {
+    if (window.HubSpotFormsV4) fillForm(window.HubSpotFormsV4.getFormFromEvent(e));
+  });
+
+  function renderReport(band, total) {
+    if (!reportEl) return;
+    if (!band) { reportEl.hidden = true; reportValues = null; return; }
+    reportValues = { '0-1/diagnostic_score': String(total), '0-1/diagnostic_band': band.title };
+    for (var i = 1; i <= QUESTIONS; i++) {
+      var sel = form.querySelector('input[name="q' + i + '"]:checked');
+      reportValues['0-1/diagnostic_q' + i] = sel ? sel.value : '';
+    }
+    reportEl.querySelectorAll('.hs-form-frame').forEach(function (el) {
+      el.hidden = el.getAttribute('data-band') !== band.key;
+    });
+    reportEl.hidden = false;
+    if (!hsRequested) {
+      hsRequested = true;
+      var s = document.createElement('script');
+      s.src = HS_SCRIPT;
+      s.defer = true;
+      document.body.appendChild(s);
+    } else if (window.HubSpotFormsV4) {
+      window.HubSpotFormsV4.getForms().forEach(fillForm);
+    }
   }
 
   var SAMPLES = { stagnant: [1,1,1,1,1,1,1,1,1,1], friction: [1,2,2,1,2,1,2,2,1,2] };

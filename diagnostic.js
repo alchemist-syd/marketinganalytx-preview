@@ -15,11 +15,17 @@
   function tok(name, fallback) { return rootCss.getPropertyValue(name).trim() || fallback; }
   var BANDS = [
     { key: 'low',  from: 0, to: 17, color: tok('--burgundy-500', '#a83050'), title: 'Pipeline Stagnation',
-      desc: 'Your team is constrained by rigid planning and TIMWOODS waste. Time-to-market exposes your business to agile competitors. A full operational transformation using the Analytx Method is recommended.' },
+      summary: ["Your answers describe marketing built around long plans and long queues. Campaigns take months to reach the market, approvals stack up, and by the time results come in they are too old to act on. That is not a people problem. It is how the work is set up.",
+        "The cost is speed. A competitor that can test a message in a few weeks learns what your buyers respond to while you are still waiting for sign-off.",
+        "The Analytx Method starts by mapping where the time goes, using the TIMWOODS categories of waste. It then replaces big launches with small, tested campaigns and puts light governance around them. The areas below are where we would start."] },
     { key: 'mid',  from: 17, to: 25, color: tok('--gold-500', '#c9941e'), title: 'Operational Friction Zone',
-      desc: 'Your organization experiences campaign lag and review queue friction. Inefficient processes eat into your ROI. The Analytx Method targets these friction points to accelerate your execution velocity.' },
+      summary: ["Your marketing works, but not at the speed it could. Some parts run well; others stall in handoffs, sign-off queues or shifting priorities, and the delays add up across every campaign.",
+        "You do not need a rebuild. You need the bottlenecks below removed, so the parts that already work are not held back by the parts that do not.",
+        "That is what the Analytx Method is built for: find the friction, fix it in order of cost, and measure the change while the work is still running."] },
     { key: 'high', from: 25, to: 30, color: tok('--teal-700', '#166872'), title: 'High Velocity Engine',
-      desc: 'Your operations embrace flow and agility. You are positioned to maintain a competitive advantage. The Analytx Method can help you sustain this edge and optimize further.' }
+      summary: ["Your marketing already runs in short cycles, tests before it scales, and measures while campaigns are live. That is the operating model the Analytx Method is designed to build.",
+        "The risk at this level is drift. As the company grows, new approval layers, bigger plans and more stakeholders can slowly bring the friction back. Any area below that scored less than full marks is the place to watch.",
+        "We work with teams at this stage to keep the speed as they scale, and to sharpen what still has room."] }
   ];
 
   /* ---- Gauge geometry: a half circle, value 0 at the left, 30 at the right ---- */
@@ -98,7 +104,100 @@
       statusEl.innerHTML = '<div class="mono dx-status-title">AWAITING INPUT</div><p>Answer all ten questions, or load a sample profile, to classify your team as High Velocity (25–30), Operational Friction (17–24) or Pipeline Stagnation (10–16).</p>';
     } else {
       statusEl.className = 'dx-status dx-status--' + band.key;
-      statusEl.innerHTML = '<div class="mono dx-status-title">' + band.title.toUpperCase() + ' (' + r.total + '/' + MAX + ')</div><p>' + band.desc + '</p>';
+      statusEl.innerHTML = '<div class="mono dx-status-title">' + band.title.toUpperCase() + ' (' + r.total + '/' + MAX + ')</div><p>What your result means, and where to start, is set out below the questions. <a href="#dx-result">Read your result</a></p>';
+    }
+    renderResult(done ? band : null, r.total);
+    renderReport(done ? band : null, r.total);
+  }
+
+  /* ---- Full result: band summary, then the visitor's weakest areas, read from their own answers ---- */
+  var resultEl = document.getElementById('dx-result');
+  var BOOKING = 'https://bookings.cloud.microsoft/bookwithme/user/b769dde00a7c4ff5a83d43aaf8f538e4@marketinganalytx.com?anonymous&ismsaljsauthenabled&ep=plink';
+
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function answerText(input) {
+    var span = input && input.parentNode.querySelector('span');
+    if (!span) return '';
+    var copy = span.cloneNode(true);
+    var em = copy.querySelector('em');
+    if (em) em.parentNode.removeChild(em);
+    return copy.textContent.trim();
+  }
+  function areas(points) {
+    var list = [];
+    for (var i = 1; i <= QUESTIONS; i++) {
+      var sel = form.querySelector('input[name="q' + i + '"]:checked');
+      if (!sel || parseInt(sel.value, 10) !== points) continue;
+      var card = sel.closest('fieldset');
+      var tag = card && card.querySelector('.dxq-tag');
+      list.push({ area: tag ? tag.textContent.trim() : 'Question ' + i,
+                  said: answerText(sel),
+                  good: answerText(form.querySelector('input[name="q' + i + '"][value="3"]')) });
+    }
+    return list;
+  }
+
+  function renderResult(band, total) {
+    if (!resultEl) return;
+    if (!band) { resultEl.hidden = true; resultEl.innerHTML = ''; return; }
+    var weak = areas(1), heading = 'Where to start';
+    if (!weak.length) { weak = areas(2); heading = 'Where to sharpen next'; }
+    var html = '<span class="mono dx-result-eyebrow">Your result</span>' +
+      '<h3>' + esc(band.title) + ' <span class="dx-result-score">' + total + ' / ' + MAX + '</span></h3>' +
+      band.summary.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+      (weak.length ? '<h4>' + heading + '</h4>' : '');
+    if (weak.length) {
+      html += '<ul class="dx-areas">' + weak.map(function (a) {
+        return '<li><span class="mono dx-area-name">' + esc(a.area) + '</span>' +
+          '<p><strong>You said:</strong> ' + esc(a.said) + '</p>' +
+          '<p><strong>What good looks like:</strong> ' + esc(a.good) + '</p></li>';
+      }).join('') + '</ul>';
+    } else {
+      html += '<p>You scored full marks in every area. The question now is how to keep it that way as the company grows.</p>';
+    }
+    html += '<div class="btn-row"><a class="btn btn-primary" href="' + esc(BOOKING) + '" target="_blank" rel="noopener">Book a 30-minute call to talk through your result<span class="sr-only"> (opens in a new tab)</span></a></div>';
+    resultEl.className = 'dx-result dx-result--' + band.key;
+    resultEl.innerHTML = html;
+    resultEl.hidden = false;
+  }
+
+  /* ---- Emailed report: one HubSpot form per band, built in the new forms editor.
+     HubSpot's script loads only once a visitor has a result. The score, band and ten
+     answers go into the forms' hidden fields (contact properties diagnostic_*).
+     Each form must show a thank-you message, not redirect. ---- */
+  var reportEl = document.getElementById('dx-report');
+  var HS_SCRIPT = 'https://js-na2.hsforms.net/forms/embed/247236353.js';
+  var hsRequested = false, reportValues = null;
+
+  function fillForm(f) {
+    if (!f || !reportValues || typeof f.setFieldValue !== 'function') return;
+    Object.keys(reportValues).forEach(function (k) { f.setFieldValue(k, reportValues[k]); });
+  }
+  /* Registered before the embed script is added, as HubSpot requires */
+  window.addEventListener('hs-form-event:on-ready', function (e) {
+    if (window.HubSpotFormsV4) fillForm(window.HubSpotFormsV4.getFormFromEvent(e));
+  });
+
+  function renderReport(band, total) {
+    if (!reportEl) return;
+    if (!band) { reportEl.hidden = true; reportValues = null; return; }
+    reportValues = { '0-1/diagnostic_score': String(total), '0-1/diagnostic_band': band.title };
+    for (var i = 1; i <= QUESTIONS; i++) {
+      var sel = form.querySelector('input[name="q' + i + '"]:checked');
+      reportValues['0-1/diagnostic_q' + i] = sel ? sel.value : '';
+    }
+    reportEl.querySelectorAll('.hs-form-frame').forEach(function (el) {
+      el.hidden = el.getAttribute('data-band') !== band.key;
+    });
+    reportEl.hidden = false;
+    if (!hsRequested) {
+      hsRequested = true;
+      var s = document.createElement('script');
+      s.src = HS_SCRIPT;
+      s.defer = true;
+      document.body.appendChild(s);
+    } else if (window.HubSpotFormsV4) {
+      window.HubSpotFormsV4.getForms().forEach(fillForm);
     }
   }
 

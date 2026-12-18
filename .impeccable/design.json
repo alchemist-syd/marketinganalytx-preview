@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T23:28:43+00:00",
+  "generatedAt": "2026-12-17T07:43:43+00:00",
   "title": "Design System: Marketing Analytx",
   "extensions": {
     "colorMeta": {
@@ -325,7 +325,7 @@
       "Flat and bordered: depth comes from color blocks and 1px hairlines, not shadows.",
       "Burgundy-900 as the dark field for header, hero, process and next step; the footer is the one exception, a cooler Teal Night, so it reads as its own block; paper and white alternate in between.",
       "Mono uppercase labels as the connective tissue (indexes, hints, capsules).",
-      "Service scope sits one deliberate gesture away (the flip), signalled by a teal \"Inspect scope\" hint that keeps pulsing.",
+      "Service scope sits one deliberate gesture away (the flip), signalled by a teal \"Click to reveal scope\" hint that keeps pulsing.",
       "Three accents rotate in sequence (burgundy, teal, gold) across numbered items."
     ],
     "rules": [
@@ -346,7 +346,8 @@
       "**Do** separate surfaces with 1px hairlines and tonal blocks; keep radii at 4/8/12px.",
       "**Do** keep the 2px Teal focus ring and honour `prefers-reduced-motion` (poster replaces video, marquees and glows stop, scroll reveals and scroll-linked animations are off, cards stop flipping and show both faces).",
       "**Do** make every scroll-revealed element visible at rest: hide it only when the reveal will run (not under reduced motion, and a `<noscript>` style shows it with JavaScript off).",
-      "**Do** keep every service card the same height and the \"Inspect scope\" hint teal.",
+      "**Do** send every \"Book a call\" to the booking page in a new tab, with the arrow cue and \"(opens in a new tab)\" text.",
+      "**Do** keep side-by-side service cards the same height and the \"Click to reveal scope\" hint teal.",
       "**Do** give any autoplaying motion a pause control; on the home page, register it with the one motion pause control rather than adding another button.",
       "**Do** cap body measure near 560px and keep headlines at weight 500 with negative tracking.",
       "**Do** build every new inner page on the shared skeleton (Burgundy Ink page hero with breadcrumb, alternating paper and white sections, Burgundy Ink next step), with headings one step below the home page.",

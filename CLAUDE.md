@@ -29,7 +29,7 @@ Ruby 3.3 is at `C:\Ruby33-x64`. `Gemfile.lock`, `_site/` and `.jekyll-cache/` ar
   - `inner.css`: inner-page patterns.
   - `homepage.css` and `homepage.js`: the home page.
   - `white-paper.css` and `white-paper.js`: the white paper gate.
-  - `diagnostic.css` and `diagnostic.js`: the Velocity Diagnostic, scored in the browser.
+  - `diagnostic.css` and `diagnostic.js`: the Velocity Diagnostic, scored in the browser. After a result, it shows that band's HubSpot form (new forms editor) and fills its hidden `diagnostic_*` fields; HubSpot emails the band's PDF. The form IDs are in `analytx-method/diagnostic/index.html`.
   - `site.js`: shared by all pages (scroll-reveal fallback, FAQ accordion, dropdowns, mobile menu).
   - `consent-banner.js`: the cookie banner. It loads HubSpot tracking after the visitor accepts.
   - `conversions.js`: Google Ads conversions for white paper and contact form submits, and for clicks on `bookwithme` booking links.
@@ -72,6 +72,20 @@ Each white paper page embeds its own HubSpot form. A HubSpot workflow emails the
 On submit, `white-paper.js` hides the form, shows the sent state and opens `#wp-modal`. The page needs these element ids: `wp-gate-form`, `wp-gate-sent`, `wp-modal`, `wp-modal-close`.
 
 In HubSpot, each form must be set to "Display a thank you message", not to redirect. With a redirect, the browser leaves the page before this script runs.
+
+## Publishing a white paper or blog post
+
+The white papers page, the blog page, the Insight hub's "Latest white papers" and the home page's "Latest from Insight" feed are all built from front matter, newest `date` first. To publish, copy an existing paper or post folder and set:
+
+```yaml
+kind: white-paper            # or: blog
+date: 2027-01-20 09:00:00    # always with a time; it decides the order
+topic: "Positioning"         # blog posts only; shown as the card label
+card_title: "Shorter title"  # optional; the card uses title when absent
+summary: "One or two sentences for the card."
+```
+
+White paper dates are used only for ordering and are never shown; blog dates are shown on the blog page. Do not hand-write cards on the list pages, and do not put a paper count ("nine papers") in copy.
 
 ## Content rules (from PRODUCT.md)
 

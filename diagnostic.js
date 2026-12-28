@@ -48,7 +48,7 @@
     return n;
   }
 
-  var svg = el('svg', { viewBox: '0 0 240 150', 'aria-hidden': 'true', focusable: 'false' }, gaugeEl);
+  var svg = el('svg', { viewBox: '0 6 240 122', 'aria-hidden': 'true', focusable: 'false' }, gaugeEl);
   var zonePaths = {};
   BANDS.forEach(function (b) {
     zonePaths[b.key] = el('path', { d: arc(b.from, b.to, R), fill: 'none', stroke: b.color,
@@ -71,6 +71,7 @@
   var scoreEl = document.getElementById('dx-score');
   var answeredEl = document.getElementById('dx-answered');
   var statusEl = document.getElementById('dx-status');
+  var statusKey = null;   // the status is a live region: rewrite it only when it changes
 
   function readForm() {
     var total = 0, answered = 0;
@@ -99,13 +100,17 @@
       zonePaths[k].classList.toggle('is-active', !!band && band.key === k);
     });
 
-    if (!done) {
+    var key = done ? band.key + r.total : 'awaiting';
+    if (key === statusKey) {
+      /* unchanged: leave the live region alone so screen readers do not repeat it */
+    } else if (!done) {
       statusEl.className = 'dx-status';
       statusEl.innerHTML = '<div class="mono dx-status-title">AWAITING INPUT</div><p>Answer all ten questions, or load a sample profile, to classify your team as High Velocity (25–30), Operational Friction (17–24) or Pipeline Stagnation (10–16).</p>';
     } else {
       statusEl.className = 'dx-status dx-status--' + band.key;
       statusEl.innerHTML = '<div class="mono dx-status-title">' + band.title.toUpperCase() + ' (' + r.total + '/' + MAX + ')</div><p>What your result means, and where to start, is set out below the questions. <a href="#dx-result">Read your result</a></p>';
     }
+    statusKey = key;
     renderResult(done ? band : null, r.total);
     renderReport(done ? band : null, r.total);
   }
@@ -167,7 +172,10 @@
      Each form must show a thank-you message, not redirect. ---- */
   var reportEl = document.getElementById('dx-report');
   var HS_SCRIPT = 'https://js-na2.hsforms.net/forms/embed/247236353.js';
-  var hsRequested = false, reportValues = null;
+  var hsRequested = false, hsReady = false, reportValues = null;
+  var fallbackEl = document.getElementById('dx-report-fallback');
+  /* If HubSpot is blocked (often by an ad blocker) or fails, point to the contact page instead */
+  function showFallback() { if (!hsReady && fallbackEl) fallbackEl.hidden = false; }
 
   function fillForm(f) {
     if (!f || !reportValues || typeof f.setFieldValue !== 'function') return;
@@ -175,6 +183,8 @@
   }
   /* Registered before the embed script is added, as HubSpot requires */
   window.addEventListener('hs-form-event:on-ready', function (e) {
+    hsReady = true;
+    if (fallbackEl) fallbackEl.hidden = true;
     if (window.HubSpotFormsV4) fillForm(window.HubSpotFormsV4.getFormFromEvent(e));
   });
 
@@ -195,7 +205,9 @@
       var s = document.createElement('script');
       s.src = HS_SCRIPT;
       s.defer = true;
+      s.onerror = showFallback;
       document.body.appendChild(s);
+      setTimeout(showFallback, 8000);
     } else if (window.HubSpotFormsV4) {
       window.HubSpotFormsV4.getForms().forEach(fillForm);
     }

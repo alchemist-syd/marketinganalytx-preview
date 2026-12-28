@@ -5,7 +5,7 @@ Marketing Analytx website: a static Jekyll 4 site for a marketing consultancy th
 ## Read first
 
 - **PRODUCT.md**: audience, positioning, brand commitments, and which evidence is real. It is binding.
-- **DESIGN.md**: the design system ("The Lab Notebook"): tokens, components, and the Do's and Don'ts. It is binding for any visual change. `.impeccable/design.json` is its machine-readable sidecar. Update both when the system changes.
+- **DESIGN.md**: the design system ("The Lab Notebook"): tokens, components, and the Do's and Don'ts. It is binding for any visual change. DESIGN.md is a compact map; the full text, including every component description, is in `.impeccable/design-full.md`. `.impeccable/design.json` is the machine-readable sidecar. When the system changes, update the full text, the map and the sidecar.
 
 ## Commands
 

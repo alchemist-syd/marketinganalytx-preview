@@ -22,7 +22,7 @@ js: diagnostic.js
         <span class="mono u-text-gold-400">INTERACTIVE TOOL</span>
       </div>
       <h1>Velocity Diagnostic</h1>
-      <p class="hero-lead">Answer ten questions about how your marketing operations run today. The diagnostic produces a Marketing Efficiency Index score from 10 to 30 and places your team in one of three bands, drawing on the TIMWOODS waste taxonomy.</p>
+      <p class="hero-lead">Ten questions about how your marketing runs today. Your answers give a score from 10 to 30, the Marketing Efficiency Index (MEI), and place your team in one of three bands. The questions draw on TIMWOODS, a lean checklist of eight kinds of waste: transport, inventory, motion, waiting, overproduction, overprocessing, defects and unused skills.</p>
     </div>
   </div>
 </section>
@@ -31,13 +31,9 @@ js: diagnostic.js
 
 <section class="section section-white">
   <div class="container">
-    <div class="section-opener sd-fade-up">
-      <div class="eyebrow u-mt-0">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        <span class="mono u-text-teal-700">SELF-ASSESSMENT</span>
-      </div>
-      <h2 class="u-text-grey-900">Marketing Velocity Diagnostic</h2>
-      <p class="section-lead body-constrained u-mt-16">Answer the ten questions to calculate your team's Marketing Efficiency Index (MEI). Your score updates as you answer.</p>
+    <div class="section-opener dx-intro sd-fade-up">
+      <h2 class="sr-only">The ten questions</h2>
+      <p class="section-lead body-constrained u-mt-0">Pick the answer closest to how your team works today. About 3 minutes, no sign-up.</p>
     </div>
 
     <div class="dx-split">
@@ -57,17 +53,19 @@ js: diagnostic.js
           <h3 id="dxq2-q">How are scientific, brand, and legal approvals handled in your workflow?</h3>
           <div class="dxq-opts">
           <label><input type="radio" name="q2" value="1"><span>Every deliverable enters multi-tiered queues with unpredictable wait times.</span></label>
-          <label><input type="radio" name="q2" value="3"><span>Pre-approved claim banks with parallel SLA reviews inside each sprint.</span></label>
+          <label><input type="radio" name="q2" value="3"><span>Pre-approved claim banks, with reviews that run in parallel, with agreed turnaround times, inside each sprint.</span></label>
           <label><input type="radio" name="q2" value="2"><span>Sequential sign-offs that occasionally pause work for 1–2 weeks.</span></label>
+          <label><input type="radio" name="q2" value="1" data-unowned><span>No one owns this yet. Whoever is free signs off, when they can.</span></label>
           </div>
         </fieldset>
         <fieldset class="dxq-card" id="dxq3" aria-labelledby="dxq3-num dxq3-q">
-          <legend class="dxq-head"><span class="mono dxq-num" id="dxq3-num">03 / 10</span><span class="mono dxq-tag">WIP management</span></legend>
+          <legend class="dxq-head"><span class="mono dxq-num" id="dxq3-num">03 / 10</span><span class="mono dxq-tag">Work in progress</span></legend>
           <h3 id="dxq3-q">How does your team handle incoming campaign requests and daily priorities?</h3>
           <div class="dxq-opts">
           <label><input type="radio" name="q3" value="3"><span>Capped WIP: We enforce strict limits on active projects, finishing tasks before pulling new ones.</span></label>
           <label><input type="radio" name="q3" value="1"><span>Task Overload: Marketers juggle dozens of half-finished assets, causing context-switching.</span></label>
           <label><input type="radio" name="q3" value="2"><span>Priority Shifts: We try to limit overload, but urgent requests regularly disrupt active work.</span></label>
+          <label><input type="radio" name="q3" value="1" data-unowned><span>No one owns this yet. Marketing gets done between other jobs.</span></label>
           </div>
         </fieldset>
         <fieldset class="dxq-card" id="dxq4" aria-labelledby="dxq4-num dxq4-q">
@@ -77,6 +75,7 @@ js: diagnostic.js
           <label><input type="radio" name="q4" value="2"><span>Noticeable Waste: We spend too much time in status meetings or making minor edits.</span></label>
           <label><input type="radio" name="q4" value="1"><span>High Friction: Teams are bogged down in manual tracking, agency handoffs, and large unverified campaigns.</span></label>
           <label><input type="radio" name="q4" value="3"><span>Minimal Waste: Workflows are streamlined around direct customer value and rapid testing.</span></label>
+          <label><input type="radio" name="q4" value="1" data-unowned><span>No one owns this yet, so nobody tracks where the time goes.</span></label>
           </div>
         </fieldset>
         <fieldset class="dxq-card" id="dxq5" aria-labelledby="dxq5-num dxq5-q">
@@ -104,6 +103,7 @@ js: diagnostic.js
           <label><input type="radio" name="q7" value="1"><span>Complete Silos: Marketing operates independently through rigid ticketing systems with little dialogue.</span></label>
           <label><input type="radio" name="q7" value="3"><span>Embedded Collaboration: Shared goals, continuous feedback, and joint planning align execution.</span></label>
           <label><input type="radio" name="q7" value="2"><span>Hand-Off Relationship: Marketing is briefed when a product is near completion, leading to messaging gaps.</span></label>
+          <label><input type="radio" name="q7" value="1" data-unowned><span>No one owns marketing yet. The founders or scientists do it themselves.</span></label>
           </div>
         </fieldset>
         <fieldset class="dxq-card" id="dxq8" aria-labelledby="dxq8-num dxq8-q">
@@ -122,6 +122,7 @@ js: diagnostic.js
           <label><input type="radio" name="q9" value="3"><span>Hybrid Governance: Executive milestone guardrails paired with autonomous, iterative squad execution.</span></label>
           <label><input type="radio" name="q9" value="1"><span>Rigid Waterfall: Locked line-item budgets mandate exact milestone adherence regardless of signals.</span></label>
           <label><input type="radio" name="q9" value="2"><span>Semi-Flexible: Annual budgets exist, but mid-year adjustments require lengthy justification.</span></label>
+          <label><input type="radio" name="q9" value="1" data-unowned><span>No one owns this yet. There is no marketing budget; we spend as needs come up.</span></label>
           </div>
         </fieldset>
         <fieldset class="dxq-card" id="dxq10" aria-labelledby="dxq10-num dxq10-q">
@@ -137,16 +138,10 @@ js: diagnostic.js
 
         <div class="dx-sidebar">
           <div class="dx-panel" role="region" aria-label="Your score">
-            <noscript><style>.dx-sample-btns, .dx-gauge-wrap, .dx-status { display: none; }</style><p class="dx-noscript">The Velocity Diagnostic needs JavaScript to score your answers. Turn JavaScript on and reload the page, or <a href="/contact/">contact us</a>.</p></noscript>
+            <noscript><style>.dx-panel-links, .dx-gauge-wrap, .dx-status { display: none; }</style><p class="dx-noscript">The Velocity Diagnostic needs JavaScript to score your answers. Turn JavaScript on and reload the page, or <a href="/contact/">contact us</a>.</p></noscript>
             <div class="dx-panel-head">
               <h3>Marketing Efficiency Index</h3>
               <span class="mono dx-badge" id="dx-answered">0 / 10 answered</span>
-            </div>
-
-            <div class="dx-sample-btns">
-              <button type="button" class="dx-sample-btn" data-sample="stagnant">Sample: stagnant team</button>
-              <button type="button" class="dx-sample-btn" data-sample="friction">Sample: friction team</button>
-              <button type="button" class="dx-sample-btn" data-sample="reset">Reset</button>
             </div>
 
             <div class="dx-gauge-wrap">
@@ -157,9 +152,13 @@ js: diagnostic.js
 
             <div class="dx-status" id="dx-status" aria-live="polite">
               <div class="mono dx-status-title">AWAITING INPUT</div>
-              <p>Answer all ten questions, or load a sample profile, to classify your team as High Velocity Engine (25–30), Operational Friction Zone (17–24) or Pipeline Stagnation (10–16).</p>
+              <p>Answer all ten questions to classify your team as High Velocity Engine (25–30), Operational Friction Zone (17–24) or Pipeline Stagnation (10–16).</p>
             </div>
             <p class="dx-missing" id="dx-missing" hidden></p>
+            <div class="dx-panel-links">
+              <button type="button" class="dx-link-btn dx-link-example" data-sample="example">See an example result<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+              <button type="button" class="dx-link-btn" data-sample="reset">Start again</button>
+            </div>
           </div>
         </div>
 

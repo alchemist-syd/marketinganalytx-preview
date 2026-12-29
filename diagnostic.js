@@ -16,13 +16,13 @@
   function tok(name, fallback) { return rootCss.getPropertyValue(name).trim() || fallback; }
   var BANDS = [
     { key: 'low',  from: 0, to: 17, color: tok('--burgundy-500', '#a83050'), title: 'Pipeline Stagnation',
-      summary: ["Your answers describe marketing built around long plans and long queues. Campaigns take months to reach the market, approvals stack up, and by the time results come in they are too old to act on. That is not a people problem. It is how the work is set up.",
+      summary: [null,   // built from the visitor's answers: see lowOpening()
         "The cost is speed. A competitor that can test a message in a few weeks learns what your buyers respond to while you are still waiting for sign-off.",
         "The Analytx Method starts by mapping where the time goes, using the TIMWOODS categories of waste. It then replaces big launches with small, tested campaigns and puts light governance around them. The areas below are where we would start."] },
     { key: 'mid',  from: 17, to: 25, color: tok('--gold-500', '#c9941e'), title: 'Operational Friction Zone',
       summary: ["Your marketing works, but not at the speed it could. Some parts run well; others stall in handoffs, sign-off queues or shifting priorities, and the delays add up across every campaign.",
         "You do not need a rebuild. You need the bottlenecks below removed, so the parts that already work are not held back by the parts that do not.",
-        "That is what the Analytx Method is built for: find the friction, fix it in order of cost, and measure the change while the work is still running."] },
+        "That is what the Analytx Method is built for: find the friction, fix it one area at a time, and measure the change while the work is still running."] },
     { key: 'high', from: 25, to: 30, color: tok('--teal-700', '#166872'), title: 'High Velocity Engine',
       summary: ["Your marketing already runs in short cycles, tests before it scales, and measures while campaigns are live. That is the operating model the Analytx Method is designed to build.",
         "The risk at this level is drift. As the company grows, new approval layers, bigger plans and more stakeholders can slowly bring the friction back. Any area below that scored less than full marks is the place to watch.",
@@ -76,14 +76,14 @@
   var progressText = document.getElementById('dx-progress-text');
   var progressFill = document.getElementById('dx-progress-fill');
   var missingEl = document.getElementById('dx-missing');
-  var STORE = 'dx-answers';
+  var STORE = 'dx-answers-v2';
   var fromSample = false;  // answers loaded from a sample can be replaced without asking
 
   function saveAnswers() {
     var vals = [];
     for (var i = 1; i <= QUESTIONS; i++) {
-      var sel = form.querySelector('input[name="q' + i + '"]:checked');
-      vals.push(sel ? parseInt(sel.value, 10) : 0);
+      var opts = [].slice.call(form.querySelectorAll('input[name="q' + i + '"]'));
+      vals.push(opts.findIndex(function (o) { return o.checked; }));   // position, -1 if unanswered
     }
     try { sessionStorage.setItem(STORE, JSON.stringify(vals)); } catch (e) { /* storage off: nothing to keep */ }
   }
@@ -141,7 +141,7 @@
       /* unchanged: leave the live region alone so screen readers do not repeat it */
     } else if (!done) {
       statusEl.className = 'dx-status';
-      statusEl.innerHTML = '<div class="mono dx-status-title">AWAITING INPUT</div><p>Answer all ten questions, or load a sample profile, to classify your team as High Velocity Engine (25–30), Operational Friction Zone (17–24) or Pipeline Stagnation (10–16).</p>';
+      statusEl.innerHTML = '<div class="mono dx-status-title">AWAITING INPUT</div><p>Answer all ten questions to classify your team as High Velocity Engine (25–30), Operational Friction Zone (17–24) or Pipeline Stagnation (10–16).</p>';
     } else {
       statusEl.className = 'dx-status dx-status--' + band.key;
       statusEl.innerHTML = '<div class="mono dx-status-title">' + band.title.toUpperCase() + ' (' + r.total + '/' + MAX + ')</div><p>What your result means, and where to start, is set out below the questions. <a href="#dx-result">Read your result</a></p>';
@@ -182,6 +182,21 @@
     return list;
   }
 
+  /* The low band's opening names only the problems the visitor's own answers describe:
+     the slowest answer to Q1 (lead time), Q2 (approvals) and Q8 (measurement). "No one owns
+     this yet" answers (data-unowned) also score 1 but do not describe a queue, so they are skipped. */
+  function slowest(q) {
+    var sel = form.querySelector('input[name="q' + q + '"]:checked');
+    return !!sel && sel.value === '1' && !sel.hasAttribute('data-unowned');
+  }
+  function lowOpening() {
+    var t = 'Your answers describe marketing held back by how the work is set up.';
+    if (slowest(1)) t += ' Campaigns take months to reach the market.';
+    if (slowest(2)) t += ' Approvals stack up.';
+    if (slowest(8)) t += ' By the time results come in, they are too old to act on.';
+    return t + ' That is not a people problem. It is how the work is set up.';
+  }
+
   function renderResult(band, total) {
     if (!resultEl) return;
     if (!band) { resultEl.hidden = true; resultEl.innerHTML = ''; return; }
@@ -189,7 +204,7 @@
     if (!weak.length) { weak = areas(2); heading = 'Where to sharpen next'; }
     var html = '<span class="mono dx-result-eyebrow">Your result</span>' +
       '<h3>' + esc(band.title) + ' <span class="dx-result-score">' + total + ' / ' + MAX + '</span></h3>' +
-      band.summary.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+      band.summary.map(function (p) { return '<p>' + esc(p === null ? lowOpening() : p) + '</p>'; }).join('') +
       '<div class="btn-row">' + bookBtn('Book a call') + '<a class="btn btn-outline" href="#dx-report">Get the full report</a></div>' +
       (weak.length ? '<h4>' + heading + '</h4>' : '');
     if (weak.length) {
@@ -254,33 +269,47 @@
     }
   }
 
-  var SAMPLES = { stagnant: [1,1,1,1,1,1,1,1,1,1], friction: [2,2,2,1,2,2,2,2,1,3] };   // 19: Operational Friction Zone
+  var SAMPLES = { example: [2,2,2,1,2,2,2,2,1,3] };   // 19: Operational Friction Zone
 
   function setAnswers(vals) {
     for (var i = 1; i <= QUESTIONS; i++) {
-      var want = vals[i - 1];
+      var want = vals[i - 1], hit = false;
+      /* first option with that score: the sample never picks "No one owns this yet" */
       form.querySelectorAll('input[name="q' + i + '"]').forEach(function (inp) {
-        inp.checked = parseInt(inp.value, 10) === want;
+        inp.checked = !hit && parseInt(inp.value, 10) === want;
+        if (inp.checked) hit = true;
       });
+    }
+    render();
+  }
+  function setPositions(pos) {
+    for (var i = 1; i <= QUESTIONS; i++) {
+      form.querySelectorAll('input[name="q' + i + '"]').forEach(function (inp, k) { inp.checked = k === pos[i - 1]; });
     }
     render();
   }
 
   form.addEventListener('change', function () { fromSample = false; render(); });
-  document.querySelectorAll('.dx-sample-btn').forEach(function (btn) {
+  document.querySelectorAll('.dx-link-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var key = btn.getAttribute('data-sample');
-      /* Ask before a sample or Reset replaces answers the visitor gave */
+      /* Ask before the example or Start again replaces answers the visitor gave */
       if (readForm().answered && !fromSample &&
-          !window.confirm(key === 'reset' ? 'Clear your answers?' : 'Load the sample? It will replace your answers.')) return;
-      if (key === 'reset') { fromSample = false; form.reset(); render(); }
-      else if (SAMPLES[key]) { setAnswers(SAMPLES[key]); fromSample = true; }
+          !window.confirm(key === 'reset' ? 'Clear your answers and start again?' : 'See the example result? It will replace your answers.')) return;
+      if (key === 'reset') {
+        fromSample = false; form.reset(); render();
+        var first = form.querySelector('input');
+        if (first) { first.closest('fieldset').scrollIntoView({ block: 'start' }); first.focus({ preventScroll: true }); }
+      } else if (SAMPLES[key]) {
+        setAnswers(SAMPLES[key]); fromSample = true;
+        if (resultEl && !resultEl.hidden) { resultEl.scrollIntoView({ block: 'start' }); resultEl.focus({ preventScroll: true }); }
+      }
     });
   });
   /* Restore answers kept earlier in this browser session */
   try {
     var kept = JSON.parse(sessionStorage.getItem(STORE) || 'null');
-    if (kept && kept.length === QUESTIONS) { setAnswers(kept); return; }
+    if (kept && kept.length === QUESTIONS) { setPositions(kept); return; }
   } catch (e) { /* nothing kept */ }
   render();
 })();

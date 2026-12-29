@@ -194,7 +194,7 @@
     if (slowest(1)) t += ' Campaigns take months to reach the market.';
     if (slowest(2)) t += ' Approvals stack up.';
     if (slowest(8)) t += ' By the time results come in, they are too old to act on.';
-    return t + ' That is not a people problem. It is how the work is set up.';
+    return t + ' That is not a people problem; it is a process problem.';
   }
 
   function renderResult(band, total) {
@@ -250,7 +250,8 @@
     reportValues = { '0-1/diagnostic_score': String(total), '0-1/diagnostic_band': band.title };
     for (var i = 1; i <= QUESTIONS; i++) {
       var sel = form.querySelector('input[name="q' + i + '"]:checked');
-      reportValues['0-1/diagnostic_q' + i] = sel ? sel.value : '';
+      /* "No one owns this yet" scores 1 but is sent as 0, so it can be told apart in HubSpot */
+      reportValues['0-1/diagnostic_q' + i] = sel ? (sel.hasAttribute('data-unowned') ? '0' : sel.value) : '';
     }
     reportEl.querySelectorAll('.hs-form-frame').forEach(function (el) {
       el.hidden = el.getAttribute('data-band') !== band.key;

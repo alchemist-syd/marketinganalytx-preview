@@ -73,6 +73,8 @@ On submit, `white-paper.js` hides the form, shows the sent state and opens `#wp-
 
 In HubSpot, each form must be set to "Display a thank you message", not to redirect. With a redirect, the browser leaves the page before this script runs.
 
+The inline `hbspt.forms.create` call is wrapped in `if (window.hbspt)`. Under the form target sits a hidden `<p class="hs-fallback" data-hs-fallback="#wp-hs-form">` (the contact page uses `#contact-hs-form`); `site.js` shows it when HubSpot is blocked or no form has rendered after 8 seconds. A `noscript` copy covers JavaScript being off. Keep both when adding a paper.
+
 ## Publishing a white paper or blog post
 
 The white papers page, the blog page, the Insight hub's "Latest white papers" and the home page's "Latest from Insight" feed are all built from front matter, newest `date` first. To publish, copy an existing paper or post folder and set:
@@ -81,11 +83,12 @@ The white papers page, the blog page, the Insight hub's "Latest white papers" an
 kind: white-paper            # or: blog
 date: 2027-01-20 09:00:00    # always with a time; it decides the order
 topic: "Positioning"         # blog posts only; shown as the card label
+topic_group: positioning     # blog posts only: positioning, pipeline or operations ("Read by topic" on the blog page)
 card_title: "Shorter title"  # optional; the card uses title when absent
 summary: "One or two sentences for the card."
 ```
 
-White paper dates are used only for ordering and are never shown; blog dates are shown on the blog page. Do not hand-write cards on the list pages, and do not put a paper count ("nine papers") in copy.
+White paper dates are used only for ordering and are never shown; blog dates are shown on the blog page, and each post also shows its date in its own article meta, written by hand, so keep the two in step. Do not hand-write cards on the list pages, and do not put a paper count ("nine papers") in copy.
 
 ## Content rules (from PRODUCT.md)
 

@@ -89,7 +89,7 @@ components:
     padding: "12px 20px"
     height: "42px"
   button-accent-hover:
-    backgroundColor: "{colors.teal-mid}"
+    backgroundColor: "{colors.teal-dark}"
   button-gold:
     backgroundColor: "{colors.gold}"
     textColor: "{colors.burgundy-char}"

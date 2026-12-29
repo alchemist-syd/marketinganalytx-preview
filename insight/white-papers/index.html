@@ -35,11 +35,11 @@ nav: insight
       {%- assign papers = site.pages | where: "kind", "white-paper" | sort: "date" | reverse -%}
       {%- for p in papers -%}
       {%- assign c = forloop.index0 | modulo: 3 -%}{%- assign c = colours[c] %}
-      <a class="card card-rule-{{ c }}" href="{{ p.url }}">
+      <a class="card card-link card-rule-{{ c }}" href="{{ p.url }}" aria-labelledby="paper-{{ forloop.index }}-title" aria-describedby="paper-{{ forloop.index }}-sum">
         <span class="mono u-text-{{ c }}-700">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} / WHITE PAPER</span>
-        <h2 class="card-title">{{ p.card_title | default: p.title }}</h2>
-        <p class="card-body">{{ p.summary }}</p>
-        <span class="text-link u-mt-16">Read paper<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        <h2 class="card-title" id="paper-{{ forloop.index }}-title">{{ p.card_title | default: p.title }}</h2>
+        <p class="card-body" id="paper-{{ forloop.index }}-sum">{{ p.summary }}</p>
+        <span class="text-link" aria-hidden="true">Read paper<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
       </a>
       {%- endfor %}
     </div>

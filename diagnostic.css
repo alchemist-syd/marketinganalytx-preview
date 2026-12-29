@@ -1,6 +1,19 @@
 /* Velocity Diagnostic */
-.dx-split { display: grid; grid-template-columns: 1fr 340px; gap: 48px; align-items: start; margin-top: 32px; }
-.dx-sidebar { position: sticky; top: 100px; }
+/* Desktop: questions, result and report in the left column; the score panel spans all three rows on the right.
+   At 1080px and below the panel follows the questions, matching the source and focus order. */
+.dx-split { display: grid; grid-template-columns: 1fr 340px; column-gap: 48px; align-items: start; margin-top: 32px; }
+.dx-split > #dx-form { grid-column: 1; grid-row: 1; min-width: 0; }
+.dx-split > .dx-result { grid-column: 1; grid-row: 2; }
+.dx-split > .dx-report { grid-column: 1; grid-row: 3; }
+.dx-sidebar { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 100px; }
+/* Slim progress bar, shown only when the panel sits below the questions */
+.dx-progress { display: none; position: sticky; top: 91px; z-index: 5; align-items: center; gap: 12px; padding: 12px 0; margin-bottom: 12px; background: var(--white); border-bottom: 1px solid var(--grey-200); }
+.dx-progress .mono { color: var(--burgundy-700); white-space: nowrap; }
+.dx-progress-track { flex: 1; height: 4px; background: var(--grey-200); border-radius: 2px; overflow: hidden; }
+.dx-progress-fill { display: block; height: 100%; background: var(--burgundy-700); transform-origin: left center; transform: scaleX(0); transition: transform 0.3s ease; }
+.dx-missing { font-size: 13px; line-height: 20px; color: var(--grey-800); margin: 12px 0 0; }
+.dx-missing[hidden] { display: none; }
+.dx-missing a { color: var(--teal-700); text-decoration: underline; text-underline-offset: 2px; }
 .dx-panel { background: var(--white); border: 1px solid var(--grey-200); border-radius: var(--radius-lg); padding: 20px; }
 .dx-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .dx-panel-head h3 { font-size: 18px; line-height: 24px; font-weight: 500; color: var(--grey-900); margin: 0; }
@@ -24,7 +37,7 @@
 .dx-status--mid { border-left-color: var(--gold-500); } .dx-status--mid .dx-status-title { color: var(--gold-700); }
 .dx-status--low { border-left-color: var(--burgundy-700); } .dx-status--low .dx-status-title { color: var(--burgundy-700); }
 
-.dxq-card { background: var(--white); border: 1px solid var(--grey-200); border-radius: var(--radius-md); padding: 32px; margin: 0 0 20px; min-width: 0; }
+.dxq-card { background: var(--white); border: 1px solid var(--grey-200); border-radius: var(--radius-md); padding: 32px; margin: 0 0 20px; min-width: 0; scroll-margin-top: 120px; }
 .dxq-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 0; margin-bottom: 14px; float: left; }
 .dxq-head + h3 { clear: both; }
 .dxq-num { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--burgundy-700); }
@@ -69,8 +82,13 @@
 .dx-result .btn-row { margin-top: 24px; }
 
 
-@media (max-width: 1080px) { .dx-split { grid-template-columns: 1fr; gap: 32px; } .dx-sidebar { position: static; order: -1; } }
-@media (max-width: 720px) { .dxq-card { padding: 20px; } }
+@media (max-width: 1080px) {
+  .dx-split { grid-template-columns: 1fr; }
+  .dx-split > #dx-form, .dx-split > .dx-sidebar, .dx-split > .dx-result, .dx-split > .dx-report { grid-column: 1; grid-row: auto; }
+  .dx-sidebar { position: static; margin-top: 12px; }
+  .dx-progress { display: flex; }
+}
+@media (max-width: 720px) { .dxq-card { padding: 20px; } .dx-progress { top: 69px; } }
 /* Touch screens: sample chips reach the 44px comfortable target */
 @media (pointer: coarse) { .dx-sample-btn { min-height: 44px; padding: 10px 14px; } }
-@media (prefers-reduced-motion: reduce) { .dx-needle, .dx-zone { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dx-needle, .dx-zone, .dx-progress-fill { transition: none; } }

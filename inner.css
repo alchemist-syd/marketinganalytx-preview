@@ -517,7 +517,7 @@
 .btn-row-center { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
 .eyebrow.eyebrow-center { justify-content: center; }
 .callout p.formula { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; }
-.stat-label .stat-sub { font-size: 10px; }
+.stat-label .stat-sub { font-size: 11px; }
 .contact-details { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--grey-200); }
 .contact-details h3.mono { margin-bottom: 20px; }
 .intro-block { max-width: 720px; margin-bottom: 40px; }
@@ -541,3 +541,12 @@
   .timeline-step { grid-template-columns: 36px 1fr; gap: 16px; }
   .timeline-marker { width: 36px; height: 36px; font-size: 11px; }
 }
+
+/* HubSpot form fallback: shown when the form is blocked or JavaScript is off (site.js) */
+main p.hs-fallback { margin: 16px 0 0; font-size: 14px; line-height: 22px; color: var(--grey-900); max-width: 560px; }
+main p.hs-fallback[hidden] { display: none; }
+main p.hs-fallback a { color: var(--teal-700); text-decoration: underline; text-underline-offset: 2px; }
+
+/* List cards that are one link (white papers, blog): the Read cue sits at the bottom so it lines up across a row */
+.card-link { display: flex; flex-direction: column; }
+.card-link .text-link { margin-top: auto; padding-top: 16px; align-self: flex-start; }

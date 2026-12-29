@@ -90,9 +90,11 @@ summary: "The evidence growth equity, private equity and strategic buyers look f
           <h3>Get the full white paper by email</h3>
           <p>Enter your details and we will email you the full PDF.</p>
           <div id="wp-hs-form"></div>
+          <p class="hs-fallback" data-hs-fallback="#wp-hs-form" hidden>The form has not loaded. This can happen when a browser extension blocks it. Email <a href="mailto:info@marketinganalytx.com?subject=White%20paper%3A%20{{ page.title | uri_escape }}">info@marketinganalytx.com</a> and we will send you the paper.</p>
+          <noscript><p class="hs-fallback">This form needs JavaScript. Email <a href="mailto:info@marketinganalytx.com?subject=White%20paper%3A%20{{ page.title | uri_escape }}">info@marketinganalytx.com</a> and we will send you the paper.</p></noscript>
           <script charset="utf-8" src="https://js-na2.hsforms.net/forms/embed/v2.js"></script>
           <script>
-            hbspt.forms.create({
+            if (window.hbspt) hbspt.forms.create({
               region: "na2", portalId: "247236353", formId: "3fc90e66-0b0c-4eaa-9001-f92b9fd75b9f",
               target: "#wp-hs-form",
               onFormReady: function ($form) {

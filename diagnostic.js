@@ -2,7 +2,8 @@
    Scale: 0 to 30. Each answer adds 1-3 points, so the running total climbs from 0 as
    questions are answered. A finished form scores 10-30, so 0-10 can never be a final result.
    Bands (shown once all ten are answered): 10-16 red, 17-24 amber, 25-30 green.
-   The dial is coloured red 0-17, amber 17-25, green 25-30 (a finished form never scores below 10). */
+   The dial is coloured red 0-17, amber 17-25, green 25-30 (a finished form never scores below 10).
+   The number reads "— / 30" until all ten are answered. Answers are kept for the browser session. */
 (function () {
   'use strict';
   var form = document.getElementById('dx-form');
@@ -58,7 +59,7 @@
   [0, 10, 17, 25, 30].forEach(function (v) {
     var p = pt(v, R + 17);
     var t = el('text', { x: p.x.toFixed(1), y: (p.y + 3).toFixed(1), 'text-anchor': 'middle',
-      'font-size': 9, fill: tok('--grey-700', '#5e5a5b'), 'font-family': 'SF Mono, Fira Code, Consolas, monospace' }, svg);
+      'font-size': 11, fill: tok('--grey-700', '#5e5a5b'), 'font-family': 'SF Mono, Fira Code, Consolas, monospace' }, svg);
     t.textContent = v;
   });
   // needle: drawn pointing straight up, rotated about the hub. -90deg = 0, +90deg = 30.
@@ -72,6 +73,37 @@
   var answeredEl = document.getElementById('dx-answered');
   var statusEl = document.getElementById('dx-status');
   var statusKey = null;   // the status is a live region: rewrite it only when it changes
+  var progressText = document.getElementById('dx-progress-text');
+  var progressFill = document.getElementById('dx-progress-fill');
+  var missingEl = document.getElementById('dx-missing');
+  var STORE = 'dx-answers';
+  var fromSample = false;  // answers loaded from a sample can be replaced without asking
+
+  function saveAnswers() {
+    var vals = [];
+    for (var i = 1; i <= QUESTIONS; i++) {
+      var sel = form.querySelector('input[name="q' + i + '"]:checked');
+      vals.push(sel ? parseInt(sel.value, 10) : 0);
+    }
+    try { sessionStorage.setItem(STORE, JSON.stringify(vals)); } catch (e) { /* storage off: nothing to keep */ }
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  /* Questions skipped on the way down: unanswered, and numbered below the last one answered */
+  function renderMissing(done) {
+    if (!missingEl) return;
+    var last = 0, skipped = [];
+    for (var i = 1; i <= QUESTIONS; i++) {
+      if (form.querySelector('input[name="q' + i + '"]:checked')) last = i;
+    }
+    for (var j = 1; j < last; j++) {
+      if (!form.querySelector('input[name="q' + j + '"]:checked')) skipped.push(j);
+    }
+    if (done || !skipped.length) { missingEl.hidden = true; missingEl.innerHTML = ''; return; }
+    missingEl.innerHTML = 'Not answered yet: ' + skipped.map(function (n) {
+      return '<a href="#dxq' + n + '">Question ' + pad(n) + '</a>';
+    }).join(', ');
+    missingEl.hidden = false;
+  }
 
   function readForm() {
     var total = 0, answered = 0;
@@ -86,11 +118,15 @@
     var r = readForm();
     var v = Math.min(MAX, Math.max(0, r.total));          // never outside 0-30
     needle.style.transform = 'rotate(' + ((v / MAX) * 180 - 90) + 'deg)';
-    scoreEl.textContent = r.total + ' / ' + MAX;
-    answeredEl.textContent = r.answered + ' / ' + QUESTIONS + ' answered';
-    gaugeEl.setAttribute('aria-label', 'Score ' + r.total + ' of ' + MAX);
-
     var done = r.answered === QUESTIONS;
+    scoreEl.textContent = (done ? r.total : '—') + ' / ' + MAX;
+    answeredEl.textContent = r.answered + ' / ' + QUESTIONS + ' answered';
+    if (progressText) progressText.textContent = r.answered + ' / ' + QUESTIONS + ' answered';
+    if (progressFill) progressFill.style.transform = 'scaleX(' + (r.answered / QUESTIONS) + ')';
+    gaugeEl.setAttribute('aria-label', done ? 'Score ' + r.total + ' of ' + MAX : 'No score yet: ' + r.answered + ' of ' + QUESTIONS + ' answered');
+    renderMissing(done);
+    saveAnswers();
+
     var band = null;
     if (done) {
       band = BANDS.filter(function (b) { return r.total >= b.from && r.total < b.to; })[0] || BANDS[2];
@@ -105,7 +141,7 @@
       /* unchanged: leave the live region alone so screen readers do not repeat it */
     } else if (!done) {
       statusEl.className = 'dx-status';
-      statusEl.innerHTML = '<div class="mono dx-status-title">AWAITING INPUT</div><p>Answer all ten questions, or load a sample profile, to classify your team as High Velocity (25–30), Operational Friction (17–24) or Pipeline Stagnation (10–16).</p>';
+      statusEl.innerHTML = '<div class="mono dx-status-title">AWAITING INPUT</div><p>Answer all ten questions, or load a sample profile, to classify your team as High Velocity Engine (25–30), Operational Friction Zone (17–24) or Pipeline Stagnation (10–16).</p>';
     } else {
       statusEl.className = 'dx-status dx-status--' + band.key;
       statusEl.innerHTML = '<div class="mono dx-status-title">' + band.title.toUpperCase() + ' (' + r.total + '/' + MAX + ')</div><p>What your result means, and where to start, is set out below the questions. <a href="#dx-result">Read your result</a></p>';
@@ -118,6 +154,10 @@
   /* ---- Full result: band summary, then the visitor's weakest areas, read from their own answers ---- */
   var resultEl = document.getElementById('dx-result');
   var BOOKING = 'https://bookings.cloud.microsoft/bookwithme/user/b769dde00a7c4ff5a83d43aaf8f538e4@marketinganalytx.com?anonymous&ismsaljsauthenabled&ep=plink';
+  var CAL_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 11h18"></path></svg>';
+  function bookBtn(label) {
+    return '<a class="btn btn-primary" href="' + esc(BOOKING) + '" target="_blank" rel="noopener">' + label + CAL_ICON + '<span class="sr-only"> (opens in a new tab)</span></a>';
+  }
 
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function answerText(input) {
@@ -150,6 +190,7 @@
     var html = '<span class="mono dx-result-eyebrow">Your result</span>' +
       '<h3>' + esc(band.title) + ' <span class="dx-result-score">' + total + ' / ' + MAX + '</span></h3>' +
       band.summary.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+      '<div class="btn-row">' + bookBtn('Book a call') + '<a class="btn btn-outline" href="#dx-report">Get the full report</a></div>' +
       (weak.length ? '<h4>' + heading + '</h4>' : '');
     if (weak.length) {
       html += '<ul class="dx-areas">' + weak.map(function (a) {
@@ -160,7 +201,7 @@
     } else {
       html += '<p>You scored full marks in every area. The question now is how to keep it that way as the company grows.</p>';
     }
-    html += '<div class="btn-row"><a class="btn btn-primary" href="' + esc(BOOKING) + '" target="_blank" rel="noopener">Book a 30-minute call to talk through your result<span class="sr-only"> (opens in a new tab)</span></a></div>';
+    html += '<div class="btn-row">' + bookBtn('Book a 30-minute call to talk through your result') + '</div>';
     resultEl.className = 'dx-result dx-result--' + band.key;
     resultEl.innerHTML = html;
     resultEl.hidden = false;
@@ -213,7 +254,7 @@
     }
   }
 
-  var SAMPLES = { stagnant: [1,1,1,1,1,1,1,1,1,1], friction: [1,2,2,1,2,1,2,2,1,2] };
+  var SAMPLES = { stagnant: [1,1,1,1,1,1,1,1,1,1], friction: [2,2,2,1,2,2,2,2,1,3] };   // 19: Operational Friction Zone
 
   function setAnswers(vals) {
     for (var i = 1; i <= QUESTIONS; i++) {
@@ -225,13 +266,21 @@
     render();
   }
 
-  form.addEventListener('change', render);
+  form.addEventListener('change', function () { fromSample = false; render(); });
   document.querySelectorAll('.dx-sample-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var key = btn.getAttribute('data-sample');
-      if (key === 'reset') { form.reset(); render(); }
-      else if (SAMPLES[key]) setAnswers(SAMPLES[key]);
+      /* Ask before a sample or Reset replaces answers the visitor gave */
+      if (readForm().answered && !fromSample &&
+          !window.confirm(key === 'reset' ? 'Clear your answers?' : 'Load the sample? It will replace your answers.')) return;
+      if (key === 'reset') { fromSample = false; form.reset(); render(); }
+      else if (SAMPLES[key]) { setAnswers(SAMPLES[key]); fromSample = true; }
     });
   });
+  /* Restore answers kept earlier in this browser session */
+  try {
+    var kept = JSON.parse(sessionStorage.getItem(STORE) || 'null');
+    if (kept && kept.length === QUESTIONS) { setAnswers(kept); return; }
+  } catch (e) { /* nothing kept */ }
   render();
 })();

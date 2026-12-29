@@ -120,3 +120,20 @@
 
   window.matchMedia('(min-width: 721px)').addEventListener('change', function(m){ if (m.matches && isOpen()) setOpen(false, false); });
 })();
+
+/* === HubSpot form fallback ===
+   Lead-form pages carry a hidden <p data-hs-fallback="#form-target">. If HubSpot's script is
+   blocked (often by an ad blocker) or the form has not rendered after 8 seconds, show it. */
+(function(){
+  'use strict';
+  document.querySelectorAll('[data-hs-fallback]').forEach(function(fb){
+    var target = document.querySelector(fb.getAttribute('data-hs-fallback'));
+    if (!target) return;
+    function rendered(){ return !!target.querySelector('form, iframe'); }
+    function check(){ if (!rendered()) fb.hidden = false; }
+    if ('MutationObserver' in window) {
+      new MutationObserver(function(){ if (rendered()) fb.hidden = true; }).observe(target, { childList: true, subtree: true });
+    }
+    if (!window.hbspt) check(); else setTimeout(check, 8000);
+  });
+})();

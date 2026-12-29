@@ -50,9 +50,11 @@ head_extra: |
         </div>
         <div class="contact-form-wrap">
           <div id="contact-hs-form"></div>
+          <p class="hs-fallback" data-hs-fallback="#contact-hs-form" hidden>The form has not loaded. This can happen when a browser extension blocks it. Email <a href="mailto:info@marketinganalytx.com">info@marketinganalytx.com</a> or book a call instead.</p>
+          <noscript><p class="hs-fallback">This form needs JavaScript. Email <a href="mailto:info@marketinganalytx.com">info@marketinganalytx.com</a> or book a call instead.</p></noscript>
           <script charset="utf-8" src="https://js-na2.hsforms.net/forms/embed/v2.js"></script>
           <script>
-            hbspt.forms.create({
+            if (window.hbspt) hbspt.forms.create({
               region: "na2", portalId: "247236353", formId: "66d2d345-64b7-407c-9275-87eef380a63d",
               target: "#contact-hs-form",
               onFormReady: function ($form) {
@@ -84,7 +86,7 @@ head_extra: |
             </div>
             <div class="contact-info-item">
               <span class="mono">PHONE</span>
-              <span>+1 (281) 210-9355</span>
+              <a class="u-text-teal-700 u-medium" href="tel:+12812109355">+1 (281) 210-9355</a>
             </div>
             <div class="contact-info-item">
               <span class="mono">SOCIAL</span>

@@ -80,7 +80,7 @@
 .dx-areas p { font-size: 15px; line-height: 24px; margin: 0 0 6px; }
 .dx-areas p:last-child { margin-bottom: 0; }
 .dx-areas strong { font-weight: 500; color: var(--grey-900); }
-.dx-result .btn-row { margin-top: 24px; }
+.dx-result .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
 
 @media (max-width: 1080px) {

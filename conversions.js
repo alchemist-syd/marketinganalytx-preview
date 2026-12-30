@@ -1,13 +1,13 @@
 /* Marketing Analytx — Google Ads conversion tracking.
-   Fires against AW-18449704191. Labels live in LABELS below; add the two
-   pending ones when the conversion actions are created in Google Ads.
+   Fires against AW-18449704191. Labels live in LABELS below.
    Conversions only attribute once the visitor accepts the cookie banner
    (ad_storage starts denied — see consent-banner.js). */
 (function () {
   var LABELS = {
     whitePaper: 'AW-18449704191/NpPMCPT0kvccEP_JwN1E',
     contact: 'AW-18449704191/r_0_CPf0kvccEP_JwN1E',
-    booking: 'AW-18449704191/Dn3CCPr0kvccEP_JwN1E'
+    booking: 'AW-18449704191/Dn3CCPr0kvccEP_JwN1E',
+    diagnostic: 'AW-18449704191/L45jCLjC69gdEP_JwN1E'
   };
 
   function fire(sendTo, callback) {
@@ -18,7 +18,8 @@
     if (callback) setTimeout(once, 1200); // don't strand the visitor if the ping stalls
   }
 
-  /* 1. White paper download and 2. contact form — both are HubSpot embeds.
+  /* 1. White paper download, 2. contact form and 3. Diagnostic report form —
+     all HubSpot embeds.
      The embed posts a window message when a form is submitted. */
   var lastSubmit = 0;
   function onFormSubmit() {
@@ -28,6 +29,7 @@
     var path = location.pathname;
     if (path.indexOf('/insight/white-papers/') === 0) fire(LABELS.whitePaper);
     else if (path.indexOf('/contact/') === 0) fire(LABELS.contact);
+    else if (path.indexOf('/analytx-method/diagnostic/') === 0) fire(LABELS.diagnostic);
   }
   // Legacy embed: postMessage callback.
   window.addEventListener('message', function (e) {
@@ -39,7 +41,7 @@
   // White paper pages: white-paper.js re-broadcasts the embed's success callback.
   window.addEventListener('wp:submitted', onFormSubmit);
 
-  /* 3. Booking link click — the Outlook Book with me links. */
+  /* 4. Booking link click — the Outlook Book with me links. */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="bookwithme"]');
     if (!a || !LABELS.booking) return;

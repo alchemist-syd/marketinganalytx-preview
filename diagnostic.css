@@ -19,12 +19,8 @@
 .dx-panel-head h3 { font-size: 18px; line-height: 24px; font-weight: 500; color: var(--grey-900); margin: 0; }
 .dx-badge { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; background: var(--burgundy-700); color: var(--white); padding: 4px 10px; border-radius: var(--radius-sm); white-space: nowrap; }
 /* Example result and Start again: text buttons at the foot of the panel */
-.dx-panel-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--grey-200); }
-.dx-link-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--grey-700); transition: color 150ms ease; }
-.dx-link-btn.dx-link-example { color: var(--teal-700); }
-.dx-link-btn:hover { color: var(--teal-500); }
-.dx-link-btn svg { transition: transform 150ms ease; }
-.dx-link-btn:hover svg { transform: translateX(4px); }
+.dx-panel-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--grey-200); }
+.dx-panel-links .btn { padding: 10px 12px; }
 .dx-link-btn:focus-visible, .dxq-opts input:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 2px; }
 .dx-intro { margin-bottom: 0; }
 .dx-gauge-wrap { text-align: center; padding: 0 0 4px; }
@@ -95,5 +91,5 @@
 }
 @media (max-width: 720px) { .dxq-card { padding: 20px; } .dx-progress { top: 69px; } }
 /* Touch screens: the panel's text buttons reach the 44px comfortable target */
-@media (pointer: coarse) { .dx-link-btn { min-height: 44px; } }
-@media (prefers-reduced-motion: reduce) { .dx-needle, .dx-zone, .dx-progress-fill, .dx-link-btn svg { transition: none; } }
+@media (pointer: coarse) { .dx-panel-links .btn { height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .dx-needle, .dx-zone, .dx-progress-fill { transition: none; } }

@@ -216,13 +216,16 @@ p, li { text-wrap: pretty; }
 @media (max-width: 1080px) {
   .display-xl { font-size: 44px; }
   .display-md { font-size: 30px; }
+  /* The full nav needs about 1,013px; below 1,081px the header switches to the menu button */
+  .header-inner { flex-wrap: nowrap; gap: 12px; }
+  .site-header .btn { margin-left: auto; }
+  .main-nav { display: none; }
 }
 @media (max-width: 720px) {
   html { scroll-padding-top: 76px; }
-  .header-inner { flex-wrap: nowrap; gap: 8px; padding: 8px var(--gutter-page); }
+  .header-inner { gap: 8px; padding: 8px var(--gutter-page); }
   .header-logo { height: 44px; }
-  .site-header .btn { height: 36px; padding: 8px 14px; margin-left: auto; }
-  .main-nav { display: none; }
+  .site-header .btn { height: 36px; padding: 8px 14px; }
   .display-xl { font-size: 36px; }
   .footer-main { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; }
   .footer-nav { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
@@ -249,11 +252,11 @@ p, li { text-wrap: pretty; }
 .main-nav .nav-dropdown a { display: block; padding: 9px 12px; border: 0; border-radius: 4px; white-space: nowrap; font-size: 14px; line-height: 20px; color: var(--grey-50); }
 .main-nav .nav-dropdown a:hover { color: var(--teal-400); background: rgba(232,176,190,0.08); }
 .main-nav .nav-dropdown a[aria-current="page"] { color: var(--teal-400); }
-@media (max-width: 720px) {
+@media (max-width: 1080px) {
   .nav-toggle, .nav-dropdown { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .nav-dropdown, .nav-toggle::before { transition: none; } }
-/* === Mobile menu (under 720px): one-row header, menu button opens an accordion of _data/nav.yml === */
+/* === Mobile menu (1080px and under): one-row header, menu button opens an accordion of _data/nav.yml === */
 .menu-btn { display: none; flex: none; width: 40px; height: 40px; padding: 0; align-items: center; justify-content: center; background: none; border: 1px solid var(--line-on-dark); border-radius: var(--radius-md); color: var(--grey-50); cursor: pointer; }
 .menu-btn .menu-icon-close, .menu-btn[aria-expanded="true"] .menu-icon-open { display: none; }
 .menu-btn[aria-expanded="true"] .menu-icon-close { display: block; }
@@ -272,8 +275,8 @@ body:has(.cc-banner) .mobile-menu { padding-bottom: 180px; }
 .mm-sub a:hover { color: var(--teal-400); }
 .mm-sub a[aria-current="page"] { color: var(--teal-400); border-left-color: var(--teal-400); }
 html.menu-open { overflow: hidden; }
-@media (max-width: 720px) { .menu-btn { display: inline-flex; } }
-@media (min-width: 721px) { .menu-btn, .mobile-menu { display: none !important; } }
+@media (max-width: 1080px) { .menu-btn { display: inline-flex; } }
+@media (min-width: 1081px) { .menu-btn, .mobile-menu { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .mm-toggle::after { transition: none; } }
 
 /* =========================================================
@@ -286,7 +289,7 @@ html.menu-open { overflow: hidden; }
 .cc-copy { margin: 0; flex: 1 1 340px; max-width: 560px; min-width: 0; font-size: 14.5px; line-height: 1.6; }
 .cc-copy a { color: var(--teal-300); text-decoration: underline; text-underline-offset: 2px; }
 .cc-actions { display: flex; gap: 12px; flex-wrap: wrap; flex: none; }
-.cc-btn { font-family: inherit; font-weight: 500; font-size: 14px; line-height: 1; padding: 14px 24px; min-width: 164px; border-radius: var(--radius-md); cursor: pointer; color: #fff; border: 1px solid transparent; transition: background-color 120ms ease, border-color 120ms ease; }
+.cc-btn { font-family: inherit; font-weight: 500; font-size: 14px; line-height: 1; padding: 14px 24px; min-width: 164px; border-radius: var(--radius-md); cursor: pointer; color: var(--white); border: 1px solid transparent; transition: background-color 120ms ease, border-color 120ms ease; }
 .cc-btn-accept { background: var(--teal-700); border-color: var(--teal-700); }
 .cc-btn-accept:hover { background: var(--teal-800); border-color: var(--teal-800); }
 .cc-btn-decline { background: var(--burgundy-700); border-color: var(--burgundy-700); }

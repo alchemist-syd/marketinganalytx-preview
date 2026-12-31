@@ -77,7 +77,7 @@
   document.addEventListener('click', function(e){ if(!e.target.closest('.nav-item')) items.forEach(close); });
 })();
 
-/* === Mobile menu (under 720px) === */
+/* === Mobile menu (1080px and under) === */
 (function(){
   var btn = document.querySelector('.menu-btn'), panel = document.getElementById('mobile-menu');
   if (!btn || !panel) return;
@@ -118,7 +118,7 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
-  window.matchMedia('(min-width: 721px)').addEventListener('change', function(m){ if (m.matches && isOpen()) setOpen(false, false); });
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', function(m){ if (m.matches && isOpen()) setOpen(false, false); });
 })();
 
 /* === HubSpot form fallback ===

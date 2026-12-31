@@ -19,7 +19,7 @@ Ruby 3.3 is at `C:\Ruby33-x64`. `Gemfile.lock`, `_site/` and `.jekyll-cache/` ar
 
 ## Structure
 
-- `_layouts/default.html`: every inner page. It loads `styles.css` and `inner.css`, plus an optional per-page `css:` and `js:` from front matter. The `<title>` gets ` | Marketing Analytx` appended.
+- `_layouts/default.html`: every inner page. It loads `styles.css` and `inner.css`, plus an optional per-page `css:` and `js:` from front matter. The `<title>` gets ` | Marketing Analytx` appended, unless the page title is over 45 characters or already contains the brand (then the title stands alone, so search results do not cut it off).
 - `_layouts/homepage.html`: `index.html` only. It loads `styles.css`, `homepage.css` and `homepage.js`, and adds the bokeh canvas. The title is **not** suffixed, so the home page title includes the brand itself.
 - `_includes/`: `header.html` (nav built from `_data/nav.yml`), `footer.html`, `analytics.html` (gtag in Consent Mode v2, everything denied by default), and `wp-modal.html` (the thank-you dialog on white paper pages).
 - `_data/nav.yml`: main and mobile navigation. Each section has a `key`.

@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ page.title }} | Marketing Analytx</title>
+  {%- comment -%} Long titles drop the brand suffix so search results do not cut them off (about 65 characters shown) {%- endcomment -%}
+  {%- if page.title.size > 45 or page.title contains "Marketing Analytx" -%}{%- assign full_title = page.title -%}{%- else -%}{%- assign full_title = page.title | append: " | Marketing Analytx" -%}{%- endif %}
+  <title>{{ full_title }}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  <meta property="og:title" content="{{ page.title }} | Marketing Analytx">
+  <meta property="og:title" content="{{ full_title }}">
   <meta property="og:description" content="{{ page.description | default: site.description }}">
   <meta property="og:image" content="{{ '/assets/og-default.png' | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@marketanalytx">
-  <meta name="twitter:title" content="{{ page.title }} | Marketing Analytx">
+  <meta name="twitter:title" content="{{ full_title }}">
   <meta name="twitter:description" content="{{ page.description | default: site.description }}">
   <meta name="twitter:image" content="{{ '/assets/og-default.png' | absolute_url }}">
   <link rel="icon" href="/favicon.ico" sizes="any">
